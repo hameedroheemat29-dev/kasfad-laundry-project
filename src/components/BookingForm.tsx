@@ -7,13 +7,13 @@ import {
   ArrowRight,
   CalendarDays,
   Check,
-  CircleAlert,
   Loader2,
   MessageSquare,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { bookingSchema, todayISO, type BookingInput } from "@/lib/booking-schema";
+import { bookingSchema, makeReference, todayISO, type BookingInput } from "@/lib/booking-schema";
+import { buildWhatsAppUrl, formatPickupDate, saveBooking } from "@/lib/bookings";
 import {
   areas,
   deliveryOptions,
@@ -23,7 +23,6 @@ import {
   services,
   site,
   timeSlots,
-  whatsappHref,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -33,11 +32,12 @@ type BookingResult = {
   service: string;
   pickupDate: string;
   timeSlot: string;
+  whatsappUrl: string;
+  savedOnDevice: boolean;
 };
 
 export function BookingForm() {
   const [minDate, setMinDate] = useState("");
-  const [serverError, setServerError] = useState<string | null>(null);
   const [result, setResult] = useState<BookingResult | null>(null);
 
   const {
@@ -77,35 +77,32 @@ export function BookingForm() {
   const isQuote = services.find((service) => service.id === watched.service)?.unit === "quote";
 
   const onSubmit = async (values: BookingInput) => {
-    setServerError(null);
-    try {
-      const response = await fetch("/api/bookings", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = await response.json();
+    const reference = makeReference();
+    const total = estimateTotal({
+      service: values.service,
+      loadSize: values.loadSize,
+      deliveryOption: values.deliveryOption,
+    })?.total ?? null;
+    const stored = {
+      ...values,
+      reference,
+      estimatedTotal: total,
+      createdAt: new Date().toISOString(),
+    };
 
-      if (!response.ok) {
-        setServerError(data?.error ?? "Something went wrong. Please try again.");
-        return;
-      }
+    // Static site: nothing leaves the browser until the customer taps WhatsApp.
+    const savedOnDevice = saveBooking(stored);
 
-      setResult({
-        reference: data.reference,
-        estimate: data.estimate ?? null,
-        service: services.find((service) => service.id === values.service)?.title ?? values.service,
-        pickupDate: values.pickupDate,
-        timeSlot: values.timeSlot,
-      });
-      reset();
-    } catch {
-      setServerError(
-        "We couldn't reach our servers. Please check your connection or WhatsApp us on " +
-          site.phoneDisplay +
-          ".",
-      );
-    }
+    setResult({
+      reference,
+      estimate: total,
+      service: services.find((service) => service.id === values.service)?.title ?? values.service,
+      pickupDate: values.pickupDate,
+      timeSlot: values.timeSlot,
+      whatsappUrl: buildWhatsAppUrl(stored),
+      savedOnDevice,
+    });
+    reset();
   };
 
   if (result) {
@@ -120,10 +117,10 @@ export function BookingForm() {
             <Check className="relative size-8" strokeWidth={3} aria-hidden />
           </span>
           <h3 className="mt-5 font-display text-2xl font-extrabold text-ink-950 sm:text-[1.7rem]">
-            Pickup requested!
+            Your request is ready
           </h3>
           <p className="mt-2 max-w-md text-[0.92rem] leading-relaxed text-ink-700/80">
-            Thank you — our dispatch team will call or WhatsApp you shortly to confirm your
+            One last step: send it to our dispatch team on WhatsApp and we&apos;ll confirm your
             pickup window.
           </p>
         </div>
@@ -142,12 +139,7 @@ export function BookingForm() {
           <div className="flex items-center justify-between gap-4">
             <dt className="font-semibold text-ink-700/75">Pickup</dt>
             <dd className="text-right font-semibold text-ink-900">
-              {new Date(`${result.pickupDate}T00:00:00`).toLocaleDateString("en-NG", {
-                weekday: "short",
-                day: "numeric",
-                month: "short",
-              })}{" "}
-              · {result.timeSlot}
+              {formatPickupDate(result.pickupDate)} · {result.timeSlot}
             </dd>
           </div>
           {result.estimate ? (
@@ -162,12 +154,12 @@ export function BookingForm() {
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <a
-            href={whatsappHref}
+            href={result.whatsappUrl}
             target="_blank"
             rel="noreferrer"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-700"
           >
-            Message us on WhatsApp
+            Send request on WhatsApp
             <ArrowRight className="size-4" aria-hidden />
           </a>
           <button
@@ -181,8 +173,11 @@ export function BookingForm() {
 
         <p className="mt-5 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
-          Keep your reference handy — quote it when you call {site.phoneDisplay} and we&apos;ll pull
-          up your booking instantly.
+          {result.savedOnDevice
+            ? "This reference is also saved on this device. "
+            : ""}
+          Keep it handy — quote it when you call {site.phoneDisplay} and we&apos;ll pull up your
+          booking instantly.
         </p>
       </div>
     );
@@ -526,15 +521,7 @@ export function BookingForm() {
       </label>
       {errors.consent ? <p className="field-error">{errors.consent.message}</p> : null}
 
-      {serverError ? (
-        <div
-          role="alert"
-          className="mt-4 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3.5 text-[0.82rem] font-semibold text-red-700"
-        >
-          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {serverError}
-        </div>
-      ) : null}
+
 
       <button
         type="submit"
@@ -544,11 +531,11 @@ export function BookingForm() {
         {isSubmitting ? (
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden />
-            Sending your request…
+            Preparing your request…
           </>
         ) : (
           <>
-            Confirm pickup request
+            Create my booking request
             <ArrowRight
               className="size-4 transition-transform duration-300 group-hover:translate-x-1"
               aria-hidden
@@ -559,7 +546,10 @@ export function BookingForm() {
 
       <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
         <MessageSquare className="size-3.5 text-brand-500" aria-hidden />
-        Prefer to talk? Call {site.phoneDisplay} or message us on WhatsApp.
+        Your request is prepared on this device and sent over WhatsApp — no account needed.
+      </p>
+      <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
+        Prefer to talk? Call {site.phoneDisplay}.
       </p>
     </form>
   );
