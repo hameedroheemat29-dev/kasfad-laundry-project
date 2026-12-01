@@ -1,5 +1,5 @@
-import { ArrowUp, ArrowUpRight, Mail, MapPin } from "lucide-react";
-import { navLinks, services, site, whatsappHref } from "@/lib/site";
+import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, WashingMachine } from "lucide-react";
+import { services, site, whatsappHref } from "@/lib/site";
 import { Logo } from "./Logo";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -48,7 +48,7 @@ const contactItems = [
   {
     label: "WhatsApp",
     value: site.phoneDisplay,
-    meta: "Chat or call — fastest way to reach us",
+    meta: "Chat or call us",
     href: whatsappHref,
     icon: WhatsAppIcon,
     external: true,
@@ -56,7 +56,7 @@ const contactItems = [
   {
     label: "Email address",
     value: site.email,
-    meta: "We reply within 2 working hours",
+    meta: "Replies within 2 working hours",
     href: `mailto:${site.email}`,
     icon: Mail,
     external: false,
@@ -71,13 +71,29 @@ const contactItems = [
   },
 ];
 
-function ColumnHeading({ children }: { children: React.ReactNode }) {
+const cardClass =
+  "relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-7";
+
+function CardHeading({
+  icon: Icon,
+  id,
+  children,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  id: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div>
-      <h3 className="font-display text-[0.72rem] font-bold uppercase tracking-[0.2em] text-white">
+    <div className="flex items-center gap-2.5">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-brand-400/20 bg-brand-500/15 text-brand-300">
+        <Icon className="size-4" />
+      </span>
+      <h3
+        id={id}
+        className="font-display text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white"
+      >
         {children}
       </h3>
-      <span aria-hidden className="mt-3 block h-px w-9 bg-brand-500/80" />
     </div>
   );
 }
@@ -91,19 +107,23 @@ export function Footer() {
         aria-hidden
         className="pointer-events-none absolute -left-32 top-0 size-[28rem] rounded-full bg-brand-500/10 blur-[120px]"
       />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-24 bottom-0 size-[24rem] rounded-full bg-brand-400/8 blur-[120px]"
+      />
 
-      <div className="shell relative py-16 sm:py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.25fr_1.15fr_0.8fr_1fr] lg:gap-10">
-          {/* Brand */}
-          <div>
-            <div className="inline-flex rounded-2xl bg-white/95 px-4 py-3 shadow-lg shadow-ink-950/20 ring-1 ring-white/20">
+      <div className="shell relative py-14 sm:py-16">
+        {/* Top strip — brand on the left, back-to-top on the right */}
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-start lg:justify-between">
+          <div className="max-w-md">
+            <div className="inline-flex rounded-2xl bg-white/95 px-4 py-3 shadow-lg shadow-ink-950/30 ring-1 ring-white/20">
               <Logo tone="dark" />
             </div>
-            <p className="mt-5 max-w-xs text-[0.88rem] leading-relaxed text-brand-100/60">
+            <p className="mt-5 text-[0.88rem] leading-relaxed text-brand-100/60">
               {site.name} — professional laundry, dry cleaning and pressing with pickup and delivery
               across Lagos. Fresh clothes, zero stress.
             </p>
-            <div className="mt-6 flex items-center gap-2.5">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
               {site.socials.map((social, index) => {
                 const Icon = socialIcons[index] ?? InstagramIcon;
                 return (
@@ -113,15 +133,14 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={social.label}
-                    className="grid size-9 place-items-center rounded-full border border-white/12 bg-white/5 text-brand-100/80 transition hover:border-brand-300 hover:bg-brand-500 hover:text-white"
+                    className="grid size-9 place-items-center rounded-full border border-white/12 bg-white/5 text-brand-100/80 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-500 hover:text-white"
                   >
                     <Icon />
                   </a>
                 );
               })}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {["Pay on delivery", "Card & transfer", "Cash accepted"].map((item) => (
+              <span aria-hidden className="mx-1 h-5 w-px bg-white/12" />
+              {["Pay on delivery", "Card & transfer", "Cash"].map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.66rem] font-semibold text-brand-100/60"
@@ -132,75 +151,67 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Contact */}
-          <div>
-            <ColumnHeading>Contact us</ColumnHeading>
-            <ul className="mt-5 space-y-4">
+          <a
+            href="#top"
+            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-[0.78rem] font-semibold text-brand-100/80 transition hover:border-brand-300 hover:bg-brand-500 hover:text-white"
+          >
+            <ArrowUp
+              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
+              aria-hidden
+            />
+            Back to top
+          </a>
+        </div>
+
+        {/* Cards */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {/* Contact us */}
+          <section className={cardClass} aria-labelledby="footer-contact">
+            <CardHeading icon={MessageCircle} id="footer-contact">
+              Contact us
+            </CardHeading>
+            <ul className="mt-5 space-y-3.5">
               {contactItems.map((item) => (
                 <li key={item.label}>
                   <a
                     href={item.href}
                     {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="group flex items-start gap-3.5"
+                    className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
                   >
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/60 group-hover:bg-brand-500/15 group-hover:text-brand-200">
-                      <item.icon className="size-4" />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
+                      <item.icon className="size-3.5" />
                     </span>
-                    <span className="min-w-0">
-                      <span className="block text-[0.6rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
                         {item.label}
                       </span>
-                      <span className="mt-0.5 block break-words text-[0.88rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
+                      <span className="mt-0.5 block break-words text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
                         {item.value}
                       </span>
-                      <span className="mt-1 block text-[0.72rem] leading-snug text-brand-100/45">
+                      <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
                         {item.meta}
                       </span>
                     </span>
                     <ArrowUpRight
-                      className="mt-1 size-3.5 shrink-0 text-brand-100/25 transition group-hover:text-brand-300"
+                      className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
                       aria-hidden
                     />
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <ColumnHeading>Services</ColumnHeading>
-            <ul className="mt-5 space-y-2.5 text-[0.84rem]">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    className="inline-flex items-center gap-1.5 text-brand-100/65 transition hover:text-white"
-                  >
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-[0.84rem]">
-              {navLinks.slice(0, 4).map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="text-brand-100/65 transition hover:text-white">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          </section>
 
           {/* Opening hours */}
-          <div>
-            <ColumnHeading>Opening hours</ColumnHeading>
-            <dl className="mt-5 text-[0.82rem]">
+          <section className={cardClass} aria-labelledby="footer-hours">
+            <CardHeading icon={Clock} id="footer-hours">
+              Opening hours
+            </CardHeading>
+            <dl className="mt-4 text-[0.82rem]">
               {site.hours.map((entry) => (
                 <div
                   key={entry.day}
-                  className="flex items-baseline justify-between gap-4 border-b border-white/8 py-2 last:border-0 last:pb-0"
+                  className="flex items-baseline justify-between gap-4 border-b border-white/8 py-2 last:border-0"
                 >
                   <dt className="text-brand-100/55">{entry.day}</dt>
                   <dd className="whitespace-nowrap font-semibold tabular-nums text-white/90">
@@ -209,25 +220,55 @@ export function Footer() {
                 </div>
               ))}
             </dl>
-            <p className="mt-4 flex items-start gap-2 text-[0.72rem] leading-relaxed text-brand-100/45">
+            <p className="mt-4 flex items-start gap-2 rounded-xl border border-brand-400/15 bg-brand-500/8 p-3 text-[0.7rem] leading-relaxed text-brand-100/55">
               <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
-              Pickups and deliveries run within opening hours. Express loads collected before 12pm
-              return the same evening.
+              Express loads collected before 12pm return the same evening.
             </p>
-          </div>
+          </section>
+
+          {/* Services */}
+          <section className={cardClass} aria-labelledby="footer-services">
+            <CardHeading icon={WashingMachine} id="footer-services">
+              Our services
+            </CardHeading>
+            <ul className="mt-5 grid gap-x-4 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {services.map((service) => (
+                <li key={service.id}>
+                  <a
+                    href="#services"
+                    className="group inline-flex items-center gap-2 text-[0.82rem] text-brand-100/65 transition hover:text-white"
+                  >
+                    <span
+                      aria-hidden
+                      className="size-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-400"
+                    />
+                    {service.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-[0.8rem] font-bold text-white transition hover:bg-brand-500"
+            >
+              <WhatsAppIcon className="size-4" />
+              Chat with us on WhatsApp
+            </a>
+            <p className="mt-2.5 text-center text-[0.68rem] text-brand-100/35">
+              No account needed — we reply in minutes
+            </p>
+          </section>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-7 text-[0.75rem] text-brand-100/45 sm:flex-row sm:items-center sm:justify-between">
+        {/* Bottom bar */}
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[0.74rem] text-brand-100/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>Laundry care in Lagos, Nigeria.</span>
-            <a href="#top" className="inline-flex items-center gap-1.5 transition hover:text-white">
-              Back to top
-              <ArrowUp className="size-3.5" aria-hidden />
-            </a>
-          </div>
+          <p>Laundry care in Lagos, Nigeria · Open 7 days a week</p>
         </div>
       </div>
     </footer>
