@@ -32,10 +32,10 @@ export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeU
 )}`;
 
 export const navLinks = [
-  { label: "Services", href: "#services" },
+  { label: "Our services", href: "#services" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Why Kasfad", href: "#why-kasfad" },
+  { label: "Why choose us", href: "#why-kasfad" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#booking" },
 ] as const;
@@ -244,6 +244,27 @@ export const testimonials = [
     role: "Airbnb host, Ikoyi",
     quote:
       "I manage three short-lets and Kasfad handles all the bedding turnaround. Guests keep mentioning how fresh the rooms smell.",
+    rating: 5,
+  },
+  {
+    name: "Tunde B.",
+    role: "Ikeja GRA",
+    quote:
+      "Booked at 9pm, rider was at my gate before 8am the next morning. My shirts came back on hangers, not squeezed into a bag.",
+    rating: 5,
+  },
+  {
+    name: "Amaka E.",
+    role: "Gbagada",
+    quote:
+      "I have two kids and a full-time job. The weekly wash-and-fold plan is the single best subscription I pay for — genuinely.",
+    rating: 5,
+  },
+  {
+    name: "Segun F.",
+    role: "Facility manager, Victoria Island",
+    quote:
+      "We route all our office linen through Kasfad on a fixed weekly schedule. Invoices are clean, pickups are on time, no chasing.",
     rating: 5,
   },
 ];

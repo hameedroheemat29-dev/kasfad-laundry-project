@@ -32,7 +32,7 @@ export function Services() {
         <div className="grid items-end gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
             <SectionHeading
-              eyebrow="What we clean"
+              eyebrow="Our services"
               title={
                 <>
                   Every fabric gets the{" "}

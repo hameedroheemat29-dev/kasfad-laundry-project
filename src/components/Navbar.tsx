@@ -68,7 +68,7 @@ export function Navbar() {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-3 py-2 text-[0.85rem] font-semibold text-ink-800/80 transition hover:bg-brand-50 hover:text-brand-700"
+                className="rounded-full px-2.5 py-2 text-[0.82rem] font-semibold text-ink-800/80 transition hover:bg-brand-50 hover:text-brand-700"
               >
                 {link.label}
               </a>

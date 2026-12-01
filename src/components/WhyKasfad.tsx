@@ -45,11 +45,11 @@ export function WhyKasfad() {
               <div>
                 <SectionHeading
                   tone="light"
-                  eyebrow="Why Kasfad"
+                  eyebrow="Why choose us"
                   title={
                     <>
-                      The difference is in the{" "}
-                      <span className="text-brand-300">details we don&apos;t skip.</span>
+                      Why Lagos families and businesses{" "}
+                      <span className="text-brand-300">choose Kasfad.</span>
                     </>
                   }
                   description="Anyone can run a washing machine. We built Kasfad around the small things that keep your clothes looking new for longer."

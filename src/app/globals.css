@@ -125,8 +125,8 @@
     }
   }
 
-  /* Scroll reveal */
-  .reveal {
+  /* Scroll reveal — only hidden when JS is available (see layout.tsx) */
+  .js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition:
@@ -135,7 +135,7 @@
     will-change: opacity, transform;
   }
 
-  .reveal[data-visible="true"] {
+  .js .reveal[data-visible="true"] {
     opacity: 1;
     transform: none;
   }
@@ -242,7 +242,7 @@
     transition-duration: 0.001ms !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }
