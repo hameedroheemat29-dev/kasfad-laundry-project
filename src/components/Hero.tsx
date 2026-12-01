@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, Check, Clock, MapPin, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Check, Clock, MapPin, Sparkles } from "lucide-react";
 import { site, stats } from "@/lib/site";
 import { Reveal } from "./Reveal";
 
@@ -127,10 +127,6 @@ export function Hero() {
             <div className="relative mx-auto w-full max-w-[30rem] lg:max-w-none">
               <div
                 aria-hidden
-                className="absolute -right-6 -top-6 hidden size-32 rounded-full border border-dashed border-brand-400/50 sm:block"
-              />
-              <div
-                aria-hidden
                 className="absolute -bottom-5 -left-5 size-28 rounded-full bg-brand-200/50 blur-xl"
               />
 
@@ -143,49 +139,6 @@ export function Hero() {
                   sizes="(max-width: 1024px) 90vw, 520px"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/55 via-ink-950/0 to-ink-950/0" />
-                <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/25 bg-white/12 p-3 backdrop-blur-md">
-                  <div className="flex items-center gap-2.5">
-                    <span className="grid size-9 place-items-center rounded-full bg-white/90 text-brand-700">
-                      <Sparkles className="size-4" aria-hidden />
-                    </span>
-                    <div>
-                      <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/70">
-                        Studio quality
-                      </p>
-                      <p className="text-sm font-bold text-white">Cleaned, pressed, QC-checked</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* floating: pickup confirmed */}
-              <div className="absolute -left-3 top-10 hidden items-center gap-3 rounded-2xl bg-white/95 p-3.5 shadow-xl shadow-ink-900/10 ring-1 ring-ink-900/5 backdrop-blur sm:flex lg:-left-8">
-                <span className="grid size-9 place-items-center rounded-full bg-brand-500 text-white">
-                  <Check className="size-4" strokeWidth={3} aria-hidden />
-                </span>
-                <div>
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.14em] text-ink-600/70">
-                    Pickup confirmed
-                  </p>
-                  <p className="text-[0.82rem] font-bold text-ink-900">Today · 8:00 – 10:00 AM</p>
-                </div>
-              </div>
-
-              {/* floating: rating */}
-              <div className="absolute -right-2 bottom-24 rounded-2xl bg-white p-4 shadow-xl shadow-ink-900/10 ring-1 ring-ink-900/5 sm:-right-6">
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="size-3.5 fill-current" aria-hidden />
-                  ))}
-                </div>
-                <p className="mt-1.5 font-display text-2xl font-extrabold leading-none text-ink-950">
-                  4.9
-                  <span className="ml-0.5 text-sm font-semibold text-ink-600/70">/5</span>
-                </p>
-                <p className="mt-1 text-[0.68rem] font-semibold text-ink-600/80">
-                  320+ happy homes
-                </p>
               </div>
             </div>
           </Reveal>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, Droplets, Layers, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, Droplets, Layers, ShieldCheck, UserCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -98,22 +98,8 @@ export function WhyKasfad() {
                     sizes="(max-width: 1024px) 80vw, 420px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-950/50 via-transparent to-transparent" />
                 </div>
 
-                <div className="absolute -bottom-5 left-1/2 flex w-[85%] max-w-[16rem] -translate-x-1/2 items-center gap-3 rounded-2xl bg-white p-4 shadow-2xl shadow-ink-950/30">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700">
-                    <BadgeCheck className="size-5" aria-hidden />
-                  </span>
-                  <div>
-                    <p className="text-[0.63rem] font-bold uppercase tracking-[0.14em] text-ink-600/70">
-                      Care guarantee
-                    </p>
-                    <p className="text-[0.82rem] font-bold text-ink-900">
-                      Damage? We repair or replace.
-                    </p>
-                  </div>
-                </div>
               </Reveal>
             </div>
           </div>

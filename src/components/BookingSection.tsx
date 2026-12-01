@@ -38,10 +38,6 @@ export function BookingSection() {
                 sizes="(max-width: 1024px) 90vw, 360px"
                 className="h-36 w-full object-cover sm:h-44"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/70 via-transparent to-transparent" />
-              <p className="absolute bottom-3 left-4 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand-200">
-                Pressed, hung, ready
-              </p>
             </div>
 
             <span className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.16em] text-brand-200">
