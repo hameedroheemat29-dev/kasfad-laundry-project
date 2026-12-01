@@ -92,10 +92,10 @@ export function WhyKasfad() {
               <Reveal delay={120} className="relative">
                 <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 lg:max-w-none">
                   <Image
-                    src="/images/folded-laundry.jpg"
-                    alt="Crisply folded white and teal towels and pressed shirts prepared by Kasfad"
+                    src="/images/washing-machines.jpg"
+                    alt="Two front-loading washing machines with a basket of freshly laundered towels in the Kasfad laundry room"
                     fill
-                    sizes="(max-width: 1024px) 80vw, 420px"
+                    sizes="(max-width: 1024px) 80vw, 460px"
                     className="object-cover"
                   />
                 </div>
