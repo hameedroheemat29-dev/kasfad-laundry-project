@@ -1,7 +1,7 @@
 # Kasfad Laundry Services — Frontend
 
 A production-ready marketing site + booking flow for **Kasfad Laundry Services**, a laundry
-pickup & delivery business in Port Harcourt, Nigeria.
+pickup & delivery business in Lagos, Nigeria.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
 The brand palette is taken directly from the Kasfad logo (teal `#19A3AE`, deep navy `#103F55`).

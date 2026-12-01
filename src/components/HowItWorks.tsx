@@ -13,7 +13,7 @@ export function HowItWorks() {
             <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(6,30,42,0.6)]">
               <Image
                 src="/images/pickup-delivery-2.jpg"
-                alt="A Kasfad courier securing a teal laundry bag onto his scooter for a pickup in Port Harcourt"
+                alt="A Kasfad courier securing a teal laundry bag onto his scooter for a pickup in Lagos"
                 fill
                 sizes="(max-width: 1024px) 90vw, 520px"
                 className="object-cover"
@@ -67,7 +67,7 @@ export function HowItWorks() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4 text-brand-600" aria-hidden />
-                GRA Phase 2 studio
+                Lekki Phase 1 studio
               </span>
               <a
                 href={whatsappHref}

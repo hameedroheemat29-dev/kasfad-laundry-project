@@ -175,7 +175,7 @@ export function Pricing() {
         <Reveal delay={120}>
           <p className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-2 text-center text-[0.8rem] leading-relaxed text-ink-700/70">
             <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
-            Rates are starting prices in Port Harcourt. Your final bill is confirmed after we weigh
+            Rates are starting prices in Lagos. Your final bill is confirmed after we weigh
             or count your items at pickup — and we always tell you before we start.
           </p>
         </Reveal>

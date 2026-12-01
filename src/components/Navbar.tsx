@@ -30,7 +30,7 @@ export function Navbar() {
         <div className="shell flex items-center justify-between gap-6 py-2 text-[0.72rem] font-medium">
           <p className="flex items-center gap-2">
             <Sparkles className="size-3.5 text-brand-300" aria-hidden />
-            Free pickup on loads above 10kg — across Port Harcourt, Monday to Saturday
+            Free pickup on loads above 10kg — across Lagos, Monday to Saturday
           </p>
           <div className="flex items-center gap-4">
             <a

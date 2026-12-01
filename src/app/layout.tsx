@@ -7,19 +7,19 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL("https://kasfadlaundry.com"),
   title: {
-    default: `${site.name} — Laundry pickup & delivery in Port Harcourt`,
+    default: `${site.name} — Laundry pickup & delivery in Lagos`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   keywords: [
-    "laundry Port Harcourt",
+    "laundry Lagos",
     "wash and fold",
-    "dry cleaning Port Harcourt",
-    "laundry pickup and delivery",
+    "dry cleaning Lagos",
+    "laundry pickup and delivery Lagos",
     "Kasfad Laundry",
   ],
   openGraph: {
-    title: `${site.name} — Laundry pickup & delivery in Port Harcourt`,
+    title: `${site.name} — Laundry pickup & delivery in Lagos`,
     description: site.description,
     type: "website",
     locale: "en_NG",
