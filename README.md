@@ -20,8 +20,11 @@ npm run dev      # http://localhost:3000
 
 ```bash
 npm run build    # writes the static site to ./out
-npm start        # serves ./out locally (npx serve)
+npm start        # serves ./out on http://localhost:3000
 ```
+
+`npm start` uses the dependency-free static server in `scripts/serve-static.mjs`
+(HTML is served `no-cache`, hashed assets are cached aggressively).
 
 Requires Node.js 20.9+ (Node 22 recommended).
 
@@ -73,6 +76,9 @@ international format without `+`, e.g. `2348012345678`).
 ## Where things live
 
 ```
+scripts/
+└─ serve-static.mjs        # zero-dependency static server for ./out
+
 src/
 ├─ app/
 │  ├─ layout.tsx            # fonts, metadata, theme colour
