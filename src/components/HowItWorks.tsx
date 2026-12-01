@@ -10,12 +10,12 @@ export function HowItWorks() {
       <div className="shell grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative mx-auto w-full max-w-[28rem] lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(6,30,42,0.6)]">
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(6,30,42,0.6)]">
               <Image
-                src="/images/pickup-delivery.jpg"
-                alt="A Kasfad rider collecting a laundry bag from a customer's doorstep in Port Harcourt"
+                src="/images/pickup-delivery-2.jpg"
+                alt="A Kasfad courier securing a teal laundry bag onto his scooter for a pickup in Port Harcourt"
                 fill
-                sizes="(max-width: 1024px) 90vw, 480px"
+                sizes="(max-width: 1024px) 90vw, 520px"
                 className="object-cover"
               />
             </div>
