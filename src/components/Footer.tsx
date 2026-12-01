@@ -71,8 +71,10 @@ const contactItems = [
   },
 ];
 
-const cardClass =
-  "relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] sm:p-7";
+const cardBase =
+  "relative overflow-hidden rounded-2xl border p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-7";
+const cardClass = `${cardBase} border-white/12 bg-white/[0.055]`;
+const hoursCardClass = `${cardBase} border-brand-400/25 bg-brand-500/[0.07]`;
 
 function CardHeading({
   icon: Icon,
@@ -203,24 +205,34 @@ export function Footer() {
           </section>
 
           {/* Opening hours */}
-          <section className={cardClass} aria-labelledby="footer-hours">
-            <CardHeading icon={Clock} id="footer-hours">
-              Opening hours
-            </CardHeading>
-            <dl className="mt-4 text-[0.82rem]">
-              {site.hours.map((entry) => (
-                <div
-                  key={entry.day}
-                  className="flex items-baseline justify-between gap-4 border-b border-white/8 py-2 last:border-0"
-                >
-                  <dt className="text-brand-100/55">{entry.day}</dt>
-                  <dd className="whitespace-nowrap font-semibold tabular-nums text-white/90">
-                    {entry.time}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 flex items-start gap-2 rounded-xl border border-brand-400/15 bg-brand-500/8 p-3 text-[0.7rem] leading-relaxed text-brand-100/55">
+          <section className={hoursCardClass} aria-labelledby="footer-hours">
+            <div className="flex items-start justify-between gap-3">
+              <CardHeading icon={Clock} id="footer-hours">
+                Opening hours
+              </CardHeading>
+              <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-emerald-300">
+                Open 7 days
+              </span>
+            </div>
+
+            {/* the hours list itself, in its own container */}
+            <div className="mt-4 rounded-xl border border-white/10 bg-ink-950/45 px-4 py-1.5">
+              <dl className="text-[0.82rem]">
+                {site.hours.map((entry) => (
+                  <div
+                    key={entry.day}
+                    className="flex items-baseline justify-between gap-4 border-b border-white/8 py-2 last:border-0"
+                  >
+                    <dt className="text-brand-100/60">{entry.day}</dt>
+                    <dd className="whitespace-nowrap font-semibold tabular-nums text-white">
+                      {entry.time}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            <p className="mt-3.5 flex items-start gap-2 px-0.5 text-[0.7rem] leading-relaxed text-brand-100/50">
               <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
               Express loads collected before 12pm return the same evening.
             </p>

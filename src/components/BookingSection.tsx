@@ -97,10 +97,15 @@ export function BookingSection() {
                   <ArrowUpRight className="size-3.5 text-brand-300" aria-hidden />
                 </a>
               </div>
-              <p className="mt-4 flex items-center gap-1.5 text-[0.72rem] font-medium text-brand-100/55">
-                <Clock className="size-3.5" aria-hidden />
-                Mon – Fri 7am–8pm · Sat 8am–7pm · Sun 10am–4pm
-              </p>
+              <div className="mt-4 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
+                <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-brand-200/70">
+                  <Clock className="size-3.5" aria-hidden />
+                  Opening hours
+                </p>
+                <p className="mt-1 text-[0.72rem] font-medium leading-relaxed text-brand-100/60">
+                  Mon – Fri 7am – 8pm · Sat 8am – 7pm · Sun 10am – 4pm
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>
