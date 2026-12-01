@@ -16,9 +16,13 @@ export const site = {
   address: "14 Admiralty Way, Lekki Phase 1, Lagos",
   mapUrl: "https://maps.google.com/?q=Admiralty+Way+Lekki+Phase+1+Lagos",
   hours: [
-    { days: "Monday – Friday", time: "7:00 AM – 8:00 PM" },
-    { days: "Saturday", time: "8:00 AM – 7:00 PM" },
-    { days: "Sunday", time: "10:00 AM – 4:00 PM" },
+    { day: "Monday", time: "7:00 AM – 8:00 PM" },
+    { day: "Tuesday", time: "7:00 AM – 8:00 PM" },
+    { day: "Wednesday", time: "7:00 AM – 8:00 PM" },
+    { day: "Thursday", time: "7:00 AM – 8:00 PM" },
+    { day: "Friday", time: "7:00 AM – 8:00 PM" },
+    { day: "Saturday", time: "8:00 AM – 7:00 PM" },
+    { day: "Sunday", time: "10:00 AM – 4:00 PM" },
   ],
   socials: [
     { label: "Instagram", href: "https://instagram.com" },
