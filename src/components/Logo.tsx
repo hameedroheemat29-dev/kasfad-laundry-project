@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -15,12 +14,13 @@ export function Logo({ className, tone = "dark", showWordmark = true }: LogoProp
       aria-label="Kasfad Laundry Services — back to top"
       className={cn("group inline-flex items-center gap-3", className)}
     >
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src="/images/logo-mark.png"
         alt=""
         width={122}
         height={158}
-        priority
+        decoding="async"
         className="h-11 w-auto transition-transform duration-500 group-hover:-rotate-3 sm:h-12"
       />
       {showWordmark ? (

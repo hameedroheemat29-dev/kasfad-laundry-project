@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import { steps, whatsappHref } from "@/lib/site";
 import { Reveal } from "./Reveal";
@@ -11,12 +10,14 @@ export function HowItWorks() {
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative mx-auto w-full max-w-[28rem] lg:max-w-none">
             <div className="aspect-square overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(6,30,42,0.6)]">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/images/pickup-delivery-2.jpg"
                 alt="A Kasfad courier securing a teal laundry bag onto his scooter for a pickup in Lagos"
                 width={1408}
                 height={768}
-                sizes="(max-width: 1024px) 90vw, 520px"
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>

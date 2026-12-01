@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowUpRight, Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
 import { site, whatsappHref } from "@/lib/site";
 import { BookingForm } from "./BookingForm";
@@ -30,12 +29,14 @@ export function BookingSection() {
             />
 
             <div className="relative overflow-hidden rounded-2xl">
-              <Image
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
                 src="/images/pressing-service.jpg"
                 alt="A Kasfad specialist steam pressing a crisp white shirt"
-                width={900}
-                height={600}
-                sizes="(max-width: 1024px) 90vw, 360px"
+                width={1408}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="h-36 w-full object-cover sm:h-44"
               />
             </div>

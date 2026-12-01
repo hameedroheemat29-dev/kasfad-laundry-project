@@ -118,8 +118,8 @@ No runtime, no server functions, no secrets.
 
 - Fonts: Outfit (display) + Plus Jakarta Sans (body), self-hosted through Fontsource — no runtime
   calls to Google Fonts.
-- Images: generated brand photography in `public/images/`, served as plain static files (the
-  optimiser is off because the site is exported). Logo assets: `logo-mark.png` (mark),
+- Images: generated brand photography in `public/images/`, rendered as plain `<img>` tags with
+  explicit width/height (no runtime optimiser, no hydration surprises on a static export). Logo assets: `logo-mark.png` (mark),
   `logo.png` (app icon), `logo-original.png` (source upload).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.

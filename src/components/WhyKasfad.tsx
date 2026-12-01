@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Droplets, Layers, ShieldCheck, UserCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -91,12 +90,15 @@ export function WhyKasfad() {
 
               <Reveal delay={120} className="relative">
                 <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 lg:max-w-none">
-                  <Image
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
                     src="/images/washing-machines.jpg"
                     alt="Two front-loading washing machines with a basket of freshly laundered towels in the Kasfad laundry room"
-                    fill
-                    sizes="(max-width: 1024px) 80vw, 460px"
-                    className="object-cover"
+                    width={899}
+                    height={1125}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
 

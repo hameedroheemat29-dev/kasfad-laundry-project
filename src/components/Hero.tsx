@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Check, Clock, MapPin, Sparkles } from "lucide-react";
 import { site, stats } from "@/lib/site";
 import { Reveal } from "./Reveal";
@@ -131,13 +130,15 @@ export function Hero() {
               />
 
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_40px_80px_-40px_rgba(6,30,42,0.55)] sm:aspect-square lg:aspect-[4/5]">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src="/images/hero-laundry.jpg"
                   alt="A Kasfad laundry attendant folding freshly cleaned towels at our Lagos studio"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 520px"
-                  className="object-cover"
+                  width={1408}
+                  height={768}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
             </div>
