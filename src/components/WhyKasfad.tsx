@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Droplets, Layers, ShieldCheck, UserCheck } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
@@ -45,11 +44,11 @@ export function WhyKasfad() {
               <div>
                 <SectionHeading
                   tone="light"
-                  eyebrow="Why Kasfad"
+                  eyebrow="Why choose us"
                   title={
                     <>
-                      The difference is in the{" "}
-                      <span className="text-brand-300">details we don&apos;t skip.</span>
+                      Why Lagos families and businesses{" "}
+                      <span className="text-brand-300">choose Kasfad.</span>
                     </>
                   }
                   description="Anyone can run a washing machine. We built Kasfad around the small things that keep your clothes looking new for longer."
@@ -91,12 +90,15 @@ export function WhyKasfad() {
 
               <Reveal delay={120} className="relative">
                 <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 lg:max-w-none">
-                  <Image
-                    src="/images/folded-laundry.jpg"
-                    alt="Crisply folded white and teal towels and pressed shirts prepared by Kasfad"
-                    fill
-                    sizes="(max-width: 1024px) 80vw, 420px"
-                    className="object-cover"
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/washing-machines.jpg"
+                    alt="Two front-loading washing machines with a basket of freshly laundered towels in the Kasfad laundry room"
+                    width={899}
+                    height={1125}
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
                   />
                 </div>
 

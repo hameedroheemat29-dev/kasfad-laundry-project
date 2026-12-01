@@ -49,7 +49,7 @@ export function Footer() {
             </div>
             <p className="mt-5 max-w-xs text-[0.88rem] leading-relaxed text-brand-100/60">
               {site.name} — professional laundry, dry cleaning and pressing with pickup and delivery
-              across Port Harcourt. Fresh clothes, zero stress.
+              across Lagos. Fresh clothes, zero stress.
             </p>
             <div className="mt-6 flex items-center gap-2.5">
               {site.socials.map((social, index) => {
@@ -165,7 +165,7 @@ export function Footer() {
             © {year} {site.name}. All rights reserved.
           </p>
           <div className="flex items-center gap-5">
-            <span>Laundry care in Port Harcourt, Rivers State.</span>
+            <span>Laundry care in Lagos, Nigeria.</span>
             <a href="#top" className="inline-flex items-center gap-1.5 transition hover:text-white">
               Back to top
               <ArrowUp className="size-3.5" aria-hidden />

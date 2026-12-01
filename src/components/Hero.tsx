@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Check, Clock, MapPin, Sparkles } from "lucide-react";
 import { site, stats } from "@/lib/site";
 import { Reveal } from "./Reveal";
@@ -43,7 +42,7 @@ export function Hero() {
             <Reveal>
               <span className="eyebrow">
                 <Sparkles className="size-3.5" aria-hidden />
-                Port Harcourt&apos;s laundry specialists
+                Lagos&apos; laundry specialists
               </span>
             </Reveal>
 
@@ -60,7 +59,7 @@ export function Hero() {
             <Reveal delay={120}>
               <p className="mt-6 max-w-xl text-[1.02rem] leading-relaxed text-ink-700/85 sm:text-lg">
                 We pick up your laundry, treat every fabric the way it deserves, and bring it
-                back folded, pressed and beautifully fresh — right to your door in Port Harcourt.
+                back folded, pressed and beautifully fresh — right to your door in Lagos.
               </p>
             </Reveal>
 
@@ -116,7 +115,7 @@ export function Hero() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="size-3.5 text-brand-600" aria-hidden />
-                  Serving all of Port Harcourt
+                  Serving all of Lagos
                 </span>
               </div>
             </Reveal>
@@ -131,13 +130,15 @@ export function Hero() {
               />
 
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_40px_80px_-40px_rgba(6,30,42,0.55)] sm:aspect-square lg:aspect-[4/5]">
-                <Image
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
                   src="/images/hero-laundry.jpg"
-                  alt="A Kasfad laundry attendant folding freshly cleaned towels at our Port Harcourt studio"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 90vw, 520px"
-                  className="object-cover"
+                  alt="A Kasfad laundry attendant folding freshly cleaned towels at our Lagos studio"
+                  width={1408}
+                  height={768}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
             </div>

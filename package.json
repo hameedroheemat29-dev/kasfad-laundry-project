@@ -5,14 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "node scripts/serve-static.mjs",
+    "serve:out": "node scripts/serve-static.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
     "@hookform/resolvers": "^7.0.10",
-    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.85.0",
     "next": "^16.4.6",
     "react": "^19.3.1",

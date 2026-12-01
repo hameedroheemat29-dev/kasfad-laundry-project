@@ -21,7 +21,7 @@ export function Testimonials() {
         <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="Reviews"
+              eyebrow="Customer reviews"
               title={
                 <>
                   Trusted by <span className="text-brand-600">4,800+</span> homes and businesses.

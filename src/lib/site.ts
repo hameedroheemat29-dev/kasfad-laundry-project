@@ -8,13 +8,13 @@ export const site = {
   shortName: "Kasfad",
   tagline: "Fresh clothes. Zero stress.",
   description:
-    "Kasfad Laundry Services picks up, professionally cleans, and delivers your laundry across Port Harcourt — wash & fold, dry cleaning, pressing, bedding and more.",
+    "Kasfad Laundry Services picks up, professionally cleans, and delivers your laundry across Lagos — wash & fold, dry cleaning, pressing, bedding and more.",
   phoneDisplay: "+234 801 234 5678",
   phoneHref: "tel:+2348012345678",
   whatsappNumber: "2348012345678",
   email: "hello@kasfadlaundry.com",
-  address: "12 Aba Road, GRA Phase 2, Port Harcourt, Rivers State",
-  mapUrl: "https://maps.google.com/?q=Aba+Road+GRA+Phase+2+Port+Harcourt",
+  address: "14 Admiralty Way, Lekki Phase 1, Lagos",
+  mapUrl: "https://maps.google.com/?q=Admiralty+Way+Lekki+Phase+1+Lagos",
   hours: [
     { days: "Monday – Friday", time: "7:00 AM – 8:00 PM" },
     { days: "Saturday", time: "8:00 AM – 7:00 PM" },
@@ -32,10 +32,10 @@ export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeU
 )}`;
 
 export const navLinks = [
-  { label: "Services", href: "#services" },
+  { label: "Our services", href: "#services" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Why Kasfad", href: "#why-kasfad" },
+  { label: "Why choose us", href: "#why-kasfad" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#booking" },
 ] as const;
@@ -129,19 +129,20 @@ export const loadSizes = [
 ] as const;
 
 export const areas = [
-  "GRA Phase 1 & 2",
-  "D-Line",
-  "Rumuola",
-  "Woji",
-  "Trans-Amadi",
-  "Peter Odili Road",
-  "Ada George",
-  "Rumuokoro",
-  "Choba",
-  "Elelenwo",
-  "Ozuoba",
-  "Igwuruta",
-  "Other area in Port Harcourt",
+  "Lekki Phase 1",
+  "Ikate / Oniru",
+  "Victoria Island",
+  "Ikoyi",
+  "Ajah / Sangotedo",
+  "Chevron Drive",
+  "Yaba",
+  "Surulere",
+  "Ikeja GRA",
+  "Gbagada",
+  "Magodo",
+  "Maryland / Anthony",
+  "Festac / Ago Palace",
+  "Other area in Lagos",
 ] as const;
 
 export const timeSlots = [
@@ -226,23 +227,44 @@ export const stats = [
 export const testimonials = [
   {
     name: "Chidinma O.",
-    role: "Woji, Port Harcourt",
+    role: "Lekki Phase 1, Lagos",
     quote:
       "They picked up on Saturday morning and my family's clothes came back Monday evening, folded better than I ever could. I'm never going back.",
     rating: 5,
   },
   {
     name: "Emeka A.",
-    role: "GRA Phase 2",
+    role: "Victoria Island",
     quote:
       "My suits finally come back without that shiny press mark. The team actually reads the care labels — that alone earned my subscription.",
     rating: 5,
   },
   {
     name: "Blessing N.",
-    role: "Airbnb host, Peter Odili Road",
+    role: "Airbnb host, Ikoyi",
     quote:
       "I manage three short-lets and Kasfad handles all the bedding turnaround. Guests keep mentioning how fresh the rooms smell.",
+    rating: 5,
+  },
+  {
+    name: "Tunde B.",
+    role: "Ikeja GRA",
+    quote:
+      "Booked at 9pm, rider was at my gate before 8am the next morning. My shirts came back on hangers, not squeezed into a bag.",
+    rating: 5,
+  },
+  {
+    name: "Amaka E.",
+    role: "Gbagada",
+    quote:
+      "I have two kids and a full-time job. The weekly wash-and-fold plan is the single best subscription I pay for — genuinely.",
+    rating: 5,
+  },
+  {
+    name: "Segun F.",
+    role: "Facility manager, Victoria Island",
+    quote:
+      "We route all our office linen through Kasfad on a fixed weekly schedule. Invoices are clean, pickups are on time, no chasing.",
     rating: 5,
   },
 ];
@@ -254,7 +276,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you cover?",
-    a: "We currently pick up across Port Harcourt — GRA, D-Line, Rumuola, Woji, Trans-Amadi, Peter Odili Road, Ada George, Rumuokoro, Choba, Elelenwo and nearby areas. Outside these? Send us a message and we'll see what we can do.",
+    a: "We currently pick up across Lagos — Lekki, Ikate, Victoria Island, Ikoyi, Ajah, Chevron Drive, Yaba, Surulere, Ikeja GRA, Gbagada, Magodo, Maryland and nearby areas. Outside these? Send us a message and we'll see what we can do.",
   },
   {
     q: "What if my clothes are delicate?",
