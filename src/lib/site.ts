@@ -60,13 +60,13 @@ export const primaryPhone = contact.phones[0];
  */
 export const whatsappIntroMessage = [
   "Hello Kasfad Laundry Services 👋",
-  "I'd like to ask about your laundry service.",
+  "Good day! I'm messaging from your website to ask about your laundry service.",
   "",
-  "From your website: wash & fold from ₦200 per item, wash & iron from ₦500, iron only from ₦300, plus dry cleaning, bedding, curtains and sneakers — with pickup & delivery across Lagos, 7 days a week and an express same-day option.",
+  "From what I read, you do wash & fold from ₦200 per item, wash & iron from ₦500, dry cleaning, bedding and sneakers — with pickup & delivery across Lagos, 7 days a week and an express same-day option.",
   "",
-  "Please could you confirm:",
-  "• whether you pick up in my area",
-  "• the delivery fee for my location",
+  "Please could you tell me:",
+  "• if you pick up in my area",
+  "• what the delivery will cost",
   "• how soon my items would be ready",
   "",
   "Thank you!",
