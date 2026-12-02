@@ -164,18 +164,18 @@ No runtime, no server functions, no secrets.
   calls to Google Fonts.
 - Images: brand photography in `public/images/`, rendered as plain `<img>` tags with explicit
   width/height (no runtime optimiser, no hydration surprises on a static export). **Every photo
-  carries the full Kasfad lockup — the mark and the KASFAD wordmark together**, printed as one ink
-  where real merch would carry it: white on the courier's polo chest and delivery bag, white on the
-  presser's apron, white on the wicker laundry baskets, white on the attendant's polo in
-  `hero-laundry-branded.jpg`, and brand colour on the white washing-machine fascias. `bash
-  scripts/brand-photos.sh` rebuilds all five photos — plus `og-kasfad.jpg`, the 1200×630 social card
-  cut from the branded courier shot — from the clean originals with ImageMagick, so the branding is
-  reproducible and never double-printed. The white print is made from the artwork's own alpha
-  channel, which keeps the hanger, sparkles and swirl instead of collapsing into a blob. The hero
-  uses `hero-laundry-day-branded.jpg` as a full-bleed background behind the headline; the brand wash is
-  kept light so the machine lockup and basket label still read on phones and desktops. Logo assets:
-  `logo-mark.png` (mark), `logo.png` (app icon), `logo-transparent.png` (source upload),
-  `logo-original.png` (original file).
+  carries the Kasfad logo**, printed as one ink on clear surface without overlapping straps, seams,
+  plackets or hardware: a stacked mark + `KASFAD` wordmark centred on the courier's delivery bag,
+  the Kasfad crest on the small polo chest panels (`pickup-delivery-branded.jpg` and
+  `hero-laundry-branded.jpg`), and the horizontal mark + `KASFAD` lockup on the presser's apron,
+  wicker laundry baskets and white washing-machine panels. `bash scripts/brand-photos.sh` rebuilds
+  all five photos — plus `og-kasfad.jpg`, the 1200×630 social card cut from the branded courier shot —
+  from the clean originals with ImageMagick, so the branding is reproducible and never double-printed.
+  The white print is made from the artwork's own alpha channel, which keeps the hanger, sparkles
+  and swirl instead of collapsing into a blob. The hero uses `hero-laundry-day-branded.jpg` as a
+  full-bleed background behind the headline; the brand wash is kept light so the machine lockup
+  and basket label still read on phones and desktops. Logo assets: `logo-mark.png` (mark),
+  `logo.png` (app icon), `logo-transparent.png` (source upload), `logo-original.png` (original file).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.
 - SEO: metadata, Open Graph, semantic landmarks.

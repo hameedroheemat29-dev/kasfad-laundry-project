@@ -54,12 +54,12 @@ createServer((request, response) => {
     return;
   }
 
-  const isHtml = filePath.endsWith(".html");
-  response.writeHead(isHtml ? 200 : 200, {
+  const isHashed = filePath.startsWith(join(root, "_next", "static"));
+  response.writeHead(200, {
     "content-type": types[extname(filePath)] ?? "application/octet-stream",
-    // Hashed assets can be cached hard; HTML must always revalidate so a
-    // redeploy is picked up immediately.
-    "cache-control": isHtml ? "no-cache, must-revalidate" : "public, max-age=31536000, immutable",
+    // Only Next's content-hashed bundles are safe to cache forever; HTML and
+    // static assets under /images/ must revalidate so updated photos show up.
+    "cache-control": isHashed ? "public, max-age=31536000, immutable" : "no-cache, must-revalidate",
   });
   createReadStream(filePath).pipe(response);
 }).listen(port, host, () => {
