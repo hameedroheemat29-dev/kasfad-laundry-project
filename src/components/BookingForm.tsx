@@ -110,12 +110,8 @@ export function BookingForm() {
     return (
       <div className="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[0_30px_70px_-50px_rgba(6,30,42,0.6)] sm:p-9">
         <div className="flex flex-col items-center text-center">
-          <span className="relative grid size-16 place-items-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-200">
-            <span
-              aria-hidden
-              className="absolute inset-0 animate-pulse-ring rounded-full bg-brand-300/40"
-            />
-            <Check className="relative size-8" strokeWidth={3} aria-hidden />
+          <span className="grid size-16 place-items-center rounded-full bg-brand-50 text-brand-600 ring-1 ring-brand-200">
+            <Check className="size-8" strokeWidth={3} aria-hidden />
           </span>
           <h3 className="mt-5 font-display text-2xl font-extrabold text-ink-950 sm:text-[1.7rem]">
             Your request is ready

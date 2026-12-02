@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  ArrowUp,
   ArrowUpRight,
   Clock,
   Copy as CopyIcon,
@@ -59,18 +58,10 @@ export function Footer() {
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-ink-950 text-brand-100/70">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-0 size-[28rem] rounded-full bg-brand-500/10 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 size-[24rem] rounded-full bg-brand-400/8 blur-[120px]"
-      />
 
       <div className="shell relative py-14 sm:py-16">
         {/* Top strip — brand on the left, back-to-top on the right */}
-        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-start lg:justify-between">
+        <div className="border-b border-white/10 pb-10">
           <div className="max-w-md">
             <div className="inline-flex rounded-2xl bg-white/95 px-4 py-3 shadow-lg shadow-ink-950/30 ring-1 ring-white/20">
               <Logo tone="dark" />
@@ -91,16 +82,6 @@ export function Footer() {
             </div>
           </div>
 
-          <a
-            href="#top"
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-[0.78rem] font-semibold text-brand-100/80 transition hover:border-brand-300 hover:bg-brand-500 hover:text-white"
-          >
-            <ArrowUp
-              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
-              aria-hidden
-            />
-            Back to top
-          </a>
         </div>
 
         {/* Cards */}

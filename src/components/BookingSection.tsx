@@ -16,10 +16,6 @@ export function BookingSection() {
       id="booking"
       className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3f9fa_100%)] py-20 sm:py-24"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 rounded-full bg-brand-100/50 blur-[120px]"
-      />
       <div className="shell relative grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
         <Reveal>
           <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-6 text-white sm:p-8 lg:sticky lg:top-28">
