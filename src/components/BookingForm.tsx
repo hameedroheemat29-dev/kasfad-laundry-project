@@ -34,6 +34,7 @@ type BookingResult = {
   pickupDate: string;
   timeSlot: string;
   whatsappUrl: string;
+  whatsappOpened: boolean;
   savedOnDevice: boolean;
 };
 
@@ -91,8 +92,19 @@ export function BookingForm() {
       createdAt: new Date().toISOString(),
     };
 
-    // Static site: nothing leaves the browser until the customer taps WhatsApp.
+    // Static site: nothing leaves the browser until the request goes to WhatsApp.
     const savedOnDevice = saveBooking(stored);
+    const whatsappUrl = buildWhatsAppUrl(stored);
+
+    // Hand straight over to Kasfad's WhatsApp. Called synchronously inside the
+    // submit handler so the browser treats it as a user gesture; if the pop-up
+    // is blocked the confirmation screen keeps a button that does the same.
+    let whatsappOpened = false;
+    try {
+      whatsappOpened = Boolean(window.open(whatsappUrl, "_blank", "noopener,noreferrer"));
+    } catch {
+      whatsappOpened = false;
+    }
 
     setResult({
       reference,
@@ -100,7 +112,8 @@ export function BookingForm() {
       service: services.find((service) => service.id === values.service)?.title ?? values.service,
       pickupDate: values.pickupDate,
       timeSlot: values.timeSlot,
-      whatsappUrl: buildWhatsAppUrl(stored),
+      whatsappUrl,
+      whatsappOpened,
       savedOnDevice,
     });
     reset();
@@ -117,8 +130,17 @@ export function BookingForm() {
             Your request is ready
           </h3>
           <p className="mt-2 max-w-md text-[0.92rem] leading-relaxed text-ink-700/80">
-            One last step: send it to our dispatch team on WhatsApp and we&apos;ll confirm your
-            pickup window.
+            {result.whatsappOpened ? (
+              <>
+                Your request is open in Kasfad&apos;s WhatsApp — press send there and our dispatch
+                team will confirm your pickup window.
+              </>
+            ) : (
+              <>
+                One last step: send it to Kasfad&apos;s WhatsApp with the button below and
+                we&apos;ll confirm your pickup window.
+              </>
+            )}
           </p>
         </div>
 
@@ -156,7 +178,7 @@ export function BookingForm() {
             rel="noreferrer"
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-brand-700"
           >
-            Send request on WhatsApp
+            {result.whatsappOpened ? "Open WhatsApp again" : "Send request on WhatsApp"}
             <ArrowRight className="size-4" aria-hidden />
           </a>
           <button
@@ -592,7 +614,7 @@ export function BookingForm() {
 
       <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
         <MessageSquare className="size-3.5 text-brand-500" aria-hidden />
-        Your request is prepared on this device and sent over WhatsApp — no account needed.
+        Your request goes straight to Kasfad&apos;s WhatsApp — no account needed.
       </p>
       <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
         Prefer to talk?{" "}
