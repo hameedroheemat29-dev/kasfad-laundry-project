@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   ArrowRight,
-  CalendarDays,
   Check,
   Loader2,
   MessageSquare,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { bookingSchema, makeReference, todayISO, type BookingInput } from "@/lib/booking-schema";
-import { buildWhatsAppUrl, formatPickupDate, saveBooking, type StoredLine } from "@/lib/bookings";
+import { bookingSchema, makeReference, type BookingInput } from "@/lib/booking-schema";
+import { buildWhatsAppUrl, saveBooking, type StoredLine } from "@/lib/bookings";
 import { calculateLoad, type LoadItem } from "@/lib/items";
 import {
   areas,
@@ -22,7 +21,6 @@ import {
   deliveryOptions,
   formatNaira,
   services,
-  timeSlots,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./CopyButton";
@@ -33,15 +31,12 @@ type BookingResult = {
   total: number;
   itemCount: number;
   services: string[];
-  pickupDate: string;
-  timeSlot: string;
   whatsappUrl: string;
   whatsappOpened: boolean;
   savedOnDevice: boolean;
 };
 
 export function BookingForm() {
-  const [minDate, setMinDate] = useState("");
   const [result, setResult] = useState<BookingResult | null>(null);
   const [items, setItems] = useState<LoadItem[]>([newItemRow()]);
   const [itemsError, setItemsError] = useState<string | null>(null);
@@ -62,17 +57,11 @@ export function BookingForm() {
       address: "",
       area: "",
       services: [],
-      pickupDate: "",
-      timeSlot: "",
       deliveryOption: "standard",
       notes: "",
       consent: false,
     },
   });
-
-  useEffect(() => {
-    setMinDate(todayISO());
-  }, []);
 
   const watched = watch();
   const isExpress = watched.deliveryOption === "express";
@@ -132,8 +121,6 @@ export function BookingForm() {
       services: values.services.map(
         (id) => services.find((service) => service.id === id)?.title ?? id,
       ),
-      pickupDate: values.pickupDate,
-      timeSlot: values.timeSlot,
       whatsappUrl,
       whatsappOpened,
       savedOnDevice,
@@ -157,12 +144,12 @@ export function BookingForm() {
             {result.whatsappOpened ? (
               <>
                 Your request is open in Kasfad&apos;s WhatsApp — press send there and our dispatch
-                team will confirm your pickup window.
+                team will confirm your pickup time.
               </>
             ) : (
               <>
                 One last step: send it to Kasfad&apos;s WhatsApp with the button below and
-                we&apos;ll confirm your pickup window.
+                we&apos;ll confirm your pickup time.
               </>
             )}
           </p>
@@ -182,12 +169,6 @@ export function BookingForm() {
           <div className="flex items-center justify-between gap-4">
             <dt className="font-semibold text-ink-700/75">Items</dt>
             <dd className="text-right font-semibold text-ink-900">{result.itemCount}</dd>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <dt className="font-semibold text-ink-700/75">Pickup</dt>
-            <dd className="text-right font-semibold text-ink-900">
-              {formatPickupDate(result.pickupDate)} · {result.timeSlot}
-            </dd>
           </div>
           <div className="flex items-center justify-between gap-4 border-t border-brand-200 pt-3">
             <dt className="font-semibold text-ink-700/75">Estimated total</dt>
@@ -459,61 +440,6 @@ export function BookingForm() {
           {itemsError ? <p className="field-error">{itemsError}</p> : null}
         </div>
 
-        <div>
-          <label className="field-label" htmlFor="pickupDate">
-            Pickup date <span className="text-brand-600">*</span>
-          </label>
-          <div className="relative">
-            <input
-              id="pickupDate"
-              type="date"
-              min={minDate || undefined}
-              className="field pl-9"
-              aria-invalid={Boolean(errors.pickupDate)}
-              aria-describedby={errors.pickupDate ? "pickupDate-error" : undefined}
-              {...register("pickupDate")}
-            />
-            <CalendarDays
-              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-brand-600"
-              aria-hidden
-            />
-          </div>
-          {errors.pickupDate ? (
-            <p className="field-error" id="pickupDate-error">
-              {errors.pickupDate.message}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <label className="field-label" htmlFor="timeSlot">
-            Preferred time slot <span className="text-brand-600">*</span>
-          </label>
-          <input
-            id="timeSlot"
-            type="text"
-            list="pickup-windows"
-            placeholder="e.g. 10:00 AM – 12:00 PM"
-            className="field"
-            aria-invalid={Boolean(errors.timeSlot)}
-            aria-describedby={errors.timeSlot ? "timeSlot-error" : "timeSlot-hint"}
-            {...register("timeSlot")}
-          />
-          <datalist id="pickup-windows">
-            {timeSlots.map((slot) => (
-              <option key={slot} value={slot} />
-            ))}
-          </datalist>
-          <p className="field-hint" id="timeSlot-hint">
-            Pick a window or type your own time.
-          </p>
-          {errors.timeSlot ? (
-            <p className="field-error" id="timeSlot-error">
-              {errors.timeSlot.message}
-            </p>
-          ) : null}
-        </div>
-
         <div className="sm:col-span-2">
           <span className="field-label">Delivery speed</span>
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -677,8 +603,11 @@ export function BookingForm() {
       </p>
       <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
         Prefer to talk?{" "}
-        <a href={contact.phones[0].href} className="font-semibold text-brand-700 hover:underline">
-          Call {contact.phones[0].display}
+        <a
+          href={contact.bookingPhone.href}
+          className="font-semibold text-brand-700 hover:underline"
+        >
+          Call {contact.bookingPhone.display}
         </a>
         {" "}— we&apos;ll take your request over the phone.
       </p>

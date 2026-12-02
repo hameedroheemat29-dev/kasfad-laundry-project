@@ -14,7 +14,7 @@ const plans = [
       "Machine washed, colour-sorted",
       "Skin-friendly, eco detergents",
       "Folded and bagged",
-      "24-hour standard turnaround",
+      "3–5 days standard turnaround",
       "Pickup & delivery from ₦1,000",
     ],
     cta: "Start with wash only",
@@ -28,7 +28,7 @@ const plans = [
     features: [
       "Washed, pressed and hung",
       "Crease, collar and cuff finish",
-      "24-hour standard turnaround",
+      "3–5 days standard turnaround",
       "Express fast-track (+50%), ready time confirmed",
       "Stain treatment on request",
       "Care guarantee on every item",
@@ -44,7 +44,7 @@ const plans = [
     features: [
       "Steam pressed on hangers",
       "Crisp collars and pleats",
-      "24-hour turnaround",
+      "3–5 days standard turnaround",
       "Express fast-track available",
       "Re-press if we miss a crease",
     ],

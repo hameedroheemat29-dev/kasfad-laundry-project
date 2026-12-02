@@ -53,11 +53,10 @@ Requires Node.js 20.9+ (Node 22 recommended).
 
 Full name, phone/WhatsApp, email, pickup area (free text with Lagos suggestions), pickup address,
 services needed (multi-select — one or many), an item-by-item request (garment, the care wanted
-for that garment, and a quantity, repeatable), pickup date (past dates blocked), preferred pickup
-window (free text with suggested slots), delivery speed, notes, consent. The estimate recalculates
-live per line, plus express and delivery.
+for that garment, and a quantity, repeatable), delivery speed, notes, consent. The estimate
+recalculates live per line, plus express and delivery.
 
-Delivery speed is **standard** (wash & fold 24 hrs, dry cleaning 48 hrs) or **express** (+50% of the
+Delivery speed is **standard** (3–5 days) or **express** (+50% of the
 cleaning cost). Express promises priority handling, not a guaranteed same-day finish: heavy denim,
 duvets, thick towels, leather and sneakers cannot always be washed and dried in a day, so both the
 form and the calculator say the exact ready time is confirmed by Kasfad at pickup, and the express
@@ -86,14 +85,15 @@ There is no server to post to, so the flow is:
    a refresh on that device (`src/lib/bookings.ts`).
 3. **Hand off to WhatsApp** — submitting opens Kasfad's WhatsApp (2349030899870) straight away with a
    pre-filled message; the success screen keeps the same button if the browser blocked the pop-up. The message carries the reference,
-   contact details, service, pickup window, address, notes and estimate, ready to send to the
+   contact details, services, itemised list, address, delivery speed, notes and estimate, ready to send to the
    business number. That message is the actual delivery channel.
 
 Nothing is transmitted automatically and no customer data is stored on a server. If storage is
 blocked (private browsing, full quota), the request still goes through WhatsApp.
 
 The WhatsApp buttons point at `contact.whatsappNumber` in `src/lib/site.ts` (digits only,
-international format without `+`, e.g. `2349030899870`); `contact.phones` holds the call lines and
+international format without `+`, e.g. `2349030899870`); `contact.phones` holds the call lines,
+`contact.bookingPhone` holds the "Prefer to talk?" line under the booking form (`0903 089 9870`), and
 `contact.addressLine` / `contact.mapUrl` the walk-in location. Change them there and every page,
 button and hand-off follows.
 
@@ -127,7 +127,7 @@ Everything customer-facing lives in **`src/lib/site.ts`**:
 - `contact` — WhatsApp line, service area / address and the Moniepoint account used on the site
 - `services` — service list, descriptions, rates and turnaround times
 - `priceList` / `extraServices` / `priceNotes` — the item-by-item price sheet
-- `loadSizes`, `areas`, `timeSlots`, `deliveryOptions`, `DELIVERY_FEE` — form options
+- `areas`, `deliveryOptions`, `DELIVERY_FEE` — form options
 - `estimateTotal()` — how the live estimate is calculated (items × rate + express + delivery)
 - `steps`, `stats`, `testimonials`, `faqs`, `navLinks` — page copy
 
@@ -136,7 +136,7 @@ Everything customer-facing lives in **`src/lib/site.ts`**:
 > | What | Value |
 > | --- | --- |
 > | WhatsApp (chat buttons) | `+234 903 089 9870` (`2349030899870`) |
-> | Calls | `0815 443 1670`, `0813 947 9038` |
+> | Calls | `0815 443 1670`, `0813 947 9038` (Booking form callout: `0903 089 9870`) |
 > | Location | 39, Abu-Alfred Street, Obawole, Lagos State |
 > | Transfer | Moniepoint · `9030899870` · OLADIPUPO TOHEEB |
 >
