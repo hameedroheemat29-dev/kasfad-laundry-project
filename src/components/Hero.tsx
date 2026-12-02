@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 const promises = [
   "Wash & iron from ₦500",
-  "Express same-day option",
+  "Express fast-track option",
   "Pay on delivery",
 ];
 
@@ -46,7 +46,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={60}>
-              <h1 className="mt-6 font-display text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.03em] text-ink-950 sm:text-6xl xl:text-[4.1rem]">
+              <h1 className="mt-5 font-display text-[1.95rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950 sm:mt-6 sm:text-6xl xl:text-[4.1rem]">
                 Laundry day,
                 <br />
                 <span className="text-brand-600">handled with care.</span>

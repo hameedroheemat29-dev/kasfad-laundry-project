@@ -13,24 +13,26 @@ import {
   Sparkles,
 } from "lucide-react";
 import { bookingSchema, makeReference, todayISO, type BookingInput } from "@/lib/booking-schema";
-import { buildWhatsAppUrl, formatPickupDate, saveBooking } from "@/lib/bookings";
+import { buildWhatsAppUrl, formatPickupDate, saveBooking, type StoredLine } from "@/lib/bookings";
+import { calculateLoad, type LoadItem } from "@/lib/items";
 import {
   areas,
-  deliveryOptions,
-  estimateTotal,
-  formatNaira,
   contact,
-  loadSizes,
+  DELIVERY_FEE,
+  deliveryOptions,
+  formatNaira,
   services,
   timeSlots,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./CopyButton";
+import { ItemBuilder, newItemRow } from "./ItemBuilder";
 
 type BookingResult = {
   reference: string;
-  estimate: number | null;
-  service: string;
+  total: number;
+  itemCount: number;
+  services: string[];
   pickupDate: string;
   timeSlot: string;
   whatsappUrl: string;
@@ -41,12 +43,13 @@ type BookingResult = {
 export function BookingForm() {
   const [minDate, setMinDate] = useState("");
   const [result, setResult] = useState<BookingResult | null>(null);
+  const [items, setItems] = useState<LoadItem[]>([newItemRow()]);
+  const [itemsError, setItemsError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     watch,
-    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<BookingInput>({
@@ -57,10 +60,10 @@ export function BookingForm() {
       phone: "",
       email: "",
       address: "",
-      service: "" as BookingInput["service"],
-      itemCount: "",
+      area: "",
+      services: [],
       pickupDate: "",
-      timeSlot: "" as BookingInput["timeSlot"],
+      timeSlot: "",
       deliveryOption: "standard",
       notes: "",
       consent: false,
@@ -72,26 +75,39 @@ export function BookingForm() {
   }, []);
 
   const watched = watch();
-  const itemCount = Number(watched.itemCount) || 0;
-  const estimate = estimateTotal({
-    service: watched.service,
-    itemCount: watched.itemCount,
-    deliveryOption: watched.deliveryOption,
-  });
-  const isQuote = services.find((service) => service.id === watched.service)?.unit === "quote";
+  const isExpress = watched.deliveryOption === "express";
+  const wantsCorporate = (watched.services ?? []).includes("corporate");
+  const totals = calculateLoad(items, { express: isExpress, deliveryFee: DELIVERY_FEE });
 
   const onSubmit = async (values: BookingInput) => {
+    if (items.length === 0) {
+      setItemsError("Add at least one item so we know what to clean.");
+      return;
+    }
+    setItemsError(null);
+
     const reference = makeReference();
-    const total = estimateTotal({
-      service: values.service,
-      itemCount: values.itemCount,
-      deliveryOption: values.deliveryOption,
-    })?.total ?? null;
+    const load = calculateLoad(items, {
+      express: values.deliveryOption === "express",
+      deliveryFee: DELIVERY_FEE,
+    });
+    const lines: StoredLine[] = load.lines.map((line) => ({
+      name: line.garment.name,
+      care: line.careLabel,
+      qty: line.qty,
+      unitPrice: line.unitPrice,
+      subtotal: line.subtotal,
+    }));
+
     const stored = {
       ...values,
-      itemCount: Number(values.itemCount),
+      items: lines,
+      itemCount: load.itemCount,
+      itemsTotal: load.itemsTotal,
+      expressFee: load.expressFee,
+      deliveryFee: load.deliveryFee,
+      estimatedTotal: load.total,
       reference,
-      estimatedTotal: total,
       createdAt: new Date().toISOString(),
     };
 
@@ -111,15 +127,20 @@ export function BookingForm() {
 
     setResult({
       reference,
-      estimate: total,
-      service: services.find((service) => service.id === values.service)?.title ?? values.service,
+      total: load.total,
+      itemCount: load.itemCount,
+      services: values.services.map(
+        (id) => services.find((service) => service.id === id)?.title ?? id,
+      ),
       pickupDate: values.pickupDate,
       timeSlot: values.timeSlot,
       whatsappUrl,
       whatsappOpened,
       savedOnDevice,
     });
+
     reset();
+    setItems([newItemRow()]);
   };
 
   if (result) {
@@ -154,9 +175,13 @@ export function BookingForm() {
               {result.reference}
             </dd>
           </div>
+          <div className="flex items-start justify-between gap-4">
+            <dt className="font-semibold text-ink-700/75">Services</dt>
+            <dd className="text-right font-semibold text-ink-900">{result.services.join(" · ")}</dd>
+          </div>
           <div className="flex items-center justify-between gap-4">
-            <dt className="font-semibold text-ink-700/75">Service</dt>
-            <dd className="text-right font-semibold text-ink-900">{result.service}</dd>
+            <dt className="font-semibold text-ink-700/75">Items</dt>
+            <dd className="text-right font-semibold text-ink-900">{result.itemCount}</dd>
           </div>
           <div className="flex items-center justify-between gap-4">
             <dt className="font-semibold text-ink-700/75">Pickup</dt>
@@ -164,14 +189,12 @@ export function BookingForm() {
               {formatPickupDate(result.pickupDate)} · {result.timeSlot}
             </dd>
           </div>
-          {result.estimate ? (
-            <div className="flex items-center justify-between gap-4 border-t border-brand-200 pt-3">
-              <dt className="font-semibold text-ink-700/75">Estimated total</dt>
-              <dd className="font-display text-lg font-extrabold text-ink-950">
-                {formatNaira(result.estimate)}
-              </dd>
-            </div>
-          ) : null}
+          <div className="flex items-center justify-between gap-4 border-t border-brand-200 pt-3">
+            <dt className="font-semibold text-ink-700/75">Estimated total</dt>
+            <dd className="font-display text-lg font-extrabold text-ink-950">
+              {formatNaira(result.total)}
+            </dd>
+          </div>
         </dl>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
@@ -214,9 +237,7 @@ export function BookingForm() {
 
         <p className="mt-4 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
-          {result.savedOnDevice
-            ? "This reference is also saved on this device. "
-            : ""}
+          {result.savedOnDevice ? "This reference is also saved on this device. " : ""}
           Keep it handy — quote it when you message us on WhatsApp and we&apos;ll pull up your
           booking instantly.
         </p>
@@ -228,7 +249,7 @@ export function BookingForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[0_30px_70px_-50px_rgba(6,30,42,0.6)] sm:p-8"
+      className="rounded-[1.75rem] border border-ink-900/8 bg-white p-5 shadow-[0_30px_70px_-50px_rgba(6,30,42,0.6)] sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -368,102 +389,74 @@ export function BookingForm() {
           ) : null}
         </div>
 
-        <div>
-          <label className="field-label" htmlFor="service">
-            Service needed <span className="text-brand-600">*</span>
-          </label>
-          <select
-            id="service"
-            className="field"
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "service-error" : undefined}
-            {...register("service")}
-          >
-            <option value="">Choose a service</option>
-            {services.map((service) => (
-              <option key={service.id} value={service.id}>
-                {service.title} — {service.priceLabel}
-              </option>
-            ))}
-          </select>
-          {errors.service ? (
-            <p className="field-error" id="service-error">
-              {errors.service.message}
-            </p>
-          ) : null}
+        {/* Services — one or many */}
+        <div className="sm:col-span-2">
+          <span className="field-label">
+            Services needed <span className="text-brand-600">*</span>
+          </span>
+          <p className="field-hint -mt-0.5 mb-2">
+            Choose as many as you need — wash &amp; fold, dry cleaning, ironing, bedding and more.
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {services.map((service) => {
+              const id = `service-${service.id}`;
+              const chosen = (watched.services ?? []) as string[];
+              const checked = chosen.includes(service.id);
+              return (
+                <label
+                  key={service.id}
+                  htmlFor={id}
+                  className={cn(
+                    "flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition",
+                    checked
+                      ? "border-brand-500 bg-brand-50 ring-1 ring-brand-400"
+                      : "border-[#d7e5e9] bg-white hover:border-brand-300",
+                  )}
+                >
+                  <input
+                    id={id}
+                    type="checkbox"
+                    value={service.id}
+                    className="mt-0.5 size-4 accent-brand-600"
+                    {...register("services")}
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-[0.83rem] font-bold text-ink-900">
+                      {service.title}
+                    </span>
+                    <span className="mt-0.5 block text-[0.72rem] font-medium text-ink-700/65">
+                      {service.priceLabel}
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+          {errors.services ? <p className="field-error">{errors.services.message}</p> : null}
         </div>
 
-        <div>
-          <label className="field-label" htmlFor="itemCount">
-            How many items? <span className="text-brand-600">*</span>
-          </label>
-          <div className="flex items-stretch gap-2">
-            <button
-              type="button"
-              onClick={() =>
-                setValue("itemCount", String(Math.max(1, itemCount - 1)), {
-                  shouldValidate: true,
-                  shouldDirty: true,
-                })
-              }
-              aria-label="One item fewer"
-              className="grid w-11 shrink-0 place-items-center rounded-xl border border-ink-900/12 text-lg font-bold text-ink-800 transition hover:border-brand-400 hover:text-brand-700"
-            >
-              −
-            </button>
-            <input
-              id="itemCount"
-              type="number"
-              inputMode="numeric"
-              min={1}
-              max={100}
-              step={1}
-              placeholder="e.g. 8"
-              className="field text-center"
-              aria-invalid={Boolean(errors.itemCount)}
-              aria-describedby={errors.itemCount ? "itemCount-error" : "itemCount-hint"}
-              {...register("itemCount")}
-            />
-            <button
-              type="button"
-              onClick={() =>
-                setValue("itemCount", String(Math.min(100, (itemCount || 0) + 1)), {
-                  shouldValidate: true,
-                  shouldDirty: true,
-                })
-              }
-              aria-label="One more item"
-              className="grid w-11 shrink-0 place-items-center rounded-xl border border-ink-900/12 text-lg font-bold text-ink-800 transition hover:border-brand-400 hover:text-brand-700"
-            >
-              +
-            </button>
+        {/* Item-by-item request */}
+        <div className="sm:col-span-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="field-label">
+              What needs cleaning? <span className="text-brand-600">*</span>
+            </span>
+            <span className="text-[0.72rem] font-semibold text-ink-700/55">
+              {totals.itemCount} {totals.itemCount === 1 ? "item" : "items"}
+            </span>
           </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {loadSizes.map((size) => (
-              <button
-                key={size.value}
-                type="button"
-                onClick={() =>
-                  setValue("itemCount", String(size.units), {
-                    shouldValidate: true,
-                    shouldDirty: true,
-                  })
-                }
-                className="rounded-full border border-ink-900/10 bg-white px-2.5 py-1 text-[0.68rem] font-semibold text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
-              >
-                {size.label} · {size.range}
-              </button>
-            ))}
-          </div>
-          {errors.itemCount ? (
-            <p className="field-error" id="itemCount-error">
-              {errors.itemCount.message}
-            </p>
-          ) : (
-            <p className="field-hint" id="itemCount-hint">
-              Count shirts, trousers, gowns, bedding — one line each.
-            </p>
-          )}
+          <p className="field-hint -mt-0.5 mb-2.5">
+            One line per garment, then tell us the service you want for it. Prices follow the Kasfad
+            sheet.
+          </p>
+          <ItemBuilder
+            items={items}
+            onChange={(next) => {
+              setItems(next);
+              if (next.length > 0) setItemsError(null);
+            }}
+          />
+          {itemsError ? <p className="field-error">{itemsError}</p> : null}
         </div>
 
         <div>
@@ -558,6 +551,11 @@ export function BookingForm() {
               );
             })}
           </div>
+          <p className="field-hint mt-2">
+            Express puts your load at the front of the queue. We confirm the exact ready time at
+            pickup — heavy denim, duvets, thick towels, leather and sneakers cannot always be washed
+            and dried the same day, so we tell you when it will really be done.
+          </p>
           {errors.deliveryOption ? (
             <p className="field-error">{errors.deliveryOption.message}</p>
           ) : null}
@@ -586,38 +584,41 @@ export function BookingForm() {
             Estimated total
           </p>
           <p className="font-display text-xl font-extrabold text-ink-950">
-            {isQuote
-              ? "Custom quote"
-              : estimate
-                ? formatNaira(estimate.total)
-                : "—"}
+            {formatNaira(totals.total)}
           </p>
         </div>
-        {isQuote ? (
-          <p className="mt-1.5 text-[0.78rem] font-medium text-ink-700/70">
-            Corporate and bulk loads are quoted per contract. Send the form and we&apos;ll come back
-            with a price.
-          </p>
-        ) : estimate ? (
+
+        {totals.itemCount > 0 ? (
           <div className="mt-2 space-y-1 text-[0.78rem] font-medium text-ink-700/75">
             <div className="flex items-center justify-between gap-3">
               <span>
-                Cleaning · {formatNaira(estimate.service.rate)} × {estimate.itemCount} items
+                Cleaning · {totals.itemCount} {totals.itemCount === 1 ? "item" : "items"}
               </span>
-              <span className="tabular-nums text-ink-900">{formatNaira(estimate.cleaning)}</span>
+              <span className="tabular-nums text-ink-900">{formatNaira(totals.itemsTotal)}</span>
             </div>
-            {estimate.expressFee > 0 ? (
+            {totals.expressFee > 0 ? (
               <div className="flex items-center justify-between gap-3">
                 <span>Express service · +50%</span>
                 <span className="tabular-nums text-ink-900">
-                  {formatNaira(estimate.expressFee)}
+                  {formatNaira(totals.expressFee)}
                 </span>
               </div>
             ) : null}
+            {isExpress ? (
+              <p className="pt-1 text-[0.74rem] font-semibold leading-relaxed text-brand-800">
+                Ready time: to be confirmed — we tell you exactly when the load will be done, and
+                some items need longer than a day to dry.
+              </p>
+            ) : null}
             <div className="flex items-center justify-between gap-3">
               <span>Delivery · from, by location</span>
-              <span className="tabular-nums text-ink-900">{formatNaira(estimate.deliveryFee)}</span>
+              <span className="tabular-nums text-ink-900">{formatNaira(totals.deliveryFee)}</span>
             </div>
+            {wantsCorporate ? (
+              <p className="pt-1 text-[0.74rem] font-medium leading-relaxed text-brand-800">
+                Corporate &amp; bulk is quoted per contract — we&apos;ll confirm that price with you.
+              </p>
+            ) : null}
             <p className="pt-1 text-[0.72rem] leading-relaxed text-ink-700/55">
               Estimate only — the final bill is confirmed when we count your items at pickup, and
               delivery may rise above ₦1,000 depending on your location in Lagos.
@@ -625,7 +626,7 @@ export function BookingForm() {
           </div>
         ) : (
           <p className="mt-1.5 text-[0.78rem] font-medium text-ink-700/70">
-            Choose a service and how many items to see a price estimate. Final price is confirmed at
+            Add your clothes above and the total updates as you go. Final price is confirmed at
             pickup.
           </p>
         )}
@@ -648,8 +649,6 @@ export function BookingForm() {
         </span>
       </label>
       {errors.consent ? <p className="field-error">{errors.consent.message}</p> : null}
-
-
 
       <button
         type="submit"

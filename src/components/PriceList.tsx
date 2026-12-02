@@ -82,7 +82,7 @@ export function PriceList() {
             Every item, every price — in the open.
           </span>
           <span className="mt-1 block text-[0.82rem] leading-relaxed text-ink-700/70">
-            The full Kasfad sheet, exactly as issued: per-item rates from ₦200, additional services
+            The full Kasfad sheet, exactly as issued: per-item rates from ₦250, additional services
             and the service terms. Delivery from ₦1,000, by location.
           </span>
         </span>

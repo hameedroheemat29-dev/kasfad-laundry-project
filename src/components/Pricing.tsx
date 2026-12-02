@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const plans = [
   {
     name: "Wash Only",
-    price: "₦200",
+    price: "₦250",
     unit: "/ item · from",
     blurb: "Everyday wear washed, dried and folded, ready for the wardrobe.",
     features: [
@@ -29,7 +29,7 @@ const plans = [
       "Washed, pressed and hung",
       "Crease, collar and cuff finish",
       "24-hour standard turnaround",
-      "Express same-day service (+50%)",
+      "Express fast-track (+50%), ready time confirmed",
       "Stain treatment on request",
       "Care guarantee on every item",
     ],
@@ -45,7 +45,7 @@ const plans = [
       "Steam pressed on hangers",
       "Crisp collars and pleats",
       "24-hour turnaround",
-      "Same-day option available",
+      "Express fast-track available",
       "Re-press if we miss a crease",
     ],
     cta: "Book ironing only",

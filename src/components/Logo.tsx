@@ -12,7 +12,7 @@ export function Logo({ className, tone = "dark", showWordmark = true }: LogoProp
     <Link
       href="#top"
       aria-label="Kasfad Laundry Services — back to top"
-      className={cn("group inline-flex items-center gap-3", className)}
+      className={cn("group inline-flex items-center gap-2 sm:gap-3", className)}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -21,13 +21,13 @@ export function Logo({ className, tone = "dark", showWordmark = true }: LogoProp
         width={122}
         height={158}
         decoding="async"
-        className="h-11 w-auto transition-transform duration-500 group-hover:-rotate-3 sm:h-12"
+        className="h-9 w-auto transition-transform duration-500 group-hover:-rotate-3 sm:h-12"
       />
       {showWordmark ? (
         <span className="flex flex-col leading-none">
           <span
             className={cn(
-              "font-display text-2xl font-extrabold tracking-tight sm:text-[1.7rem]",
+              "font-display text-[1.15rem] font-extrabold tracking-tight sm:text-[1.7rem]",
               tone === "light" ? "text-white" : "text-ink-900",
             )}
           >
@@ -35,7 +35,7 @@ export function Logo({ className, tone = "dark", showWordmark = true }: LogoProp
           </span>
           <span
             className={cn(
-              "mt-1 text-[0.58rem] font-bold uppercase tracking-[0.26em]",
+              "mt-0.5 text-[0.46rem] font-bold uppercase tracking-[0.2em] sm:mt-1 sm:text-[0.58rem] sm:tracking-[0.26em]",
               tone === "light" ? "text-brand-300" : "text-brand-600",
             )}
           >

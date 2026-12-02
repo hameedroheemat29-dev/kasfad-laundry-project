@@ -37,16 +37,10 @@ export const bookingSchema = z.object({
     .trim()
     .min(2, "Tell us your area in Lagos")
     .max(80, "Please keep the area under 80 characters"),
-  service: z.enum(serviceIds, { message: "Choose a service" }),
-  itemCount: z
-    .string()
-    .trim()
-    .min(1, "Tell us how many items you have")
-    .regex(/^\d{1,3}$/, "Use a whole number, e.g. 8")
-    .refine((value) => Number(value) >= 1, { message: "Tell us how many items you have" })
-    .refine((value) => Number(value) <= 100, {
-      message: "For more than 100 items, choose Corporate & bulk",
-    }),
+  services: z
+    .array(z.enum(serviceIds, { message: "Choose at least one service" }))
+    .min(1, "Choose at least one service")
+    .max(serviceIds.length),
   pickupDate: z
     .string()
     .min(1, "Choose a pickup date")

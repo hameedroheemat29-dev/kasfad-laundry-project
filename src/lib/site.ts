@@ -107,8 +107,8 @@ export const services: Service[] = [
     title: "Wash & Fold",
     description:
       "Everyday laundry washed with skin-friendly detergents, tumble dried and folded ready for the wardrobe.",
-    priceLabel: "From ₦200 / item",
-    rate: 200,
+    priceLabel: "From ₦250 / item",
+    rate: 250,
     unit: "item",
     turnaround: "24 hours",
     icon: "wash",
@@ -215,8 +215,8 @@ export const deliveryOptions = [
   },
   {
     value: "express",
-    label: "Express — same day (+50% of the cleaning cost)",
-    short: "Express · same day",
+    label: "Express — fast-tracked (+50% of the cleaning cost)",
+    short: "Express · fast-tracked, ready time confirmed",
     surchargeRate: 0.5,
   },
 ] as const;
@@ -352,15 +352,15 @@ export const priceList: PriceCategory[] = [
 ];
 
 export const extraServices = [
-  { name: "Wash Only", price: "From ₦200" },
+  { name: "Wash Only", price: "From ₦250" },
   { name: "Wash & Iron", price: "From ₦500" },
   { name: "Iron Only", price: "From ₦300" },
-  { name: "Express service", price: "+50% of item cost" },
+  { name: "Express (fast-track)", price: "+50% · ready time confirmed at pickup" },
   { name: "Delivery", price: "From ₦1,000 (by location)" },
 ] as const;
 
 export const priceNotes = [
-  "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours; express — same day.",
+  "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours. Express is fast-tracked for +50%; because some fabrics (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day, we confirm your exact ready time once we have seen the load.",
   "Delicates & specialty fabrics: silk, wool, leather and beaded items are priced upon inspection.",
   "Lost / damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
   "Payment: cash, credit/debit cards and mobile payments accepted. No cheques.",
@@ -418,13 +418,13 @@ export const standard = [
   {
     step: "05",
     title: "Delivered in your chosen window",
-    body: "Standard wash & fold in 24 hours, dry cleaning in 48, express the same day — handed over at your door or your desk.",
+    body: "Standard wash & fold in 24 hours, dry cleaning in 48. Express is fast-tracked and we confirm your exact ready time at pickup — some fabrics cannot be washed and dried the same day — then it is handed over at your door or your desk.",
   },
 ] as const;
 
 export const stats = [
   { value: "4,800+", label: "Loads cleaned" },
-  { value: "24 hr", label: "Express turnaround" },
+  { value: "24 hr", label: "Standard turnaround" },
   { value: "98%", label: "On-time delivery" },
   { value: "4.9/5", label: "Customer rating" },
 ];
@@ -477,11 +477,15 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How does pricing work?",
-    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦200, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express (same day) adds 50% of the cleaning cost. See the full price list above — the final total is confirmed after we count your items at pickup.",
+    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦250, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express is fast-tracked for +50% of the cleaning cost and its ready time is confirmed at pickup. See the full price list above — the final total is confirmed after we count your items at pickup.",
   },
   {
     q: "Which areas do you cover?",
     a: "We currently pick up across Lagos — Lekki, Ikate, Victoria Island, Ikoyi, Ajah, Chevron Drive, Yaba, Surulere, Ikeja GRA, Gbagada, Magodo, Maryland and nearby areas. Outside these? Send us a message and we'll see what we can do.",
+  },
+  {
+    q: "How fast will my laundry be ready?",
+    a: "Standard wash & fold is ready in 24 hours and dry cleaning in 48. Express puts your load at the front of the queue for +50% of the cleaning cost — and we tell you the exact ready time before we start, because some items (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day. Choose express when you book and we confirm your ready time on WhatsApp.",
   },
   {
     q: "What if my clothes are delicate?",
