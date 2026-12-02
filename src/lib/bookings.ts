@@ -1,5 +1,5 @@
 import type { BookingInput } from "./booking-schema";
-import { DELIVERY_FEE, deliveryOptions, formatNaira, loadSizes, services, site } from "./site";
+import { DELIVERY_FEE, deliveryOptions, formatNaira, loadSizes, services, whatsappLink } from "./site";
 
 /**
  * Everything here runs in the browser only — the site is fully static,
@@ -80,7 +80,5 @@ export function buildBookingMessage(booking: StoredBooking) {
 }
 
 export function buildWhatsAppUrl(booking: StoredBooking) {
-  return `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-    buildBookingMessage(booking),
-  )}`;
+  return whatsappLink(buildBookingMessage(booking));
 }

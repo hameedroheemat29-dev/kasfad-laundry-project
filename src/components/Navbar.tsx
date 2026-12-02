@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, Mail, Menu, Phone, Sparkles, X } from "lucide-react";
-import { navLinks, site } from "@/lib/site";
+import { ArrowRight, CreditCard, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { contact, navLinks, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
@@ -34,20 +34,19 @@ export function Navbar() {
           </p>
           <div className="flex items-center gap-4">
             <a
-              href={site.phoneHref}
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-1.5 transition hover:text-white"
             >
-              <Phone className="size-3" aria-hidden />
-              {site.phoneDisplay}
+              <MessageCircle className="size-3" aria-hidden />
+              Chat on WhatsApp
             </a>
             <span aria-hidden className="h-3 w-px bg-white/20" />
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-1.5 transition hover:text-white"
-            >
-              <Mail className="size-3" aria-hidden />
-              {site.email}
-            </a>
+            <span className="inline-flex items-center gap-1.5">
+              <CreditCard className="size-3" aria-hidden />
+              Pay on delivery · transfer or cash
+            </span>
           </div>
         </div>
       </div>
@@ -77,11 +76,13 @@ export function Navbar() {
 
           <div className="flex items-center gap-2.5">
             <a
-              href={site.phoneHref}
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
               className="hidden items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink-800 transition hover:border-brand-300 hover:text-brand-700 xl:inline-flex"
             >
-              <Phone className="size-4 text-brand-600" aria-hidden />
-              {site.phoneDisplay}
+              <MessageCircle className="size-4 text-brand-600" aria-hidden />
+              Chat on WhatsApp
             </a>
             <a
               href="#booking"
@@ -127,19 +128,18 @@ export function Navbar() {
             ))}
             <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-brand-50 p-4">
               <a
-                href={site.phoneHref}
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
                 className="flex items-center gap-2 text-sm font-bold text-ink-900"
               >
-                <Phone className="size-4 text-brand-600" aria-hidden />
-                {site.phoneDisplay}
+                <MessageCircle className="size-4 text-brand-600" aria-hidden />
+                Chat on WhatsApp
               </a>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex items-center gap-2 text-sm font-semibold text-ink-700"
-              >
-                <Mail className="size-4 text-brand-600" aria-hidden />
-                {site.email}
-              </a>
+              <p className="flex items-center gap-2 text-[0.78rem] font-semibold text-ink-700/80">
+                <CreditCard className="size-4 text-brand-600" aria-hidden />
+                Moniepoint transfer · {contact.payment.accountNumber}
+              </p>
             </div>
             <a
               href="#booking"

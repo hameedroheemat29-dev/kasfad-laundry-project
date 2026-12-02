@@ -19,12 +19,14 @@ import {
   deliveryOptions,
   estimateTotal,
   formatNaira,
+  contact,
   loadSizes,
   services,
-  site,
   timeSlots,
+  whatsappHref,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { CopyButton } from "./CopyButton";
 
 type BookingResult = {
   reference: string;
@@ -171,12 +173,31 @@ export function BookingForm() {
           </button>
         </div>
 
-        <p className="mt-5 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
+        <div className="mt-5 rounded-2xl border border-brand-200/70 bg-brand-50/60 p-4">
+          <p className="flex items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-700/80">
+            Paying by transfer
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="font-display text-base font-extrabold tracking-wide text-ink-950">
+              {contact.payment.accountNumber}
+            </p>
+            <CopyButton value={contact.payment.accountNumber} label="Copy number" />
+          </div>
+          <p className="mt-1 text-[0.78rem] font-semibold text-ink-900">
+            {contact.payment.bank} · {contact.payment.accountName}
+          </p>
+          <p className="mt-1 text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
+            You can also pay on delivery — cash or transfer. Send your receipt on WhatsApp and
+            we&apos;ll attach it to this reference.
+          </p>
+        </div>
+
+        <p className="mt-4 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
           {result.savedOnDevice
             ? "This reference is also saved on this device. "
             : ""}
-          Keep it handy — quote it when you call {site.phoneDisplay} and we&apos;ll pull up your
+          Keep it handy — quote it when you message us on WhatsApp and we&apos;ll pull up your
           booking instantly.
         </p>
       </div>
@@ -242,7 +263,7 @@ export function BookingForm() {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="0801 234 5678"
+            placeholder="0803 123 4567"
             className="field"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
@@ -579,7 +600,16 @@ export function BookingForm() {
         Your request is prepared on this device and sent over WhatsApp — no account needed.
       </p>
       <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
-        Prefer to talk? Call {site.phoneDisplay}.
+        Prefer to talk?{" "}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-brand-700 underline-offset-2 hover:underline"
+        >
+          Message us on WhatsApp
+        </a>
+        {" "}— your message is written for you.
       </p>
     </form>
   );

@@ -45,7 +45,7 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | Customer reviews | Six testimonials + 4.9★ rating summary |
 | FAQ | Accessible accordion with real business questions |
 | Booking | Pickup request form with live price estimate |
-| Footer | Phone, email, address, opening hours, services, socials |
+| Footer | WhatsApp, service area, Moniepoint account details, opening hours, services |
 
 ### Booking form fields
 
@@ -69,8 +69,11 @@ There is no server to post to, so the flow is:
 Nothing is transmitted automatically and no customer data is stored on a server. If storage is
 blocked (private browsing, full quota), the request still goes through WhatsApp.
 
-To change the WhatsApp destination, edit `site.whatsappNumber` in `src/lib/site.ts` (digits only,
-international format without `+`, e.g. `2348012345678`).
+To point the WhatsApp buttons at the business line, edit `contact.whatsappNumber` in
+`src/lib/site.ts` (digits only, international format without `+`, e.g. `2348031234567`) and
+optionally `contact.whatsappDisplay` for the human-readable version. While the number is empty the
+buttons open WhatsApp with the draft message and let the sender pick the chat, so no fake number is
+ever published.
 
 ---
 
@@ -98,15 +101,21 @@ src/
 
 Everything customer-facing lives in **`src/lib/site.ts`**:
 
-- `site` — phone, WhatsApp number, email, address, opening hours, social links
+- `site` — brand name, tagline, description and opening hours
+- `contact` — WhatsApp line, service area / address and the Moniepoint account used on the site
 - `services` — service list, descriptions, rates and turnaround times
 - `priceList` / `extraServices` / `priceNotes` — the item-by-item price sheet
 - `loadSizes`, `areas`, `timeSlots`, `deliveryOptions`, `DELIVERY_FEE` — form options
 - `estimateTotal()` — how the live estimate is calculated (items × rate + express + delivery)
 - `steps`, `stats`, `testimonials`, `faqs`, `navLinks` — page copy
 
-> The contact details are **placeholders**: `+234 801 234 5678` and `hello@kasfadlaundry.com`.
-> Replace them in `site.ts` before going live.
+> **Contact details are real, not placeholders.** The only published payment route is the
+> Moniepoint account in `contact.payment` (`9030899870` · `OLADIPUPO TOHEEB`).
+> `contact.whatsappNumber` and `contact.addressLine` are intentionally empty until the business
+> supplies them — nothing fake is shown in the meantime.
+>
+> Every WhatsApp button and the booking hand-off use `whatsappIntroMessage` (the drafted enquiry)
+> or the generated booking summary, so visitors land in WhatsApp with the message already written.
 
 ---
 

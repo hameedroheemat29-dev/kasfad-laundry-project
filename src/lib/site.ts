@@ -1,6 +1,9 @@
 /**
- * Central place for brand details, service catalogue and pricing.
- * Update the contact details below with the real business lines when ready.
+ * Central place for brand details, contact details and pricing.
+ *
+ * Contact details are kept in one block on purpose: when the business supplies
+ * a WhatsApp line or a walk-in address, add it here and every page, button and
+ * WhatsApp hand-off updates with it.
  */
 
 export const site = {
@@ -9,12 +12,6 @@ export const site = {
   tagline: "Fresh clothes. Zero stress.",
   description:
     "Kasfad Laundry Services picks up, professionally cleans, and delivers your laundry across Lagos — wash & fold, dry cleaning, pressing, bedding and more.",
-  phoneDisplay: "+234 801 234 5678",
-  phoneHref: "tel:+2348012345678",
-  whatsappNumber: "2348012345678",
-  email: "hello@kasfadlaundry.com",
-  address: "14 Admiralty Way, Lekki Phase 1, Lagos",
-  mapUrl: "https://maps.google.com/?q=Admiralty+Way+Lekki+Phase+1+Lagos",
   hours: [
     { day: "Monday", time: "7:00 AM – 8:00 PM" },
     { day: "Tuesday", time: "7:00 AM – 8:00 PM" },
@@ -24,16 +21,68 @@ export const site = {
     { day: "Saturday", time: "8:00 AM – 7:00 PM" },
     { day: "Sunday", time: "10:00 AM – 4:00 PM" },
   ],
-  socials: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "X", href: "https://x.com" },
-  ],
 } as const;
 
-export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  "Hello Kasfad, I'd like to book a laundry pickup.",
-)}`;
+export const contact = {
+  /**
+   * Business WhatsApp line in international format, digits only
+   * (e.g. "2348031234567"). Left empty until the business supplies it — with
+   * no number, the WhatsApp buttons still open WhatsApp with the message
+   * already written, and the customer simply picks the chat.
+   */
+  whatsappNumber: "",
+  /** Human-readable version of the number above, e.g. "+234 803 123 4567". */
+  whatsappDisplay: "",
+  /** Walk-in / drop-off address. Empty means pickup & delivery only. */
+  addressLine: "",
+  city: "Lagos, Nigeria",
+  mapUrl: "",
+  payment: {
+    bank: "Moniepoint",
+    accountName: "OLADIPUPO TOHEEB",
+    accountNumber: "9030899870",
+  },
+} as const;
+
+/** Where the business collects and delivers. */
+export const serviceArea = "Lagos, Nigeria";
+
+/** Best-guess address line for display — falls back to the service area. */
+export const locationLabel = contact.addressLine
+  ? `${contact.addressLine}, ${contact.city}`
+  : serviceArea;
+
+/**
+ * The message WhatsApp opens with. It introduces Kasfad and states the
+ * customer's question, so nobody has to type anything.
+ */
+export const whatsappIntroMessage = [
+  "Hello Kasfad Laundry Services 👋",
+  "I'd like to ask about your laundry service.",
+  "",
+  "From your website: wash & fold from ₦200 per item, wash & iron from ₦500, iron only from ₦300, plus dry cleaning, bedding, curtains and sneakers — with pickup & delivery across Lagos, 7 days a week and an express same-day option.",
+  "",
+  "Please could you confirm:",
+  "• whether you pick up in my area",
+  "• the delivery fee for my location",
+  "• how soon my items would be ready",
+  "",
+  "Thank you!",
+].join("\n");
+
+/**
+ * Builds a wa.me link with the message pre-filled. When no number is
+ * configured the link falls back to WhatsApp's own contact picker, so the
+ * draft message is never lost.
+ */
+export function whatsappLink(message: string = whatsappIntroMessage) {
+  const base = contact.whatsappNumber
+    ? `https://wa.me/${contact.whatsappNumber}`
+    : "https://wa.me/";
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappHref = whatsappLink();
 
 export const navLinks = [
   { label: "Our services", href: "#services" },
@@ -417,6 +466,6 @@ export const faqs = [
   },
   {
     q: "Can I reschedule or cancel?",
-    a: "Yes — free of charge up to 2 hours before your pickup window. Just call or WhatsApp us with your booking reference.",
+    a: "Yes — free of charge up to 2 hours before your pickup window. Just message us on WhatsApp with your booking reference.",
   },
 ];

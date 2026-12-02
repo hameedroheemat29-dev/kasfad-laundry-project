@@ -1,5 +1,16 @@
-import { ArrowUp, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, WashingMachine } from "lucide-react";
-import { services, site, whatsappHref } from "@/lib/site";
+import {
+  ArrowUp,
+  ArrowUpRight,
+  Clock,
+  Copy as CopyIcon,
+  CreditCard,
+  Landmark,
+  MapPin,
+  MessageCircle,
+  WashingMachine,
+} from "lucide-react";
+import { contact, locationLabel, services, site, whatsappHref } from "@/lib/site";
+import { CopyButton } from "./CopyButton";
 import { Logo } from "./Logo";
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -10,71 +21,11 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-function InstagramIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden>
-      <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.7" />
-      <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden>
-      <path
-        d="M14.5 8.5h2V5.8h-2.6c-2 0-3.4 1.4-3.4 3.5v1.6H8v2.8h2.5V21h3v-7.3h2.4l.4-2.8h-2.8V9.6c0-.7.3-1.1 1-1.1Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-function XIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="size-4" aria-hidden>
-      <path
-        d="M4 4l7.4 9.3L4.4 20h2.3l6-5.6L17 20h3l-7.6-9.6L19.4 4h-2.3l-5.4 5.1L7 4H4Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-const socialIcons = [InstagramIcon, FacebookIcon, XIcon];
-
-const contactItems = [
-  {
-    label: "WhatsApp",
-    value: site.phoneDisplay,
-    meta: "Chat or call us",
-    href: whatsappHref,
-    icon: WhatsAppIcon,
-    external: true,
-  },
-  {
-    label: "Email address",
-    value: site.email,
-    meta: "Replies within 2 working hours",
-    href: `mailto:${site.email}`,
-    icon: Mail,
-    external: false,
-  },
-  {
-    label: "Location",
-    value: site.address,
-    meta: "Pickup & delivery across Lagos",
-    href: site.mapUrl,
-    icon: MapPin,
-    external: true,
-  },
-];
-
 const cardBase =
   "relative overflow-hidden rounded-2xl border p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-7";
 const cardClass = `${cardBase} border-white/12 bg-white/[0.055]`;
 const hoursCardClass = `${cardBase} border-brand-400/25 bg-brand-500/[0.07]`;
+const payCardClass = `${cardBase} border-white/12 bg-white/[0.09]`;
 
 function CardHeading({
   icon: Icon,
@@ -102,6 +53,7 @@ function CardHeading({
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const payment = contact.payment;
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-ink-950 text-brand-100/70">
@@ -126,23 +78,7 @@ export function Footer() {
               across Lagos. Fresh clothes, zero stress.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {site.socials.map((social, index) => {
-                const Icon = socialIcons[index] ?? InstagramIcon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={social.label}
-                    className="grid size-9 place-items-center rounded-full border border-white/12 bg-white/5 text-brand-100/80 transition hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-500 hover:text-white"
-                  >
-                    <Icon />
-                  </a>
-                );
-              })}
-              <span aria-hidden className="mx-1 h-5 w-px bg-white/12" />
-              {["Pay on delivery", "Card & transfer", "Cash"].map((item) => (
+              {["Pay on delivery", "Moniepoint transfer", "Cash", "No cheques"].map((item) => (
                 <span
                   key={item}
                   className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.66rem] font-semibold text-brand-100/60"
@@ -166,42 +102,100 @@ export function Footer() {
         </div>
 
         {/* Cards */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
           {/* Contact us */}
           <section className={cardClass} aria-labelledby="footer-contact">
             <CardHeading icon={MessageCircle} id="footer-contact">
               Contact us
             </CardHeading>
             <ul className="mt-5 space-y-3.5">
-              {contactItems.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
-                  >
-                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
-                      <item.icon className="size-3.5" />
+              <li>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
+                    <WhatsAppIcon className="size-3.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
+                      WhatsApp
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
-                        {item.label}
-                      </span>
-                      <span className="mt-0.5 block break-words text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
-                        {item.value}
-                      </span>
-                      <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
-                        {item.meta}
-                      </span>
+                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
+                      {contact.whatsappDisplay || "Message us on WhatsApp"}
                     </span>
-                    <ArrowUpRight
-                      className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
-                      aria-hidden
-                    />
-                  </a>
-                </li>
-              ))}
+                    <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
+                      Opens a chat with your message ready
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
+                    aria-hidden
+                  />
+                </a>
+              </li>
+              <li>
+                <div className="flex items-start gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
+                    <MapPin className="size-3.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
+                      Service area
+                    </span>
+                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white">
+                      {locationLabel}
+                    </span>
+                    <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
+                      Pickup & delivery across the city
+                    </span>
+                  </span>
+                </div>
+              </li>
             </ul>
+          </section>
+
+          {/* Payment */}
+          <section className={payCardClass} aria-labelledby="footer-payment">
+            <CardHeading icon={CreditCard} id="footer-payment">
+              Pay by transfer
+            </CardHeading>
+
+            <dl className="mt-5 space-y-2.5 text-[0.82rem]">
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-brand-100/55">Bank</dt>
+                <dd className="font-semibold text-white">{payment.bank}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-brand-100/55">Account name</dt>
+                <dd className="text-right font-semibold text-white">{payment.accountName}</dd>
+              </div>
+            </dl>
+
+            <div className="mt-4 rounded-xl border border-white/10 bg-ink-950/45 px-3.5 py-3">
+              <p className="flex items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-brand-200/60">
+                <Landmark className="size-3" aria-hidden />
+                Account number
+              </p>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                <p className="font-display text-lg font-extrabold tracking-[0.06em] text-white">
+                  {payment.accountNumber}
+                </p>
+                <CopyButton
+                  value={payment.accountNumber}
+                  label="Copy"
+                  tone="dark"
+                  className="shrink-0"
+                />
+              </div>
+            </div>
+
+            <p className="mt-3 flex items-start gap-2 text-[0.7rem] leading-relaxed text-brand-100/50">
+              <CopyIcon className="mt-0.5 size-3 shrink-0 text-brand-300" aria-hidden />
+              Add your booking reference in the transfer narration and send the receipt on WhatsApp.
+            </p>
           </section>
 
           {/* Opening hours */}
@@ -243,7 +237,7 @@ export function Footer() {
             <CardHeading icon={WashingMachine} id="footer-services">
               Our services
             </CardHeading>
-            <ul className="mt-5 grid gap-x-4 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+            <ul className="mt-5 grid gap-x-4 gap-y-2.5 sm:grid-cols-2 xl:grid-cols-1">
               {services.map((service) => (
                 <li key={service.id}>
                   <a
@@ -267,10 +261,10 @@ export function Footer() {
               className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-[0.8rem] font-bold text-white transition hover:bg-brand-500"
             >
               <WhatsAppIcon className="size-4" />
-              Chat with us on WhatsApp
+              Message us on WhatsApp
             </a>
             <p className="mt-2.5 text-center text-[0.68rem] text-brand-100/35">
-              No account needed — we reply in minutes
+              Your message is drafted for you — no account needed
             </p>
           </section>
         </div>

@@ -1,12 +1,12 @@
-import { ArrowUpRight, Check, Clock, Mail, MessageCircle, Phone } from "lucide-react";
-import { site, whatsappHref } from "@/lib/site";
+import { ArrowUpRight, Check, Clock, CreditCard, MessageCircle } from "lucide-react";
+import { contact, whatsappHref } from "@/lib/site";
 import { BookingForm } from "./BookingForm";
 import { Reveal } from "./Reveal";
 
 const perks = [
   "Pickup & delivery from ₦1,000",
   "Live updates on WhatsApp",
-  "Pay on delivery — cash or transfer",
+  "Pay on delivery — cash or Moniepoint transfer",
   "Care guarantee on every item",
 ];
 
@@ -73,29 +73,22 @@ export function BookingSection() {
               </p>
               <div className="mt-3 space-y-2">
                 <a
-                  href={site.phoneHref}
-                  className="flex items-center gap-2.5 text-sm font-bold text-white transition hover:text-brand-200"
-                >
-                  <Phone className="size-4 text-brand-300" aria-hidden />
-                  {site.phoneDisplay}
-                </a>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="flex items-center gap-2.5 text-sm font-semibold text-brand-100/85 transition hover:text-brand-200"
-                >
-                  <Mail className="size-4 text-brand-300" aria-hidden />
-                  {site.email}
-                </a>
-                <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center gap-2.5 text-sm font-semibold text-brand-100/85 transition hover:text-brand-200"
+                  className="flex items-center gap-2.5 text-sm font-bold text-white transition hover:text-brand-200"
                 >
                   <MessageCircle className="size-4 text-brand-300" aria-hidden />
-                  WhatsApp us
+                  Message us on WhatsApp
                   <ArrowUpRight className="size-3.5 text-brand-300" aria-hidden />
                 </a>
+                <p className="flex items-center gap-2.5 text-sm font-semibold text-brand-100/85">
+                  <CreditCard className="size-4 text-brand-300" aria-hidden />
+                  {contact.payment.bank} · {contact.payment.accountNumber}
+                </p>
+                <p className="pl-[1.6rem] text-[0.72rem] font-medium text-brand-100/50">
+                  {contact.payment.accountName} — pay by transfer or on delivery
+                </p>
               </div>
               <div className="mt-4 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5">
                 <p className="flex items-center gap-1.5 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-brand-200/70">

@@ -5,7 +5,6 @@ import "./globals.css";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kasfadlaundry.com"),
   title: {
     default: `${site.name} — Laundry pickup & delivery in Lagos`,
     template: `%s · ${site.name}`,
@@ -23,7 +22,6 @@ export const metadata: Metadata = {
     description: site.description,
     type: "website",
     locale: "en_NG",
-    images: ["/images/hero-laundry.jpg"],
   },
   twitter: {
     card: "summary_large_image",
