@@ -4,7 +4,7 @@ import { BookingForm } from "./BookingForm";
 import { Reveal } from "./Reveal";
 
 const perks = [
-  "Free pickup on loads from 10kg",
+  "Pickup & delivery from ₦1,000",
   "Live updates on WhatsApp",
   "Pay on delivery — cash or transfer",
   "Care guarantee on every item",

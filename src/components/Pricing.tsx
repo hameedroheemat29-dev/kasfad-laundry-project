@@ -5,49 +5,49 @@ import { cn } from "@/lib/utils";
 
 const plans = [
   {
-    name: "Everyday Wash & Fold",
-    price: "₦1,200",
-    unit: "/ kg",
-    blurb: "For family laundry, work shirts and everyday wear.",
+    name: "Wash Only",
+    price: "₦200",
+    unit: "/ item · from",
+    blurb: "Everyday wear washed, dried and folded, ready for the wardrobe.",
     features: [
-      "Free pickup on loads from 10kg",
-      "48-hour turnaround",
-      "Washed, tumble-dried & folded",
+      "Machine washed, colour-sorted",
       "Skin-friendly, eco detergents",
-      "SMS + WhatsApp status updates",
+      "Folded and bagged",
+      "24-hour standard turnaround",
+      "Pickup & delivery from ₦1,000",
     ],
-    cta: "Start with wash & fold",
+    cta: "Start with wash only",
     featured: false,
   },
   {
-    name: "Express Care",
-    price: "₦1,800",
-    unit: "/ kg",
-    blurb: "When the wedding, interview or flight is tomorrow.",
+    name: "Wash & Iron",
+    price: "₦500",
+    unit: "/ item · from",
+    blurb: "Our most requested service — washed properly, then steam pressed.",
     features: [
-      "Priority pickup slot",
-      "24-hour turnaround",
-      "Steam-finished & hung",
-      "Same-day delivery available",
-      "Dedicated attendant on your load",
-      "Stain treatment included",
+      "Washed, pressed and hung",
+      "Crease, collar and cuff finish",
+      "24-hour standard turnaround",
+      "Express same-day service (+50%)",
+      "Stain treatment on request",
+      "Care guarantee on every item",
     ],
-    cta: "Book express care",
+    cta: "Book wash & iron",
     featured: true,
   },
   {
-    name: "Household & Bedding",
-    price: "₦4,500",
-    unit: "/ item",
-    blurb: "Duvets, blankets, curtains and the heavy stuff.",
+    name: "Iron Only",
+    price: "₦300",
+    unit: "/ item · from",
+    blurb: "Already clean? We handle the pressing, so you look sharp.",
     features: [
-      "Free collection & return",
-      "Deep clean + sanitise",
-      "Dust-mite treatment",
-      "72-hour turnaround",
-      "Wrapped for storage on request",
+      "Steam pressed on hangers",
+      "Crisp collars and pleats",
+      "24-hour turnaround",
+      "Same-day option available",
+      "Re-press if we miss a crease",
     ],
-    cta: "Refresh my bedding",
+    cta: "Book ironing only",
     featured: false,
   },
 ];
@@ -68,7 +68,7 @@ export function Pricing() {
                 Clear rates. <span className="text-brand-600">No surprise fees.</span>
               </>
             }
-            description="Pick the care level that fits your week. Every plan includes collection, quality checks and doorstep delivery."
+            description="Pick the care level that fits your week. Every option includes quality checks, and pickup or delivery from ₦1,000."
           />
         </Reveal>
 
@@ -173,11 +173,23 @@ export function Pricing() {
         </div>
 
         <Reveal delay={120}>
-          <p className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-2 text-center text-[0.8rem] leading-relaxed text-ink-700/70">
-            <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
-            Rates are starting prices in Lagos. Your final bill is confirmed after we weigh
-            or count your items at pickup — and we always tell you before we start.
-          </p>
+          <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-4">
+            <p className="flex items-start justify-center gap-2 text-center text-[0.8rem] leading-relaxed text-ink-700/70">
+              <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
+              These are starting prices per item. Shirts, native wear, suits, bedding and household
+              items each have their own rate — the final bill is confirmed when we count your items.
+            </p>
+            <a
+              href="#price-list"
+              className="group inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-3 text-sm font-bold text-brand-700 shadow-sm transition hover:border-brand-400 hover:bg-brand-50"
+            >
+              See the full item-by-item price list
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </a>
+          </div>
         </Reveal>
       </div>
     </section>

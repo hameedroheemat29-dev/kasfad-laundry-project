@@ -3,8 +3,8 @@ import { site, stats } from "@/lib/site";
 import { Reveal } from "./Reveal";
 
 const promises = [
-  "Free pickup on 10kg+",
-  "24-hour express option",
+  "Wash & iron from ₦500",
+  "Express same-day option",
   "Pay on delivery",
 ];
 

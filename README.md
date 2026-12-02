@@ -40,7 +40,8 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | Our services | Six services with starting prices and turnaround times |
 | How it works | Four-step pickup → clean → deliver flow + courier photo |
 | Why choose us | Care standards, laundry-room photo, damage guarantee |
-| Pricing | Three packages in Naira, "most popular" highlight |
+| Pricing | Three care tiers in Naira, "most popular" highlight |
+| Price list | The full Kasfad sheet: 8 categories / 33 items, additional services and terms |
 | Customer reviews | Six testimonials + 4.9★ rating summary |
 | FAQ | Accessible accordion with real business questions |
 | Booking | Pickup request form with live price estimate |
@@ -50,7 +51,7 @@ Requires Node.js 20.9+ (Node 22 recommended).
 
 Full name, phone/WhatsApp, email, pickup area, pickup address, service, estimated load,
 pickup date (past dates blocked), preferred time slot, delivery speed, notes, consent.
-The estimate recalculates live from the service, load size and delivery speed.
+The estimate recalculates live from the service, item count and delivery speed.
 
 ---
 
@@ -99,8 +100,9 @@ Everything customer-facing lives in **`src/lib/site.ts`**:
 
 - `site` — phone, WhatsApp number, email, address, opening hours, social links
 - `services` — service list, descriptions, rates and turnaround times
-- `loadSizes`, `areas`, `timeSlots`, `deliveryOptions` — form options
-- `estimateTotal()` — how the live estimate is calculated
+- `priceList` / `extraServices` / `priceNotes` — the item-by-item price sheet
+- `loadSizes`, `areas`, `timeSlots`, `deliveryOptions`, `DELIVERY_FEE` — form options
+- `estimateTotal()` — how the live estimate is calculated (items × rate + express + delivery)
 - `steps`, `stats`, `testimonials`, `faqs`, `navLinks` — page copy
 
 > The contact details are **placeholders**: `+234 801 234 5678` and `hello@kasfadlaundry.com`.

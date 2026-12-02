@@ -38,7 +38,7 @@ export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeU
 export const navLinks = [
   { label: "Our services", href: "#services" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Prices", href: "#price-list" },
   { label: "Why choose us", href: "#why-kasfad" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#booking" },
@@ -49,9 +49,9 @@ export type Service = {
   title: string;
   description: string;
   priceLabel: string;
-  /** Unit price used by the live estimate. 0 means "custom quote". */
+  /** Starting price per item used by the live estimate. 0 means "custom quote". */
   rate: number;
-  unit: "kg" | "item" | "quote";
+  unit: "item" | "quote";
   turnaround: string;
   icon: "wash" | "sparkles" | "iron" | "bed" | "footprints" | "building";
 };
@@ -62,10 +62,10 @@ export const services: Service[] = [
     title: "Wash & Fold",
     description:
       "Everyday laundry washed with skin-friendly detergents, tumble dried and folded ready for the wardrobe.",
-    priceLabel: "₦1,200 / kg",
-    rate: 1200,
-    unit: "kg",
-    turnaround: "48 hours",
+    priceLabel: "From ₦200 / item",
+    rate: 200,
+    unit: "item",
+    turnaround: "24 hours",
     icon: "wash",
   },
   {
@@ -73,10 +73,10 @@ export const services: Service[] = [
     title: "Dry Cleaning",
     description:
       "Suits, native wear, silk and other delicate fabrics cleaned by specialists who know their care labels.",
-    priceLabel: "₦2,500 / item",
-    rate: 2500,
+    priceLabel: "From ₦1,000 / item",
+    rate: 1000,
     unit: "item",
-    turnaround: "48 – 72 hours",
+    turnaround: "48 hours",
     icon: "sparkles",
   },
   {
@@ -84,8 +84,8 @@ export const services: Service[] = [
     title: "Ironing & Pressing",
     description:
       "Steam pressed, crisply creased and hung on hangers so you step out looking boardroom sharp.",
-    priceLabel: "₦700 / item",
-    rate: 700,
+    priceLabel: "From ₦300 / item",
+    rate: 300,
     unit: "item",
     turnaround: "24 hours",
     icon: "iron",
@@ -95,10 +95,10 @@ export const services: Service[] = [
     title: "Duvets & Bedding",
     description:
       "Deep cleaned and sanitised duvets, blankets, curtains and bed sheets — dust mites, gone.",
-    priceLabel: "₦4,500 / item",
-    rate: 4500,
+    priceLabel: "From ₦1,000 / item",
+    rate: 1000,
     unit: "item",
-    turnaround: "72 hours",
+    turnaround: "48 – 72 hours",
     icon: "bed",
   },
   {
@@ -106,10 +106,10 @@ export const services: Service[] = [
     title: "Sneakers & Bags",
     description:
       "Gentle, hand-finished cleaning for trainers, loafers and designer bags. Restored, not rushed.",
-    priceLabel: "₦3,000 / pair",
-    rate: 3000,
+    priceLabel: "From ₦1,500 / item",
+    rate: 1500,
     unit: "item",
-    turnaround: "72 hours",
+    turnaround: "48 hours",
     icon: "footprints",
   },
   {
@@ -126,10 +126,10 @@ export const services: Service[] = [
 ];
 
 export const loadSizes = [
-  { value: "small", label: "Small — 1 to 5 kg / items", units: 5 },
-  { value: "medium", label: "Medium — 6 to 10 kg / items", units: 10 },
-  { value: "large", label: "Large — 11 to 20 kg / items", units: 20 },
-  { value: "extra", label: "Extra large — 20+ kg / items", units: 25 },
+  { value: "small", label: "Small — 1 to 5 items", units: 3 },
+  { value: "medium", label: "Medium — 6 to 10 items", units: 8 },
+  { value: "large", label: "Large — 11 to 20 items", units: 15 },
+  { value: "extra", label: "Extra large — 20+ items", units: 22 },
 ] as const;
 
 export const areas = [
@@ -157,24 +157,21 @@ export const timeSlots = [
   "4:00 PM – 6:00 PM",
 ] as const;
 
+/** Delivery starts at this amount and depends on the customer's location. */
+export const DELIVERY_FEE = 1000;
+
 export const deliveryOptions = [
   {
     value: "standard",
-    label: "Standard — back in 48 hours",
-    short: "Standard · 48 hours",
-    fee: 0,
+    label: "Standard — wash & fold in 24 hrs, dry cleaning in 48 hrs",
+    short: "Standard · 24–48 hrs",
+    surchargeRate: 0,
   },
   {
     value: "express",
-    label: "Express — back in 24 hours (+₦1,500)",
-    short: "Express · 24 hours",
-    fee: 1500,
-  },
-  {
-    value: "same-day",
-    label: "Same-day — back tonight (+₦3,000)",
-    short: "Same-day",
-    fee: 3000,
+    label: "Express — same day (+50% of the cleaning cost)",
+    short: "Express · same day",
+    surchargeRate: 0.5,
   },
 ] as const;
 
@@ -196,11 +193,131 @@ export function estimateTotal(input: {
 
   if (!service || !load || service.unit === "quote") return null;
 
-  const base = service.rate * load.units;
-  const fee = delivery?.fee ?? 0;
+  const cleaning = service.rate * load.units;
+  const expressFee = Math.round(cleaning * (delivery?.surchargeRate ?? 0));
+  const deliveryFee = DELIVERY_FEE;
+  const total = cleaning + expressFee + deliveryFee;
 
-  return { base, fee, total: base + fee, service, load };
+  return { cleaning, expressFee, deliveryFee, total, service, load, delivery };
 }
+
+/* ------------------------------------------------------------------ *
+ * Price list — taken from the Kasfad Laundry Services price sheet
+ * ------------------------------------------------------------------ */
+
+export type PriceItem = {
+  name: string;
+  /** null renders as "On request" */
+  price: number | null;
+  /** tiny clarifier, e.g. "heavy denim ₦600" */
+  note?: string;
+};
+
+export type PriceCategory = {
+  id: string;
+  title: string;
+  items: PriceItem[];
+};
+
+export const priceList: PriceCategory[] = [
+  {
+    id: "shirts-tops",
+    title: "Shirts & Tops",
+    items: [
+      { name: "T-Shirt", price: 500 },
+      { name: "Polo Shirt", price: 500 },
+      { name: "Dress Shirt", price: 500 },
+      { name: "Blouse", price: 500 },
+    ],
+  },
+  {
+    id: "trousers-bottoms",
+    title: "Trousers & Bottoms",
+    items: [
+      { name: "Jeans", price: 500, note: "heavy denim ₦600" },
+      { name: "Trousers", price: 500 },
+      { name: "Shorts", price: 500 },
+      { name: "Skirt", price: 500 },
+    ],
+  },
+  {
+    id: "traditional",
+    title: "Traditional Wear",
+    items: [
+      { name: "Senator Wear (2 pcs)", price: 1000 },
+      { name: "Agbada", price: 2000 },
+      { name: "Ankara Dress", price: 1000 },
+      { name: "Wrapper", price: 500 },
+    ],
+  },
+  {
+    id: "womens-wear",
+    title: "Women’s Wear",
+    items: [
+      { name: "Gown (Short)", price: 500 },
+      { name: "Gown (Long)", price: 1000 },
+      { name: "Jumpsuit", price: 1000 },
+    ],
+  },
+  {
+    id: "childrens-wear",
+    title: "Children’s Wear",
+    items: [
+      { name: "Shirt", price: 500 },
+      { name: "Trouser", price: 500 },
+      { name: "School Uniform (2 pcs)", price: 800 },
+    ],
+  },
+  {
+    id: "bedding",
+    title: "Bedding",
+    items: [
+      { name: "Bedsheet (Single)", price: 1500 },
+      { name: "Bedsheet (Double / Queen)", price: 1800 },
+      { name: "Duvet", price: 2500 },
+      { name: "Pillow Case", price: null },
+      { name: "Blanket", price: 1000 },
+    ],
+  },
+  {
+    id: "household",
+    title: "Household Items",
+    items: [
+      { name: "Curtain (per panel)", price: 1000 },
+      { name: "Towel", price: 1000, note: "thick bath towels ₦1,500" },
+      { name: "Table Cloth", price: 1000 },
+    ],
+  },
+  {
+    id: "special",
+    title: "Special Items",
+    items: [
+      { name: "Suit (2 pcs)", price: 2000 },
+      { name: "Suit (3 pcs)", price: 2500 },
+      { name: "Tie", price: 300 },
+      { name: "Face Cap", price: 200 },
+      { name: "Sneakers (Cleaning)", price: 2500 },
+      { name: "Leather Shoes", price: 2000 },
+      { name: "Handbag", price: 1500 },
+    ],
+  },
+];
+
+export const extraServices = [
+  { name: "Wash Only", price: "From ₦200" },
+  { name: "Wash & Iron", price: "From ₦500" },
+  { name: "Iron Only", price: "From ₦300" },
+  { name: "Express service", price: "+50% of item cost" },
+  { name: "Delivery", price: "From ₦1,000 (by location)" },
+] as const;
+
+export const priceNotes = [
+  "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours; express — same day.",
+  "Silk, wool, leather and beaded items are priced on inspection before cleaning.",
+  "Lost or damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
+  "Payment: cash, debit/credit cards and mobile transfers. No cheques.",
+  "Prices are subject to change without notice — please confirm current rates at drop-off.",
+] as const;
 
 export const steps = [
   {
@@ -276,7 +393,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How does pricing work?",
-    a: "Wash & fold is charged per kilogram, dry cleaning, pressing and bedding per item. Your booking form shows an estimate; the final price is confirmed after we weigh or count your items at pickup. No hidden fees.",
+    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦200, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express (same day) adds 50% of the cleaning cost. See the full price list above — the final total is confirmed after we count your items at pickup.",
   },
   {
     q: "Which areas do you cover?",
