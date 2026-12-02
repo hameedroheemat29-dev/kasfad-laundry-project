@@ -1,5 +1,5 @@
 import type { BookingInput } from "./booking-schema";
-import { DELIVERY_FEE, deliveryOptions, formatNaira, services, whatsappLink } from "./site";
+import { deliveryOptions, formatNaira, services, whatsappLink } from "./site";
 
 /**
  * Everything here runs in the browser only — the site is fully static,
@@ -8,11 +8,23 @@ import { DELIVERY_FEE, deliveryOptions, formatNaira, services, whatsappLink } fr
  */
 export const BOOKINGS_STORAGE_KEY = "kasfad.bookings.v1";
 
-export type StoredBooking = Omit<BookingInput, "itemCount"> & {
-  /** kept as a number once the form is submitted */
-  itemCount: number;
+/** One line of the customer's itemised request, as stored and messaged. */
+export type StoredLine = {
+  name: string;
+  care: string;
+  qty: number;
+  unitPrice: number;
+  subtotal: number;
+};
+
+export type StoredBooking = BookingInput & {
   reference: string;
-  estimatedTotal: number | null;
+  items: StoredLine[];
+  itemCount: number;
+  itemsTotal: number;
+  expressFee: number;
+  deliveryFee: number;
+  estimatedTotal: number;
   createdAt: string;
 };
 
@@ -55,8 +67,10 @@ export function formatPickupDate(value: string) {
 }
 
 export function buildBookingMessage(booking: StoredBooking) {
-  const service = services.find((item) => item.id === booking.service);
   const delivery = deliveryOptions.find((item) => item.value === booking.deliveryOption);
+  const chosen = booking.services.map(
+    (id) => services.find((service) => service.id === id)?.title ?? id,
+  );
 
   return [
     "Hello Kasfad, I'd like to book a laundry pickup.",
@@ -64,19 +78,21 @@ export function buildBookingMessage(booking: StoredBooking) {
     `Name: ${booking.fullName}`,
     `Phone: ${booking.phone}`,
     `Email: ${booking.email}`,
-    `Service: ${service?.title ?? booking.service}`,
-    `Items: ${booking.itemCount} (${service?.unit === "item" ? "priced per item" : "quoted"})`,
+    `Services: ${chosen.join(", ")}`,
+    `Items (${booking.itemCount}):`,
+    ...booking.items.map(
+      (line) =>
+        `• ${line.qty} × ${line.name} — ${line.care} — ${formatNaira(line.subtotal)}`,
+    ),
     `Pickup: ${formatPickupDate(booking.pickupDate)} · ${booking.timeSlot}`,
     `Address: ${booking.address} (${booking.area})`,
     `Delivery: ${delivery?.short ?? booking.deliveryOption}`,
     booking.notes ? `Notes: ${booking.notes}` : null,
-    booking.estimatedTotal
-      ? `Estimate: ${formatNaira(booking.estimatedTotal)} (includes delivery from ${formatNaira(
-          DELIVERY_FEE,
-        )} — confirmed by location)`
-      : null,
+    `Cleaning: ${formatNaira(booking.itemsTotal)}${booking.expressFee > 0 ? ` + express ${formatNaira(booking.expressFee)}` : ""}`,
+    `Delivery fee: from ${formatNaira(booking.deliveryFee)} (confirmed by location)`,
+    `Estimated total: ${formatNaira(booking.estimatedTotal)}`,
   ]
-    .filter(Boolean)
+    .filter((line): line is string => Boolean(line))
     .join("\n");
 }
 

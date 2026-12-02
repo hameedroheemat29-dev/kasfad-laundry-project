@@ -45,16 +45,29 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | Price list | Expandable table inside the pricing section: 8 categories / 33 items, additional services and terms. Any `#price-list` link opens it |
 | Customer reviews | Six testimonials + 4.9★ rating summary |
 | FAQ | Accessible accordion with real business questions |
-| Booking | Pickup request form with live price estimate |
+| Booking | Pickup request form: multi-service, item-by-item request, live estimate |
+| Calculator | Floating price calculator with its own WhatsApp hand-off |
 | Footer | WhatsApp, service area, Moniepoint account details, opening hours, services |
 
 ### Booking form fields
 
 Full name, phone/WhatsApp, email, pickup area (free text with Lagos suggestions), pickup address,
-service, how many items (typed, with a stepper and Small/Medium/Large/Bulk presets), pickup date
-(past dates blocked), preferred pickup window (free text with suggested slots), delivery speed,
-notes, consent. The estimate recalculates live from service × item count, plus express and
-delivery.
+services needed (multi-select — one or many), an item-by-item request (garment, the care wanted
+for that garment, and a quantity, repeatable), pickup date (past dates blocked), preferred pickup
+window (free text with suggested slots), delivery speed, notes, consent. The estimate recalculates
+live per line, plus express and delivery.
+
+### Price calculator
+
+`src/components/PriceCalculator.tsx` is a floating calculator (bottom-left, opposite the WhatsApp
+button). It asks first-time visitors whether they want a total, then stays in the corner. Each line
+takes a garment from the price sheet, the care wanted for it and a quantity; totals add express
+(optional) and delivery from ₦1,000. **Send my total to Kasfad on WhatsApp** hands the itemised
+list, item count and estimated total to the business line.
+
+Per-item pricing lives in `src/lib/items.ts`: garments come straight from `priceList`, "wash & iron"
+and "dry clean" use the garment's own sheet price, and "wash only" / "iron only" use the sheet's
+Additional Services rates (₦200 / ₦300).
 
 ---
 

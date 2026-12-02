@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { KasfadStandard } from "@/components/KasfadStandard";
 import { Navbar } from "@/components/Navbar";
+import { PriceCalculator } from "@/components/PriceCalculator";
 import { Pricing } from "@/components/Pricing";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
@@ -28,6 +29,7 @@ export default function Home() {
         <BookingSection />
       </main>
       <Footer />
+      <PriceCalculator />
       <WhatsAppFab />
       <WhatsAppLauncher />
     </>

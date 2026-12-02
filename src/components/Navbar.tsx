@@ -55,7 +55,7 @@ export function Navbar() {
             : "border-transparent bg-cream-50/60 backdrop-blur-sm",
         )}
       >
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
+        <div className="shell flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-4">
           <Logo />
 
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -73,9 +73,10 @@ export function Navbar() {
           <div className="flex items-center gap-2.5">
             <a
               href="#booking"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-ink-900/15 transition hover:bg-ink-800"
+              className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-900 px-3.5 py-2.5 text-[0.78rem] font-semibold text-white shadow-lg shadow-ink-900/15 transition hover:bg-ink-800 sm:gap-2 sm:px-5 sm:text-sm"
             >
-              Book a pickup
+              <span className="sm:hidden">Book</span>
+              <span className="hidden sm:inline">Book a pickup</span>
               <ArrowRight
                 className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
                 aria-hidden
@@ -87,7 +88,7 @@ export function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex size-11 items-center justify-center rounded-full border border-ink-900/10 bg-white text-ink-900 transition hover:border-brand-300 lg:hidden"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-white text-ink-900 transition hover:border-brand-300 sm:size-11 lg:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
