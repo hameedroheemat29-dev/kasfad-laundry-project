@@ -1,4 +1,5 @@
 import { ArrowRight, Check, Info, Sparkles } from "lucide-react";
+import { PriceList } from "./PriceList";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 import { cn } from "@/lib/utils";
@@ -173,24 +174,15 @@ export function Pricing() {
         </div>
 
         <Reveal delay={120}>
-          <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-4">
-            <p className="flex items-start justify-center gap-2 text-center text-[0.8rem] leading-relaxed text-ink-700/70">
-              <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
-              These are starting prices per item. Shirts, native wear, suits, bedding and household
-              items each have their own rate — the final bill is confirmed when we count your items.
-            </p>
-            <a
-              href="#price-list"
-              className="group inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-5 py-3 text-sm font-bold text-brand-700 shadow-sm transition hover:border-brand-400 hover:bg-brand-50"
-            >
-              See the full item-by-item price list
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden
-              />
-            </a>
-          </div>
+          <p className="mx-auto mt-8 flex max-w-2xl items-start justify-center gap-2 text-center text-[0.8rem] leading-relaxed text-ink-700/70">
+            <Info className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
+            These are starting prices per item. Shirts, native wear, suits, bedding and household
+            items each have their own rate — the final bill is confirmed when we count your items.
+          </p>
         </Reveal>
+
+        {/* The full sheet lives inside this container, folded away until asked for */}
+        <PriceList />
       </div>
     </section>
   );
