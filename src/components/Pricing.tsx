@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 const plans = [
   {
     name: "Wash Only",
-    price: "₦200",
+    price: "₦250",
     unit: "/ item · from",
     blurb: "Everyday wear washed, dried and folded, ready for the wardrobe.",
     features: [

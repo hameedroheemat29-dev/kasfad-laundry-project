@@ -5,7 +5,7 @@ import { priceList, type PriceItem } from "./site";
  *
  * Every figure here comes from the Kasfad price sheet: each garment uses its
  * own line in the sheet, and the "wash only" / "iron only" care levels use the
- * sheet's Additional Services rates (₦200 and ₦300). Nothing is rounded or
+ * sheet's Additional Services rates (₦250 and ₦300). Nothing is rounded or
  * invented; the final bill is still confirmed at pickup.
  */
 
@@ -26,8 +26,8 @@ export const careOptions = [
   {
     value: "wash-only",
     label: "Wash only",
-    rate: 200,
-    hint: "From ₦200 per item — washed, dried and folded",
+    rate: 250,
+    hint: "From ₦250 per item — washed, dried and folded",
   },
   {
     value: "iron-only",

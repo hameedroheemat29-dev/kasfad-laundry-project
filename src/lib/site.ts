@@ -107,8 +107,8 @@ export const services: Service[] = [
     title: "Wash & Fold",
     description:
       "Everyday laundry washed with skin-friendly detergents, tumble dried and folded ready for the wardrobe.",
-    priceLabel: "From ₦200 / item",
-    rate: 200,
+    priceLabel: "From ₦250 / item",
+    rate: 250,
     unit: "item",
     turnaround: "24 hours",
     icon: "wash",
@@ -352,7 +352,7 @@ export const priceList: PriceCategory[] = [
 ];
 
 export const extraServices = [
-  { name: "Wash Only", price: "From ₦200" },
+  { name: "Wash Only", price: "From ₦250" },
   { name: "Wash & Iron", price: "From ₦500" },
   { name: "Iron Only", price: "From ₦300" },
   { name: "Express service", price: "+50% of item cost" },
@@ -477,7 +477,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How does pricing work?",
-    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦200, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express (same day) adds 50% of the cleaning cost. See the full price list above — the final total is confirmed after we count your items at pickup.",
+    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦250, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express (same day) adds 50% of the cleaning cost. See the full price list above — the final total is confirmed after we count your items at pickup.",
   },
   {
     q: "Which areas do you cover?",

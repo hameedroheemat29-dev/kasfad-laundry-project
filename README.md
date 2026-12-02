@@ -66,7 +66,7 @@ list, item count and estimated total to the business line.
 
 Per-item pricing lives in `src/lib/items.ts`: garments come straight from `priceList`, "wash & iron"
 and "dry clean" use the garment's own sheet price, and "wash only" / "iron only" use the sheet's
-Additional Services rates (₦200 / ₦300).
+Additional Services rates (₦250 / ₦300).
 
 ---
 
