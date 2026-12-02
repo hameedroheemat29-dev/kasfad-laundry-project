@@ -4,6 +4,7 @@ import { BookingForm } from "./BookingForm";
 import { Reveal } from "./Reveal";
 
 const perks = [
+  "Every load follows the Kasfad standard",
   "Pickup & delivery from ₦1,000",
   "Live updates on WhatsApp",
   "Pay on delivery — cash or Moniepoint transfer",

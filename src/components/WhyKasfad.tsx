@@ -68,7 +68,7 @@ export function WhyKasfad() {
 
                 <Reveal delay={140}>
                   <a
-                    href="#booking"
+                    href="#standard"
                     className="group mt-9 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink-900 transition hover:-translate-y-0.5 hover:bg-brand-50"
                   >
                     Experience the Kasfad standard
