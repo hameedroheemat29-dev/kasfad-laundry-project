@@ -56,7 +56,7 @@ export function PriceList() {
   return (
     <div
       id="price-list"
-      className="relative mx-auto mt-8 max-w-5xl scroll-mt-28 overflow-hidden rounded-[1.5rem] border border-ink-900/10 bg-white shadow-[0_24px_60px_-50px_rgba(6,30,42,0.55)]"
+      className="relative mx-auto mt-10 max-w-5xl scroll-mt-28 overflow-hidden rounded-2xl border border-ink-900/8 bg-white/70"
     >
       {/* Summary / toggle — this is what visitors see until they ask for prices */}
       <button
@@ -75,7 +75,7 @@ export function PriceList() {
               Full price list
             </span>
             <span className="text-[0.66rem] font-semibold uppercase tracking-[0.1em] text-ink-700/45">
-              {itemCount} items · {priceList.length} categories
+              {itemCount} items · {priceList.length} categories · prices in ₦ per item
             </span>
           </span>
           <span className="mt-2 block font-display text-[1.1rem] font-extrabold leading-tight text-ink-950 sm:text-[1.25rem]">
@@ -105,15 +105,6 @@ export function PriceList() {
 
       {/* The sheet itself */}
       <div id="price-list-panel" ref={panelRef} className={cn("border-t border-ink-900/10", !open && "hidden")}>
-        <div className="flex flex-wrap items-center justify-between gap-2 bg-cream-100 px-4 py-3 sm:px-6">
-          <p className="font-display text-[0.68rem] font-extrabold uppercase tracking-[0.16em] text-ink-900">
-            Kasfad Laundry Services · Price list
-          </p>
-          <p className="text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-ink-700/55">
-            Prices in ₦ · per item
-          </p>
-        </div>
-
         <div className="overflow-x-auto">
           <table className="w-full min-w-[22rem] border-collapse text-left">
             <caption className="sr-only">
@@ -168,7 +159,7 @@ export function PriceList() {
           </table>
         </div>
 
-        <div className="border-t border-ink-900/10 bg-cream-100/70 px-4 py-3 sm:px-6">
+        <div className="border-t border-ink-900/8 px-4 py-3 sm:px-6">
           <p className="text-[0.7rem] leading-relaxed text-ink-700/65">{priceLegend}</p>
         </div>
 
