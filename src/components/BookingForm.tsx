@@ -601,13 +601,17 @@ export function BookingForm() {
       </p>
       <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
         Prefer to talk?{" "}
+        <a href={contact.phones[0].href} className="font-semibold text-brand-700 hover:underline">
+          Call {contact.phones[0].display}
+        </a>{" "}
+        or{" "}
         <a
           href={whatsappHref}
           target="_blank"
           rel="noreferrer"
-          className="font-semibold text-brand-700 underline-offset-2 hover:underline"
+          className="font-semibold text-brand-700 hover:underline"
         >
-          Message us on WhatsApp
+          message us on WhatsApp
         </a>
         {" "}— your message is written for you.
       </p>

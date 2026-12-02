@@ -24,19 +24,18 @@ export const site = {
 } as const;
 
 export const contact = {
-  /**
-   * Business WhatsApp line in international format, digits only
-   * (e.g. "2348031234567"). Left empty until the business supplies it — with
-   * no number, the WhatsApp buttons still open WhatsApp with the message
-   * already written, and the customer simply picks the chat.
-   */
-  whatsappNumber: "",
-  /** Human-readable version of the number above, e.g. "+234 803 123 4567". */
-  whatsappDisplay: "",
-  /** Walk-in / drop-off address. Empty means pickup & delivery only. */
-  addressLine: "",
-  city: "Lagos, Nigeria",
-  mapUrl: "",
+  /** Business WhatsApp line — the chat buttons open this number. */
+  whatsappNumber: "2349030899870",
+  whatsappDisplay: "+234 903 089 9870",
+  /** Call lines, primary first. */
+  phones: [
+    { display: "0815 443 1670", href: "tel:+2348154431670" },
+    { display: "0813 947 9038", href: "tel:+2348139479038" },
+  ],
+  /** Walk-in / drop-off address. */
+  addressLine: "39, Abu-Alfred Street, Obawole",
+  city: "Lagos State",
+  mapUrl: "https://maps.google.com/?q=39+Abu-Alfred+Street+Obawole+Lagos+State",
   payment: {
     bank: "Moniepoint",
     accountName: "OLADIPUPO TOHEEB",
@@ -51,6 +50,9 @@ export const serviceArea = "Lagos, Nigeria";
 export const locationLabel = contact.addressLine
   ? `${contact.addressLine}, ${contact.city}`
   : serviceArea;
+
+/** First call line, used where a single number is enough. */
+export const primaryPhone = contact.phones[0];
 
 /**
  * The message WhatsApp opens with. It introduces Kasfad and states the

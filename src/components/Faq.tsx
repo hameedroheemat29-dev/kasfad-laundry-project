@@ -33,11 +33,23 @@ export function Faq() {
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
             >
-              Chat on WhatsApp
+              Message us on WhatsApp
             </a>
             <p className="text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
-              We open WhatsApp with your message already written — just press send.
+              WhatsApp opens with your message already written — just press send.
             </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {contact.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="text-sm font-bold text-ink-900 transition hover:text-brand-700"
+                >
+                  {phone.display}
+                </a>
+              ))}
+              <span className="text-[0.72rem] font-medium text-ink-700/50">call us</span>
+            </div>
             <div className="rounded-xl border border-ink-900/8 bg-brand-50/60 px-3.5 py-2.5">
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-600/60">
                 Pay by transfer

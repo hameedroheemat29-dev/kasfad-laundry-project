@@ -7,6 +7,7 @@ import {
   Landmark,
   MapPin,
   MessageCircle,
+  Phone,
   WashingMachine,
 } from "lucide-react";
 import { contact, locationLabel, services, site, whatsappHref } from "@/lib/site";
@@ -139,20 +140,50 @@ export function Footer() {
               <li>
                 <div className="flex items-start gap-3">
                   <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
+                    <Phone className="size-3.5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
+                      Phone
+                    </span>
+                    {contact.phones.map((phone) => (
+                      <a
+                        key={phone.href}
+                        href={phone.href}
+                        className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition hover:text-brand-200"
+                      >
+                        {phone.display}
+                      </a>
+                    ))}
+                  </span>
+                </div>
+              </li>
+              <li>
+                <a
+                  href={contact.mapUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
+                >
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
                     <MapPin className="size-3.5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
-                      Service area
+                      Our location
                     </span>
-                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white">
+                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
                       {locationLabel}
                     </span>
                     <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
-                      Pickup & delivery across the city
+                      Drop off here · pickup & delivery across Lagos
                     </span>
                   </span>
-                </div>
+                  <ArrowUpRight
+                    className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
+                    aria-hidden
+                  />
+                </a>
               </li>
             </ul>
           </section>

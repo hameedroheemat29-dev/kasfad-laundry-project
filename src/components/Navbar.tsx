@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, CreditCard, Menu, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowRight, CreditCard, Menu, MessageCircle, Phone, Sparkles, X } from "lucide-react";
 import { contact, navLinks, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
@@ -33,6 +33,17 @@ export function Navbar() {
             Pickup & delivery across Lagos, 7 days a week · Express same-day available
           </p>
           <div className="flex items-center gap-4">
+            {contact.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="inline-flex items-center gap-1.5 transition hover:text-white"
+              >
+                <Phone className="size-3" aria-hidden />
+                {phone.display}
+              </a>
+            ))}
+            <span aria-hidden className="h-3 w-px bg-white/20" />
             <a
               href={whatsappHref}
               target="_blank"
@@ -40,13 +51,8 @@ export function Navbar() {
               className="inline-flex items-center gap-1.5 transition hover:text-white"
             >
               <MessageCircle className="size-3" aria-hidden />
-              Chat on WhatsApp
+              Message us on WhatsApp
             </a>
-            <span aria-hidden className="h-3 w-px bg-white/20" />
-            <span className="inline-flex items-center gap-1.5">
-              <CreditCard className="size-3" aria-hidden />
-              Pay on delivery · transfer or cash
-            </span>
           </div>
         </div>
       </div>
@@ -82,7 +88,7 @@ export function Navbar() {
               className="hidden items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink-800 transition hover:border-brand-300 hover:text-brand-700 xl:inline-flex"
             >
               <MessageCircle className="size-4 text-brand-600" aria-hidden />
-              Chat on WhatsApp
+              Message us on WhatsApp
             </a>
             <a
               href="#booking"
@@ -134,8 +140,18 @@ export function Navbar() {
                 className="flex items-center gap-2 text-sm font-bold text-ink-900"
               >
                 <MessageCircle className="size-4 text-brand-600" aria-hidden />
-                Chat on WhatsApp
+                Message us on WhatsApp
               </a>
+              {contact.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="flex items-center gap-2 text-[0.82rem] font-semibold text-ink-800/85"
+                >
+                  <Phone className="size-4 text-brand-600" aria-hidden />
+                  {phone.display}
+                </a>
+              ))}
               <p className="flex items-center gap-2 text-[0.78rem] font-semibold text-ink-700/80">
                 <CreditCard className="size-4 text-brand-600" aria-hidden />
                 Moniepoint transfer · {contact.payment.accountNumber}

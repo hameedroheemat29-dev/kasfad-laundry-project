@@ -69,11 +69,10 @@ There is no server to post to, so the flow is:
 Nothing is transmitted automatically and no customer data is stored on a server. If storage is
 blocked (private browsing, full quota), the request still goes through WhatsApp.
 
-To point the WhatsApp buttons at the business line, edit `contact.whatsappNumber` in
-`src/lib/site.ts` (digits only, international format without `+`, e.g. `2348031234567`) and
-optionally `contact.whatsappDisplay` for the human-readable version. While the number is empty the
-buttons open WhatsApp with the draft message and let the sender pick the chat, so no fake number is
-ever published.
+The WhatsApp buttons point at `contact.whatsappNumber` in `src/lib/site.ts` (digits only,
+international format without `+`, e.g. `2349030899870`); `contact.phones` holds the call lines and
+`contact.addressLine` / `contact.mapUrl` the walk-in location. Change them there and every page,
+button and hand-off follows.
 
 ---
 
@@ -109,13 +108,18 @@ Everything customer-facing lives in **`src/lib/site.ts`**:
 - `estimateTotal()` — how the live estimate is calculated (items × rate + express + delivery)
 - `steps`, `stats`, `testimonials`, `faqs`, `navLinks` — page copy
 
-> **Contact details are real, not placeholders.** The only published payment route is the
-> Moniepoint account in `contact.payment` (`9030899870` · `OLADIPUPO TOHEEB`).
-> `contact.whatsappNumber` and `contact.addressLine` are intentionally empty until the business
-> supplies them — nothing fake is shown in the meantime.
+> **Contact details are real, not placeholders.** Everything lives in the `contact` block:
 >
-> Every WhatsApp button and the booking hand-off use `whatsappIntroMessage` (the drafted enquiry)
-> or the generated booking summary, so visitors land in WhatsApp with the message already written.
+> | What | Value |
+> | --- | --- |
+> | WhatsApp (chat buttons) | `+234 903 089 9870` (`2349030899870`) |
+> | Calls | `0815 443 1670`, `0813 947 9038` |
+> | Location | 39, Abu-Alfred Street, Obawole, Lagos State |
+> | Transfer | Moniepoint · `9030899870` · OLADIPUPO TOHEEB |
+>
+> Every WhatsApp button opens `wa.me/2349030899870` with `whatsappIntroMessage` already typed — a
+> short introduction to Kasfad plus the customer's questions — and the booking hand-off sends the
+> generated booking summary instead.
 
 ---
 
