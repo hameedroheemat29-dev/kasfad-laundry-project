@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { areas, deliveryOptions, loadSizes, timeSlots } from "./site";
+import { deliveryOptions } from "./site";
 
 export const serviceIds = [
   "wash-fold",
@@ -32,12 +32,21 @@ export const bookingSchema = z.object({
     .trim()
     .min(8, "Please give us a pickup address we can find")
     .max(240, "Please keep the address under 240 characters"),
-  area: z.enum(areas, { message: "Choose your area" }),
+  area: z
+    .string()
+    .trim()
+    .min(2, "Tell us your area in Lagos")
+    .max(80, "Please keep the area under 80 characters"),
   service: z.enum(serviceIds, { message: "Choose a service" }),
-  loadSize: z.enum(
-    loadSizes.map((l) => l.value) as [string, ...string[]],
-    { message: "Tell us roughly how much laundry you have" },
-  ),
+  itemCount: z
+    .string()
+    .trim()
+    .min(1, "Tell us how many items you have")
+    .regex(/^\d{1,3}$/, "Use a whole number, e.g. 8")
+    .refine((value) => Number(value) >= 1, { message: "Tell us how many items you have" })
+    .refine((value) => Number(value) <= 100, {
+      message: "For more than 100 items, choose Corporate & bulk",
+    }),
   pickupDate: z
     .string()
     .min(1, "Choose a pickup date")
@@ -45,7 +54,11 @@ export const bookingSchema = z.object({
     .refine((value) => value >= todayISO(), {
       message: "Pickup date can't be in the past",
     }),
-  timeSlot: z.enum(timeSlots, { message: "Choose a pickup time slot" }),
+  timeSlot: z
+    .string()
+    .trim()
+    .min(3, "Tell us a pickup window, e.g. 10:00 AM – 12:00 PM")
+    .max(60, "Please keep the window under 60 characters"),
   deliveryOption: z.enum(
     deliveryOptions.map((d) => d.value) as [string, ...string[]],
     { message: "Choose a delivery speed" },

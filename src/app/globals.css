@@ -161,6 +161,14 @@
     color: #c2403c;
   }
 
+  .field-hint {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: color-mix(in srgb, #061e2a 55%, transparent);
+  }
+
   /* Custom chevron for selects (appearance is reset above) */
   select.field {
     background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230f8b9a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");

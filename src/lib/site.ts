@@ -170,11 +170,12 @@ export const services: Service[] = [
   },
 ];
 
+/** Quick-pick buttons next to the item count field — the customer can type any number. */
 export const loadSizes = [
-  { value: "small", label: "Small — 1 to 5 items", units: 3 },
-  { value: "medium", label: "Medium — 6 to 10 items", units: 8 },
-  { value: "large", label: "Large — 11 to 20 items", units: 15 },
-  { value: "extra", label: "Extra large — 20+ items", units: 22 },
+  { value: "small", label: "Small", range: "1–5 items", units: 3 },
+  { value: "medium", label: "Medium", range: "6–10 items", units: 8 },
+  { value: "large", label: "Large", range: "11–20 items", units: 15 },
+  { value: "extra", label: "Bulk", range: "20+ items", units: 22 },
 ] as const;
 
 export const areas = [
@@ -229,21 +230,23 @@ export const formatNaira = (value: number) =>
 
 export function estimateTotal(input: {
   service?: string;
-  loadSize?: string;
+  itemCount?: number | string;
   deliveryOption?: string;
 }) {
   const service = services.find((s) => s.id === input.service);
-  const load = loadSizes.find((l) => l.value === input.loadSize);
   const delivery = deliveryOptions.find((d) => d.value === input.deliveryOption);
+  const items = Number(input.itemCount);
 
-  if (!service || !load || service.unit === "quote") return null;
+  if (!service || service.unit === "quote") return null;
+  if (!Number.isFinite(items) || items < 1) return null;
 
-  const cleaning = service.rate * load.units;
+  const itemCount = Math.min(Math.trunc(items), 100);
+  const cleaning = service.rate * itemCount;
   const expressFee = Math.round(cleaning * (delivery?.surchargeRate ?? 0));
   const deliveryFee = DELIVERY_FEE;
   const total = cleaning + expressFee + deliveryFee;
 
-  return { cleaning, expressFee, deliveryFee, total, service, load, delivery };
+  return { cleaning, expressFee, deliveryFee, total, service, itemCount, delivery };
 }
 
 /* ------------------------------------------------------------------ *

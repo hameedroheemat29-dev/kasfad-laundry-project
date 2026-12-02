@@ -46,6 +46,7 @@ export function BookingForm() {
     register,
     handleSubmit,
     watch,
+    setValue,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<BookingInput>({
@@ -57,7 +58,7 @@ export function BookingForm() {
       email: "",
       address: "",
       service: "" as BookingInput["service"],
-      loadSize: "",
+      itemCount: "",
       pickupDate: "",
       timeSlot: "" as BookingInput["timeSlot"],
       deliveryOption: "standard",
@@ -71,9 +72,10 @@ export function BookingForm() {
   }, []);
 
   const watched = watch();
+  const itemCount = Number(watched.itemCount) || 0;
   const estimate = estimateTotal({
     service: watched.service,
-    loadSize: watched.loadSize,
+    itemCount: watched.itemCount,
     deliveryOption: watched.deliveryOption,
   });
   const isQuote = services.find((service) => service.id === watched.service)?.unit === "quote";
@@ -82,11 +84,12 @@ export function BookingForm() {
     const reference = makeReference();
     const total = estimateTotal({
       service: values.service,
-      loadSize: values.loadSize,
+      itemCount: values.itemCount,
       deliveryOption: values.deliveryOption,
     })?.total ?? null;
     const stored = {
       ...values,
+      itemCount: Number(values.itemCount),
       reference,
       estimatedTotal: total,
       createdAt: new Date().toISOString(),
@@ -318,20 +321,25 @@ export function BookingForm() {
           <label className="field-label" htmlFor="area">
             Pickup area <span className="text-brand-600">*</span>
           </label>
-          <select
+          <input
             id="area"
+            type="text"
+            list="lagos-areas"
+            autoComplete="address-level2"
+            placeholder="e.g. Lekki Phase 1, Ajah, Yaba…"
             className="field"
             aria-invalid={Boolean(errors.area)}
-            aria-describedby={errors.area ? "area-error" : undefined}
+            aria-describedby={errors.area ? "area-error" : "area-hint"}
             {...register("area")}
-          >
-            <option value="">Select your area</option>
+          />
+          <datalist id="lagos-areas">
             {areas.map((area) => (
-              <option key={area} value={area}>
-                {area}
-              </option>
+              <option key={area} value={area} />
             ))}
-          </select>
+          </datalist>
+          <p className="field-hint" id="area-hint">
+            Anywhere in Lagos — type your area if it isn&apos;t in the list.
+          </p>
           {errors.area ? (
             <p className="field-error" id="area-error">
               {errors.area.message}
@@ -386,28 +394,76 @@ export function BookingForm() {
         </div>
 
         <div>
-          <label className="field-label" htmlFor="loadSize">
-            Estimated load <span className="text-brand-600">*</span>
+          <label className="field-label" htmlFor="itemCount">
+            How many items? <span className="text-brand-600">*</span>
           </label>
-          <select
-            id="loadSize"
-            className="field"
-            aria-invalid={Boolean(errors.loadSize)}
-            aria-describedby={errors.loadSize ? "loadSize-error" : undefined}
-            {...register("loadSize")}
-          >
-            <option value="">How much laundry?</option>
+          <div className="flex items-stretch gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                setValue("itemCount", String(Math.max(1, itemCount - 1)), {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                })
+              }
+              aria-label="One item fewer"
+              className="grid w-11 shrink-0 place-items-center rounded-xl border border-ink-900/12 text-lg font-bold text-ink-800 transition hover:border-brand-400 hover:text-brand-700"
+            >
+              −
+            </button>
+            <input
+              id="itemCount"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={100}
+              step={1}
+              placeholder="e.g. 8"
+              className="field text-center"
+              aria-invalid={Boolean(errors.itemCount)}
+              aria-describedby={errors.itemCount ? "itemCount-error" : "itemCount-hint"}
+              {...register("itemCount")}
+            />
+            <button
+              type="button"
+              onClick={() =>
+                setValue("itemCount", String(Math.min(100, (itemCount || 0) + 1)), {
+                  shouldValidate: true,
+                  shouldDirty: true,
+                })
+              }
+              aria-label="One more item"
+              className="grid w-11 shrink-0 place-items-center rounded-xl border border-ink-900/12 text-lg font-bold text-ink-800 transition hover:border-brand-400 hover:text-brand-700"
+            >
+              +
+            </button>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {loadSizes.map((size) => (
-              <option key={size.value} value={size.value}>
-                {size.label}
-              </option>
+              <button
+                key={size.value}
+                type="button"
+                onClick={() =>
+                  setValue("itemCount", String(size.units), {
+                    shouldValidate: true,
+                    shouldDirty: true,
+                  })
+                }
+                className="rounded-full border border-ink-900/10 bg-white px-2.5 py-1 text-[0.68rem] font-semibold text-ink-700 transition hover:border-brand-300 hover:text-brand-700"
+              >
+                {size.label} · {size.range}
+              </button>
             ))}
-          </select>
-          {errors.loadSize ? (
-            <p className="field-error" id="loadSize-error">
-              {errors.loadSize.message}
+          </div>
+          {errors.itemCount ? (
+            <p className="field-error" id="itemCount-error">
+              {errors.itemCount.message}
             </p>
-          ) : null}
+          ) : (
+            <p className="field-hint" id="itemCount-hint">
+              Count shirts, trousers, gowns, bedding — one line each.
+            </p>
+          )}
         </div>
 
         <div>
@@ -440,20 +496,24 @@ export function BookingForm() {
           <label className="field-label" htmlFor="timeSlot">
             Preferred time slot <span className="text-brand-600">*</span>
           </label>
-          <select
+          <input
             id="timeSlot"
+            type="text"
+            list="pickup-windows"
+            placeholder="e.g. 10:00 AM – 12:00 PM"
             className="field"
             aria-invalid={Boolean(errors.timeSlot)}
-            aria-describedby={errors.timeSlot ? "timeSlot-error" : undefined}
+            aria-describedby={errors.timeSlot ? "timeSlot-error" : "timeSlot-hint"}
             {...register("timeSlot")}
-          >
-            <option value="">Choose a window</option>
+          />
+          <datalist id="pickup-windows">
             {timeSlots.map((slot) => (
-              <option key={slot} value={slot}>
-                {slot}
-              </option>
+              <option key={slot} value={slot} />
             ))}
-          </select>
+          </datalist>
+          <p className="field-hint" id="timeSlot-hint">
+            Pick a window or type your own time.
+          </p>
           {errors.timeSlot ? (
             <p className="field-error" id="timeSlot-error">
               {errors.timeSlot.message}
@@ -542,7 +602,7 @@ export function BookingForm() {
           <div className="mt-2 space-y-1 text-[0.78rem] font-medium text-ink-700/75">
             <div className="flex items-center justify-between gap-3">
               <span>
-                Cleaning · {formatNaira(estimate.service.rate)} × ≈ {estimate.load.units} items
+                Cleaning · {formatNaira(estimate.service.rate)} × {estimate.itemCount} items
               </span>
               <span className="tabular-nums text-ink-900">{formatNaira(estimate.cleaning)}</span>
             </div>
@@ -565,7 +625,7 @@ export function BookingForm() {
           </div>
         ) : (
           <p className="mt-1.5 text-[0.78rem] font-medium text-ink-700/70">
-            Choose a service and a load size to see a price estimate. Final price is confirmed at
+            Choose a service and how many items to see a price estimate. Final price is confirmed at
             pickup.
           </p>
         )}
