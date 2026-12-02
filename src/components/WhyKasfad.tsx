@@ -31,14 +31,6 @@ export function WhyKasfad() {
       <div className="shell">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 px-6 py-12 sm:px-10 sm:py-14 lg:rounded-[2.5rem] lg:px-14 lg:py-16">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -left-24 -top-24 size-80 rounded-full bg-brand-500/20 blur-[90px]"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -bottom-28 right-0 size-80 rounded-full bg-brand-400/15 blur-[100px]"
-            />
 
             <div className="relative grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
               <div>
@@ -76,7 +68,7 @@ export function WhyKasfad() {
 
                 <Reveal delay={140}>
                   <a
-                    href="#booking"
+                    href="#standard"
                     className="group mt-9 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-bold text-ink-900 transition hover:-translate-y-0.5 hover:bg-brand-50"
                   >
                     Experience the Kasfad standard

@@ -1,9 +1,10 @@
-import { ArrowUpRight, Check, Clock, CreditCard, MessageCircle, Phone } from "lucide-react";
-import { contact, whatsappHref } from "@/lib/site";
+import { Check, Clock, CreditCard, Phone } from "lucide-react";
+import { contact } from "@/lib/site";
 import { BookingForm } from "./BookingForm";
 import { Reveal } from "./Reveal";
 
 const perks = [
+  "Every load follows the Kasfad standard",
   "Pickup & delivery from ₦1,000",
   "Live updates on WhatsApp",
   "Pay on delivery — cash or Moniepoint transfer",
@@ -16,10 +17,6 @@ export function BookingSection() {
       id="booking"
       className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f3f9fa_100%)] py-20 sm:py-24"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 size-[30rem] -translate-x-1/2 rounded-full bg-brand-100/50 blur-[120px]"
-      />
       <div className="shell relative grid items-start gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
         <Reveal>
           <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-6 text-white sm:p-8 lg:sticky lg:top-28">
@@ -72,16 +69,6 @@ export function BookingSection() {
                 Rather speak to someone?
               </p>
               <div className="mt-3 space-y-2">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 text-sm font-bold text-white transition hover:text-brand-200"
-                >
-                  <MessageCircle className="size-4 text-brand-300" aria-hidden />
-                  Message us on WhatsApp
-                  <ArrowUpRight className="size-3.5 text-brand-300" aria-hidden />
-                </a>
                 {contact.phones.map((phone) => (
                   <a
                     key={phone.href}

@@ -40,8 +40,9 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | Our services | Six services with starting prices and turnaround times |
 | How it works | Four-step pickup → clean → deliver flow + courier photo |
 | Why choose us | Care standards, laundry-room photo, damage guarantee |
-| Pricing | Three care tiers in Naira, "most popular" highlight |
-| Price list | The full Kasfad sheet: 8 categories / 33 items, additional services and terms |
+| Kasfad standard | The five checks every load goes through — where "Experience the Kasfad standard" lands |
+| Pricing | Three care tiers in Naira, "most popular" highlight, plus the full price sheet folded into the same container |
+| Price list | Expandable table inside the pricing section: 8 categories / 33 items, additional services and terms. Any `#price-list` link opens it |
 | Customer reviews | Six testimonials + 4.9★ rating summary |
 | FAQ | Accessible accordion with real business questions |
 | Booking | Pickup request form with live price estimate |
@@ -140,8 +141,10 @@ No runtime, no server functions, no secrets.
 - Fonts: Outfit (display) + Plus Jakarta Sans (body), self-hosted through Fontsource — no runtime
   calls to Google Fonts.
 - Images: generated brand photography in `public/images/`, rendered as plain `<img>` tags with
-  explicit width/height (no runtime optimiser, no hydration surprises on a static export). Logo assets: `logo-mark.png` (mark),
-  `logo.png` (app icon), `logo-original.png` (source upload).
+  explicit width/height (no runtime optimiser, no hydration surprises on a static export). The hero
+  uses `hero-laundry-day.jpg` as a full-bleed background behind the headline, washed with a brand
+  gradient so the copy stays crisp while the towels and washing machine show through. Logo assets:
+  `logo-mark.png` (mark), `logo.png` (app icon), `logo-original.png` (source upload).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.
 - SEO: metadata, Open Graph, semantic landmarks.

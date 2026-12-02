@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, CreditCard, Menu, MessageCircle, Phone, Sparkles, X } from "lucide-react";
-import { contact, navLinks, whatsappHref } from "@/lib/site";
+import { ArrowRight, CreditCard, Menu, Phone, Sparkles, X } from "lucide-react";
+import { contact, navLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
@@ -43,16 +43,6 @@ export function Navbar() {
                 {phone.display}
               </a>
             ))}
-            <span aria-hidden className="h-3 w-px bg-white/20" />
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition hover:text-white"
-            >
-              <MessageCircle className="size-3" aria-hidden />
-              Message us on WhatsApp
-            </a>
           </div>
         </div>
       </div>
@@ -81,15 +71,6 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="hidden items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2.5 text-sm font-semibold text-ink-800 transition hover:border-brand-300 hover:text-brand-700 xl:inline-flex"
-            >
-              <MessageCircle className="size-4 text-brand-600" aria-hidden />
-              Message us on WhatsApp
-            </a>
             <a
               href="#booking"
               className="group inline-flex items-center gap-2 rounded-full bg-ink-900 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-ink-900/15 transition hover:bg-ink-800"
@@ -133,15 +114,6 @@ export function Navbar() {
               </a>
             ))}
             <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-brand-50 p-4">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 text-sm font-bold text-ink-900"
-              >
-                <MessageCircle className="size-4 text-brand-600" aria-hidden />
-                Message us on WhatsApp
-              </a>
               {contact.phones.map((phone) => (
                 <a
                   key={phone.href}

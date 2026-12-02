@@ -3,8 +3,8 @@ import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
+import { KasfadStandard } from "@/components/KasfadStandard";
 import { Navbar } from "@/components/Navbar";
-import { PriceList } from "@/components/PriceList";
 import { Pricing } from "@/components/Pricing";
 import { Services } from "@/components/Services";
 import { Testimonials } from "@/components/Testimonials";
@@ -21,8 +21,8 @@ export default function Home() {
         <Services />
         <HowItWorks />
         <WhyKasfad />
+        <KasfadStandard />
         <Pricing />
-        <PriceList />
         <Testimonials />
         <Faq />
         <BookingSection />

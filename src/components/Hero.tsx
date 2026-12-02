@@ -8,37 +8,36 @@ const promises = [
   "Pay on delivery",
 ];
 
-const marqueeItems = [
-  "Wash & Fold",
-  "Dry Cleaning",
-  "Ironing & Pressing",
-  "Duvets & Bedding",
-  "Sneakers & Bags",
-  "Corporate Laundry",
-  "Curtains & Drapes",
-  "Stain Removal",
-];
-
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#f6fcfd_45%,#fbfdfd_100%)] pb-0 pt-10 lg:pt-14"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#f6fcfd_45%,#fbfdfd_100%)] pb-16 pt-10 sm:pb-20 lg:pt-14"
     >
-      {/* soft brand glow */}
+      {/* A real laundry room behind the headline: folded towels, washing machine, morning light */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/hero-laundry-day.jpg"
+          alt=""
+          width={1376}
+          height={768}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+
+      {/* Soft brand wash: crisp text on the left, the towels and machine still showing through */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-0 size-[34rem] rounded-full bg-brand-200/40 blur-[110px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-40 bottom-10 size-[28rem] rounded-full bg-brand-100/70 blur-[100px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(238,250,252,0.96)_0%,rgba(242,251,252,0.9)_52%,rgba(250,253,253,0.97)_100%)] lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.97)_0%,rgba(240,251,252,0.88)_34%,rgba(245,252,252,0.44)_62%,rgba(252,254,254,0.08)_100%)]"
       />
 
       <div className="shell relative">
-        <div className="grid items-center gap-14 pb-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:pb-20">
+        <div className="pb-16 lg:pb-20">
           {/* Copy */}
-          <div>
+          <div className="max-w-xl">
             <Reveal>
               <span className="eyebrow">
                 <Sparkles className="size-3.5" aria-hidden />
@@ -50,9 +49,7 @@ export function Hero() {
               <h1 className="mt-6 font-display text-[2.5rem] font-extrabold leading-[1.03] tracking-[-0.03em] text-ink-950 sm:text-6xl xl:text-[4.1rem]">
                 Laundry day,
                 <br />
-                <span className="text-brand-600 decoration-brand-300 decoration-[0.1em] underline-offset-[0.16em] sm:decoration-[0.09em] [text-decoration-skip-ink:none] underline">
-                  handled with care.
-                </span>
+                <span className="text-brand-600">handled with care.</span>
               </h1>
             </Reveal>
 
@@ -103,10 +100,7 @@ export function Hero() {
             <Reveal delay={300}>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink-900/8 pt-6 text-[0.78rem] font-medium text-ink-700/80">
                 <span className="inline-flex items-center gap-2">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-                  </span>
+                  <span className="inline-flex size-2 rounded-full bg-emerald-500" />
                   Open now
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -121,28 +115,6 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* Visual */}
-          <Reveal delay={140} className="relative">
-            <div className="relative mx-auto w-full max-w-[30rem] lg:max-w-none">
-              <div
-                aria-hidden
-                className="absolute -bottom-5 -left-5 size-28 rounded-full bg-brand-200/50 blur-xl"
-              />
-
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_40px_80px_-40px_rgba(6,30,42,0.55)] sm:aspect-square lg:aspect-[4/5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/hero-laundry.jpg"
-                  alt="A Kasfad laundry attendant folding freshly cleaned towels at our Lagos studio"
-                  width={1408}
-                  height={768}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
         </div>
 
         {/* stats band */}
@@ -171,33 +143,6 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <Marquee />
     </section>
-  );
-}
-
-function Marquee() {
-  return (
-    <div className="relative mt-12 overflow-hidden border-y border-ink-900/8 bg-white py-4">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent"
-      />
-      <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
-        {[...marqueeItems, ...marqueeItems].map((item, index) => (
-          <span
-            key={`${item}-${index}`}
-            className="inline-flex items-center gap-8 text-[0.74rem] font-bold uppercase tracking-[0.22em] text-ink-700/60"
-          >
-            {item}
-            <span aria-hidden className="size-1.5 rounded-full bg-brand-400" />
-          </span>
-        ))}
-      </div>
-    </div>
   );
 }

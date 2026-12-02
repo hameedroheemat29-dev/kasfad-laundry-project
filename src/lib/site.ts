@@ -393,6 +393,38 @@ export const steps = [
   },
 ];
 
+/**
+ * The Kasfad standard — the five checks every load goes through. It is the
+ * promise behind "handled with care" and it is what the why-us CTA leads to.
+ */
+export const standard = [
+  {
+    step: "01",
+    title: "Checked in against your booking",
+    body: "Every item is counted and inspected at pickup, then logged to your booking reference so the count you are quoted is the count you get back.",
+  },
+  {
+    step: "02",
+    title: "Sorted by fabric and colour",
+    body: "Whites, colours, delicates, native wear, bedding and sneakers travel as separate loads — never one mixed wash.",
+  },
+  {
+    step: "03",
+    title: "Treated for what the item is",
+    body: "Stain map, water temperature and detergent chosen per fabric: gentle on silk, lace and baby wear, firmer on denim and workwear.",
+  },
+  {
+    step: "04",
+    title: "Pressed, then checked again",
+    body: "Collars, cuffs, buttons and pleats are inspected as items are packed, so anything that is not right is caught before it leaves the laundry.",
+  },
+  {
+    step: "05",
+    title: "Delivered in your chosen window",
+    body: "Standard wash & fold in 24 hours, dry cleaning in 48, express the same day — handed over at your door or your desk.",
+  },
+] as const;
+
 export const stats = [
   { value: "4,800+", label: "Loads cleaned" },
   { value: "24 hr", label: "Express turnaround" },

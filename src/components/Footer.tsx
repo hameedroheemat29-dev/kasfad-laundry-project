@@ -1,5 +1,5 @@
 import {
-  ArrowUp,
+  ArrowRight,
   ArrowUpRight,
   Clock,
   Copy as CopyIcon,
@@ -10,7 +10,7 @@ import {
   Phone,
   WashingMachine,
 } from "lucide-react";
-import { contact, locationLabel, services, site, whatsappHref } from "@/lib/site";
+import { contact, locationLabel, services, site } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
 import { Logo } from "./Logo";
 
@@ -58,18 +58,10 @@ export function Footer() {
 
   return (
     <footer id="contact" className="relative overflow-hidden bg-ink-950 text-brand-100/70">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-0 size-[28rem] rounded-full bg-brand-500/10 blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 bottom-0 size-[24rem] rounded-full bg-brand-400/8 blur-[120px]"
-      />
 
       <div className="shell relative py-14 sm:py-16">
         {/* Top strip — brand on the left, back-to-top on the right */}
-        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-start lg:justify-between">
+        <div className="border-b border-white/10 pb-10">
           <div className="max-w-md">
             <div className="inline-flex rounded-2xl bg-white/95 px-4 py-3 shadow-lg shadow-ink-950/30 ring-1 ring-white/20">
               <Logo tone="dark" />
@@ -90,16 +82,6 @@ export function Footer() {
             </div>
           </div>
 
-          <a
-            href="#top"
-            className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-[0.78rem] font-semibold text-brand-100/80 transition hover:border-brand-300 hover:bg-brand-500 hover:text-white"
-          >
-            <ArrowUp
-              className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5"
-              aria-hidden
-            />
-            Back to top
-          </a>
         </div>
 
         {/* Cards */}
@@ -111,31 +93,22 @@ export function Footer() {
             </CardHeading>
             <ul className="mt-5 space-y-3.5">
               <li>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
-                >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
+                <div className="flex items-start gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
                     <WhatsAppIcon className="size-3.5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
                       WhatsApp
                     </span>
-                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
-                      {contact.whatsappDisplay || "Message us on WhatsApp"}
+                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white">
+                      {contact.whatsappDisplay}
                     </span>
                     <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
-                      Opens a chat with your message ready
+                      Use the WhatsApp button on screen
                     </span>
                   </span>
-                  <ArrowUpRight
-                    className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
-                    aria-hidden
-                  />
-                </a>
+                </div>
               </li>
               <li>
                 <div className="flex items-start gap-3">
@@ -286,16 +259,17 @@ export function Footer() {
             </ul>
 
             <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-[0.8rem] font-bold text-white transition hover:bg-brand-500"
+              href="#booking"
+              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-[0.8rem] font-bold text-white transition hover:bg-brand-500"
             >
-              <WhatsAppIcon className="size-4" />
-              Message us on WhatsApp
+              Book a pickup
+              <ArrowRight
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </a>
             <p className="mt-2.5 text-center text-[0.68rem] text-brand-100/35">
-              Your message is drafted for you — no account needed
+              Pickup & delivery across Lagos — 7 days a week
             </p>
           </section>
         </div>
