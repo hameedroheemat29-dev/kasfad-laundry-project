@@ -23,22 +23,36 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#f6fcfd_45%,#fbfdfd_100%)] pb-0 pt-10 lg:pt-14"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#f6fcfd_45%,#fbfdfd_100%)] pb-0 pt-10 lg:pt-14"
     >
-      {/* soft brand glow */}
+      {/* A real laundry room behind the headline: folded towels, washing machine, morning light */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/hero-laundry-day.jpg"
+          alt=""
+          width={1376}
+          height={768}
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+
+      {/* Soft brand wash: crisp text on the left, the towels and machine still showing through */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 top-0 size-[34rem] rounded-full bg-brand-200/40 blur-[110px]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(238,250,252,0.96)_0%,rgba(242,251,252,0.9)_52%,rgba(250,253,253,0.97)_100%)] lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.97)_0%,rgba(240,251,252,0.88)_34%,rgba(245,252,252,0.44)_62%,rgba(252,254,254,0.08)_100%)]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -left-40 bottom-10 size-[28rem] rounded-full bg-brand-100/70 blur-[100px]"
+        className="pointer-events-none absolute -left-40 bottom-10 -z-10 size-[28rem] rounded-full bg-brand-100/60 blur-[100px]"
       />
 
       <div className="shell relative">
-        <div className="grid items-center gap-14 pb-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12 lg:pb-20">
+        <div className="pb-16 lg:pb-20">
           {/* Copy */}
-          <div>
+          <div className="max-w-xl">
             <Reveal>
               <span className="eyebrow">
                 <Sparkles className="size-3.5" aria-hidden />
@@ -121,28 +135,6 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* Visual */}
-          <Reveal delay={140} className="relative">
-            <div className="relative mx-auto w-full max-w-[30rem] lg:max-w-none">
-              <div
-                aria-hidden
-                className="absolute -bottom-5 -left-5 size-28 rounded-full bg-brand-200/50 blur-xl"
-              />
-
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/70 shadow-[0_40px_80px_-40px_rgba(6,30,42,0.55)] sm:aspect-square lg:aspect-[4/5]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/hero-laundry.jpg"
-                  alt="A Kasfad laundry attendant folding freshly cleaned towels at our Lagos studio"
-                  width={1408}
-                  height={768}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </div>
-            </div>
-          </Reveal>
         </div>
 
         {/* stats band */}
