@@ -172,9 +172,10 @@ No runtime, no server functions, no secrets.
   all five photos — plus `og-kasfad.jpg`, the 1200×630 social card cut from the branded courier shot —
   from the clean originals with ImageMagick, so the branding is reproducible and never double-printed.
   The white print is made from the artwork's own alpha channel, which keeps the hanger, sparkles
-  and swirl instead of collapsing into a blob. The hero uses `hero-laundry-day-branded.jpg` as a
-  full-bleed background behind the headline; the brand wash is kept light so the machine lockup
-  and basket label still read on phones and desktops. Logo assets: `logo-mark.png` (mark),
+  and swirl instead of collapsing into a blob. The hero anchors `hero-laundry-day-branded.jpg`
+  to the right on desktop (`lg+`) with a light left-hand wash, and displays the complete uncropped
+  photo seamlessly below the copy on phones and tablets so the machine lockup, folded towels and
+  basket label stay visible on every screen size. Logo assets: `logo-mark.png` (mark),
   `logo.png` (app icon), `logo-transparent.png` (source upload), `logo-original.png` (original file).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.

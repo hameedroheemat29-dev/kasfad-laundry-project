@@ -12,32 +12,37 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#f6fcfd_45%,#fbfdfd_100%)] pb-16 pt-10 sm:pb-20 lg:pt-14"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#eefafc_0%,#eefafc_58%,#fbfdfd_100%)] pb-16 pt-8 sm:pb-20 sm:pt-10 lg:pt-0"
     >
-      {/* A real laundry room behind the headline: folded towels, washing machine, morning light */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/hero-laundry-day-branded.jpg?v=2"
-          alt=""
-          width={1376}
-          height={768}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
+      {/* Hero stage: headline & CTAs alongside/above the real laundry room photo */}
+      <div className="relative lg:pb-20 lg:pt-14 2xl:pb-28 2xl:pt-20">
+        {/* Desktop background (lg+): anchored right so the machine, towels and Kasfad basket stay complete */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 hidden lg:block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-laundry-day-branded.jpg?v=2"
+            alt=""
+            width={1376}
+            height={768}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[100%_62%]"
+          />
+        </div>
+
+        {/* Desktop brand wash (lg+): crisp copy on the left, full laundry scene visible on the right */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 hidden lg:block lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.98)_0%,rgba(240,251,252,0.90)_34%,rgba(244,252,252,0.34)_56%,rgba(252,254,254,0.03)_72%)]"
         />
-      </div>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-20 bg-gradient-to-b from-transparent to-[#fbfdfd]/90 lg:block"
+        />
 
-      {/* Soft brand wash: crisp text on the left, the machine badge and basket label still showing through */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(238,250,252,0.95)_0%,rgba(240,251,252,0.85)_20%,rgba(243,252,252,0.6)_42%,rgba(245,252,252,0.55)_58%,rgba(249,253,253,0.88)_84%,rgba(250,253,253,0.95)_100%)] lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.97)_0%,rgba(240,251,252,0.86)_32%,rgba(244,252,252,0.32)_60%,rgba(252,254,254,0.04)_100%)]"
-      />
-
-      <div className="shell relative">
-        <div className="pb-16 lg:pb-20">
+        <div className="shell relative">
           {/* Copy */}
-          <div className="max-w-xl">
+          <div className="max-w-xl lg:max-w-[31rem] xl:max-w-[34rem]">
             <Reveal>
               <span className="eyebrow">
                 <Sparkles className="size-3.5" aria-hidden />
@@ -46,7 +51,7 @@ export function Hero() {
             </Reveal>
 
             <Reveal delay={60}>
-              <h1 className="mt-5 font-display text-[1.95rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950 sm:mt-6 sm:text-6xl xl:text-[4.1rem]">
+              <h1 className="mt-5 font-display text-[1.95rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink-950 sm:mt-6 sm:text-5xl xl:text-[4.1rem]">
                 Laundry day,
                 <br />
                 <span className="text-brand-600">handled with care.</span>
@@ -114,10 +119,27 @@ export function Hero() {
               </div>
             </Reveal>
           </div>
-
         </div>
 
-        {/* stats band */}
+        {/* Mobile & tablet (< lg): full uncropped background scene blended cleanly below the copy */}
+        <div aria-hidden className="relative mt-3 sm:mt-4 lg:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/hero-laundry-day-branded.jpg?v=2"
+            alt=""
+            width={1376}
+            height={768}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-[#eefafc] via-[#eefafc]/60 to-transparent sm:h-16" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#fbfdfd] to-transparent sm:h-14" />
+        </div>
+      </div>
+
+      {/* stats band */}
+      <div className="shell relative -mt-3 sm:-mt-5 lg:-mt-10">
         <Reveal>
           <div className="relative overflow-hidden rounded-[1.75rem] bg-ink-900 p-1.5 shadow-[0_30px_60px_-30px_rgba(6,30,42,0.6)]">
             <div
@@ -142,7 +164,6 @@ export function Hero() {
           </div>
         </Reveal>
       </div>
-
     </section>
   );
 }
