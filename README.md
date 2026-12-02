@@ -36,7 +36,6 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | --- | --- |
 | Sticky navbar | Contact strip, mobile drawer, persistent "Book a pickup" CTA |
 | Hero | Headline, promise chips, studio photo, key stats |
-| Marquee | Endless strip of service names |
 | Our services | Six services with starting prices and turnaround times |
 | How it works | Four-step pickup → clean → deliver flow + courier photo |
 | Why choose us | Care standards, laundry-room photo, damage guarantee |
@@ -156,13 +155,17 @@ No runtime, no server functions, no secrets.
 
 - Fonts: Outfit (display) + Plus Jakarta Sans (body), self-hosted through Fontsource — no runtime
   calls to Google Fonts.
-- Images: generated brand photography in `public/images/`, rendered as plain `<img>` tags with
-  explicit width/height (no runtime optimiser, no hydration surprises on a static export). The
-  courier's polo and bag, the pressing apron and the washing machine carry the Kasfad logo, drawn
-  onto the source photographs. The hero
-  uses `hero-laundry-day.jpg` as a full-bleed background behind the headline, washed with a brand
-  gradient so the copy stays crisp while the towels and washing machine show through. Logo assets:
-  `logo-mark.png` (mark), `logo.png` (app icon), `logo-original.png` (source upload).
+- Images: brand photography in `public/images/`, rendered as plain `<img>` tags with explicit
+  width/height (no runtime optimiser, no hydration surprises on a static export). The Kasfad
+  wordmark is printed onto the photos the way real merch carries it, and sized to be read at a
+  glance: white across the courier's polo chest and delivery bag, white on the presser's apron,
+  white on the wicker laundry basket, and teal on the washing-machine fascia. `bash
+  scripts/brand-photos.sh` rebuilds all four from the clean originals with ImageMagick, so the
+  branding is reproducible and never double-printed. The hero uses `hero-laundry-day.jpg` as a
+  full-bleed background behind the headline, washed with a brand gradient so the copy stays crisp
+  while the towels and washing machine show through — the machine badge and basket label sit on the
+  right, clear of the copy. Logo assets: `logo-mark.png` (mark), `logo.png` (app icon),
+  `logo-transparent.png` (source upload), `logo-original.png` (original file).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.
 - SEO: metadata, Open Graph, semantic landmarks.
