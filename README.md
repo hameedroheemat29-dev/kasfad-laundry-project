@@ -63,7 +63,8 @@ There is no server to post to, so the flow is:
 1. **Validate** with Zod in the browser (`src/lib/booking-schema.ts`) — same rules as before.
 2. **Save** the request to `localStorage` under `kasfad.bookings.v1`, so the reference survives
    a refresh on that device (`src/lib/bookings.ts`).
-3. **Hand off to WhatsApp** — the success screen opens a pre-filled message with the reference,
+3. **Hand off to WhatsApp** — submitting opens Kasfad's WhatsApp (2349030899870) straight away with a
+   pre-filled message; the success screen keeps the same button if the browser blocked the pop-up. The message carries the reference,
    contact details, service, pickup window, address, notes and estimate, ready to send to the
    business number. That message is the actual delivery channel.
 
