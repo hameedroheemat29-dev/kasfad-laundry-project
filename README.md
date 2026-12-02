@@ -56,6 +56,12 @@ for that garment, and a quantity, repeatable), pickup date (past dates blocked),
 window (free text with suggested slots), delivery speed, notes, consent. The estimate recalculates
 live per line, plus express and delivery.
 
+Delivery speed is **standard** (wash & fold 24 hrs, dry cleaning 48 hrs) or **express** (+50% of the
+cleaning cost). Express promises priority handling, not a guaranteed same-day finish: heavy denim,
+duvets, thick towels, leather and sneakers cannot always be washed and dried in a day, so both the
+form and the calculator say the exact ready time is confirmed by Kasfad at pickup, and the express
+booking message asks for it.
+
 ### Price calculator
 
 `src/components/PriceCalculator.tsx` is a floating calculator (bottom-left, opposite the WhatsApp

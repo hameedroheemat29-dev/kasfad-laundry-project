@@ -4,7 +4,7 @@ import { Reveal } from "./Reveal";
 
 const promises = [
   "Wash & iron from ₦500",
-  "Express same-day option",
+  "Express fast-track option",
   "Pay on delivery",
 ];
 

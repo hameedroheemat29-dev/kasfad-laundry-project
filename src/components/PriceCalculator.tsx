@@ -23,7 +23,7 @@ export function buildCalculatorMessage(
     "",
     `Items: ${total.itemCount}`,
     `Cleaning: ${formatNaira(total.itemsTotal)}`,
-    express ? `Express (+50%): ${formatNaira(total.expressFee)}` : null,
+    express ? `Express fast-track (+50%): ${formatNaira(total.expressFee)}` : null,
     `Delivery: from ${formatNaira(total.deliveryFee)} (depends on location)`,
     `Estimated total: ${formatNaira(total.total)}`,
     "",
@@ -155,8 +155,13 @@ export function PriceCalculator() {
               onChange={(event) => setExpress(event.target.checked)}
               className="size-4 accent-brand-600"
             />
-            Express — same day (+50% of cleaning)
+            Express — fast-track (+50% of cleaning)
           </label>
+          <p className="mt-1.5 px-0.5 text-[0.68rem] leading-relaxed text-ink-700/60">
+            Express moves your load to the front of the queue. We confirm the exact ready time when
+            we see the items — heavy denim, duvets, thick towels and leather cannot always be washed
+            and dried the same day.
+          </p>
 
           <dl className="mt-3 space-y-1 rounded-xl bg-brand-50/70 p-3 text-[0.78rem] font-medium text-ink-700/80">
             <div className="flex items-center justify-between gap-3">

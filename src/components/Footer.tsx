@@ -232,7 +232,7 @@ export function Footer() {
 
             <p className="mt-3.5 flex items-start gap-2 px-0.5 text-[0.7rem] leading-relaxed text-brand-100/50">
               <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
-              Express loads collected before 12pm return the same evening.
+              Express loads are fast-tracked — we confirm your ready time at pickup, since some fabrics cannot be washed and dried the same day.
             </p>
           </section>
 

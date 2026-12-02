@@ -551,6 +551,11 @@ export function BookingForm() {
               );
             })}
           </div>
+          <p className="field-hint mt-2">
+            Express puts your load at the front of the queue. We confirm the exact ready time at
+            pickup — heavy denim, duvets, thick towels, leather and sneakers cannot always be washed
+            and dried the same day, so we tell you when it will really be done.
+          </p>
           {errors.deliveryOption ? (
             <p className="field-error">{errors.deliveryOption.message}</p>
           ) : null}
@@ -598,6 +603,12 @@ export function BookingForm() {
                   {formatNaira(totals.expressFee)}
                 </span>
               </div>
+            ) : null}
+            {isExpress ? (
+              <p className="pt-1 text-[0.74rem] font-semibold leading-relaxed text-brand-800">
+                Ready time: to be confirmed — we tell you exactly when the load will be done, and
+                some items need longer than a day to dry.
+              </p>
             ) : null}
             <div className="flex items-center justify-between gap-3">
               <span>Delivery · from, by location</span>
