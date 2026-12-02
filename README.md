@@ -157,7 +157,9 @@ No runtime, no server functions, no secrets.
 - Fonts: Outfit (display) + Plus Jakarta Sans (body), self-hosted through Fontsource — no runtime
   calls to Google Fonts.
 - Images: generated brand photography in `public/images/`, rendered as plain `<img>` tags with
-  explicit width/height (no runtime optimiser, no hydration surprises on a static export). The hero
+  explicit width/height (no runtime optimiser, no hydration surprises on a static export). The
+  courier's polo and bag, the pressing apron and the washing machine carry the Kasfad logo, drawn
+  onto the source photographs. The hero
   uses `hero-laundry-day.jpg` as a full-bleed background behind the headline, washed with a brand
   gradient so the copy stays crisp while the towels and washing machine show through. Logo assets:
   `logo-mark.png` (mark), `logo.png` (app icon), `logo-original.png` (source upload).
