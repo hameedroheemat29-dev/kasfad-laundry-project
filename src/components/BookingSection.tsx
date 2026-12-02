@@ -1,5 +1,5 @@
-import { ArrowUpRight, Check, Clock, CreditCard, MessageCircle, Phone } from "lucide-react";
-import { contact, whatsappHref } from "@/lib/site";
+import { Check, Clock, CreditCard, Phone } from "lucide-react";
+import { contact } from "@/lib/site";
 import { BookingForm } from "./BookingForm";
 import { Reveal } from "./Reveal";
 
@@ -72,16 +72,6 @@ export function BookingSection() {
                 Rather speak to someone?
               </p>
               <div className="mt-3 space-y-2">
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-2.5 text-sm font-bold text-white transition hover:text-brand-200"
-                >
-                  <MessageCircle className="size-4 text-brand-300" aria-hidden />
-                  Message us on WhatsApp
-                  <ArrowUpRight className="size-3.5 text-brand-300" aria-hidden />
-                </a>
                 {contact.phones.map((phone) => (
                   <a
                     key={phone.href}

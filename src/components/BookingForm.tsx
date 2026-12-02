@@ -23,7 +23,6 @@ import {
   loadSizes,
   services,
   timeSlots,
-  whatsappHref,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { CopyButton } from "./CopyButton";
@@ -603,17 +602,8 @@ export function BookingForm() {
         Prefer to talk?{" "}
         <a href={contact.phones[0].href} className="font-semibold text-brand-700 hover:underline">
           Call {contact.phones[0].display}
-        </a>{" "}
-        or{" "}
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noreferrer"
-          className="font-semibold text-brand-700 hover:underline"
-        >
-          message us on WhatsApp
         </a>
-        {" "}— your message is written for you.
+        {" "}— we&apos;ll take your request over the phone.
       </p>
     </form>
   );

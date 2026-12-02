@@ -1,5 +1,5 @@
-import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
-import { steps, whatsappHref } from "@/lib/site";
+import { Clock, MapPin, ShieldCheck } from "lucide-react";
+import { steps } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
@@ -68,17 +68,12 @@ export function HowItWorks() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin className="size-4 text-brand-600" aria-hidden />
-                Lekki Phase 1 studio
+                Obawole, Lagos studio
               </span>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noreferrer"
-                className="ml-auto inline-flex items-center gap-1.5 text-brand-700 transition hover:gap-2.5"
-              >
-                Chat with us on WhatsApp
-                <ArrowRight className="size-3.5" aria-hidden />
-              </a>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="size-4 text-brand-600" aria-hidden />
+                Pickups 7 days a week
+              </span>
             </div>
           </Reveal>
         </div>

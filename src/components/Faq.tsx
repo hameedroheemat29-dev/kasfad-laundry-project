@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { contact, faqs, whatsappHref } from "@/lib/site";
+import { contact, faqs } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
@@ -27,16 +27,9 @@ export function Faq() {
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-600/70">
               Talk to a human
             </p>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
-            >
-              Message us on WhatsApp
-            </a>
             <p className="text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
-              WhatsApp opens with your message already written — just press send.
+              Prefer chat? The green WhatsApp button in the corner opens a message that&apos;s
+              already written — just press send.
             </p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {contact.phones.map((phone) => (
