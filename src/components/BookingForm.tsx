@@ -19,12 +19,14 @@ import {
   deliveryOptions,
   estimateTotal,
   formatNaira,
+  contact,
   loadSizes,
   services,
-  site,
   timeSlots,
+  whatsappHref,
 } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { CopyButton } from "./CopyButton";
 
 type BookingResult = {
   reference: string;
@@ -171,12 +173,31 @@ export function BookingForm() {
           </button>
         </div>
 
-        <p className="mt-5 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
+        <div className="mt-5 rounded-2xl border border-brand-200/70 bg-brand-50/60 p-4">
+          <p className="flex items-center gap-1.5 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-brand-700/80">
+            Paying by transfer
+          </p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="font-display text-base font-extrabold tracking-wide text-ink-950">
+              {contact.payment.accountNumber}
+            </p>
+            <CopyButton value={contact.payment.accountNumber} label="Copy number" />
+          </div>
+          <p className="mt-1 text-[0.78rem] font-semibold text-ink-900">
+            {contact.payment.bank} · {contact.payment.accountName}
+          </p>
+          <p className="mt-1 text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
+            You can also pay on delivery — cash or transfer. Send your receipt on WhatsApp and
+            we&apos;ll attach it to this reference.
+          </p>
+        </div>
+
+        <p className="mt-4 flex items-start gap-2 text-[0.75rem] leading-relaxed text-ink-700/60">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-500" aria-hidden />
           {result.savedOnDevice
             ? "This reference is also saved on this device. "
             : ""}
-          Keep it handy — quote it when you call {site.phoneDisplay} and we&apos;ll pull up your
+          Keep it handy — quote it when you message us on WhatsApp and we&apos;ll pull up your
           booking instantly.
         </p>
       </div>
@@ -196,12 +217,18 @@ export function BookingForm() {
           </h3>
           <p className="mt-1 text-[0.82rem] font-medium text-ink-700/65">
             Takes about 60 seconds. Fields marked <span className="text-brand-700">*</span> are
-            required.
+            required.{" "}
+            <a
+              href="#price-list"
+              className="font-bold text-brand-700 underline decoration-brand-300 underline-offset-2 transition hover:text-brand-800"
+            >
+              See the price list
+            </a>
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-brand-700">
           <Sparkles className="size-3" aria-hidden />
-          Free pickup over 10kg
+          Wash & iron from ₦500
         </span>
       </div>
 
@@ -236,7 +263,7 @@ export function BookingForm() {
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            placeholder="0801 234 5678"
+            placeholder="0803 123 4567"
             className="field"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
@@ -419,7 +446,7 @@ export function BookingForm() {
 
         <div className="sm:col-span-2">
           <span className="field-label">Delivery speed</span>
-          <div className="grid gap-2.5 sm:grid-cols-3">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             {deliveryOptions.map((option) => {
               const id = `delivery-${option.value}`;
               return (
@@ -445,7 +472,9 @@ export function BookingForm() {
                       {option.short}
                     </span>
                     <span className="mt-0.5 block text-[0.72rem] font-medium text-ink-700/65">
-                      {option.fee === 0 ? "No extra fee" : `+${formatNaira(option.fee)}`}
+                      {option.surchargeRate === 0
+                        ? "No express fee"
+                        : `+${Math.round(option.surchargeRate * 100)}% of cleaning`}
                     </span>
                   </span>
                 </label>
@@ -492,13 +521,35 @@ export function BookingForm() {
             Corporate and bulk loads are quoted per contract. Send the form and we&apos;ll come back
             with a price.
           </p>
+        ) : estimate ? (
+          <div className="mt-2 space-y-1 text-[0.78rem] font-medium text-ink-700/75">
+            <div className="flex items-center justify-between gap-3">
+              <span>
+                Cleaning · {formatNaira(estimate.service.rate)} × ≈ {estimate.load.units} items
+              </span>
+              <span className="tabular-nums text-ink-900">{formatNaira(estimate.cleaning)}</span>
+            </div>
+            {estimate.expressFee > 0 ? (
+              <div className="flex items-center justify-between gap-3">
+                <span>Express service · +50%</span>
+                <span className="tabular-nums text-ink-900">
+                  {formatNaira(estimate.expressFee)}
+                </span>
+              </div>
+            ) : null}
+            <div className="flex items-center justify-between gap-3">
+              <span>Delivery · from, by location</span>
+              <span className="tabular-nums text-ink-900">{formatNaira(estimate.deliveryFee)}</span>
+            </div>
+            <p className="pt-1 text-[0.72rem] leading-relaxed text-ink-700/55">
+              Estimate only — the final bill is confirmed when we count your items at pickup, and
+              delivery may rise above ₦1,000 depending on your location in Lagos.
+            </p>
+          </div>
         ) : (
           <p className="mt-1.5 text-[0.78rem] font-medium text-ink-700/70">
-            {estimate
-              ? `${formatNaira(estimate.base)} cleaning${
-                  estimate.fee ? ` + ${formatNaira(estimate.fee)} ${watched.deliveryOption} delivery` : " · no delivery fee"
-                }. Final price confirmed after weighing at pickup.`
-              : "Choose a service and load size to see an estimate. Final price confirmed after weighing."}
+            Choose a service and a load size to see a price estimate. Final price is confirmed at
+            pickup.
           </p>
         )}
       </div>
@@ -549,7 +600,20 @@ export function BookingForm() {
         Your request is prepared on this device and sent over WhatsApp — no account needed.
       </p>
       <p className="mt-1.5 text-center text-[0.73rem] font-medium text-ink-700/60">
-        Prefer to talk? Call {site.phoneDisplay}.
+        Prefer to talk?{" "}
+        <a href={contact.phones[0].href} className="font-semibold text-brand-700 hover:underline">
+          Call {contact.phones[0].display}
+        </a>{" "}
+        or{" "}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold text-brand-700 hover:underline"
+        >
+          message us on WhatsApp
+        </a>
+        {" "}— your message is written for you.
       </p>
     </form>
   );

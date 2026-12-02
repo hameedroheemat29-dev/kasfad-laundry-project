@@ -40,17 +40,18 @@ Requires Node.js 20.9+ (Node 22 recommended).
 | Our services | Six services with starting prices and turnaround times |
 | How it works | Four-step pickup → clean → deliver flow + courier photo |
 | Why choose us | Care standards, laundry-room photo, damage guarantee |
-| Pricing | Three packages in Naira, "most popular" highlight |
+| Pricing | Three care tiers in Naira, "most popular" highlight |
+| Price list | The full Kasfad sheet: 8 categories / 33 items, additional services and terms |
 | Customer reviews | Six testimonials + 4.9★ rating summary |
 | FAQ | Accessible accordion with real business questions |
 | Booking | Pickup request form with live price estimate |
-| Footer | Phone, email, address, opening hours, services, socials |
+| Footer | WhatsApp, service area, Moniepoint account details, opening hours, services |
 
 ### Booking form fields
 
 Full name, phone/WhatsApp, email, pickup area, pickup address, service, estimated load,
 pickup date (past dates blocked), preferred time slot, delivery speed, notes, consent.
-The estimate recalculates live from the service, load size and delivery speed.
+The estimate recalculates live from the service, item count and delivery speed.
 
 ---
 
@@ -68,8 +69,10 @@ There is no server to post to, so the flow is:
 Nothing is transmitted automatically and no customer data is stored on a server. If storage is
 blocked (private browsing, full quota), the request still goes through WhatsApp.
 
-To change the WhatsApp destination, edit `site.whatsappNumber` in `src/lib/site.ts` (digits only,
-international format without `+`, e.g. `2348012345678`).
+The WhatsApp buttons point at `contact.whatsappNumber` in `src/lib/site.ts` (digits only,
+international format without `+`, e.g. `2349030899870`); `contact.phones` holds the call lines and
+`contact.addressLine` / `contact.mapUrl` the walk-in location. Change them there and every page,
+button and hand-off follows.
 
 ---
 
@@ -97,14 +100,26 @@ src/
 
 Everything customer-facing lives in **`src/lib/site.ts`**:
 
-- `site` — phone, WhatsApp number, email, address, opening hours, social links
+- `site` — brand name, tagline, description and opening hours
+- `contact` — WhatsApp line, service area / address and the Moniepoint account used on the site
 - `services` — service list, descriptions, rates and turnaround times
-- `loadSizes`, `areas`, `timeSlots`, `deliveryOptions` — form options
-- `estimateTotal()` — how the live estimate is calculated
+- `priceList` / `extraServices` / `priceNotes` — the item-by-item price sheet
+- `loadSizes`, `areas`, `timeSlots`, `deliveryOptions`, `DELIVERY_FEE` — form options
+- `estimateTotal()` — how the live estimate is calculated (items × rate + express + delivery)
 - `steps`, `stats`, `testimonials`, `faqs`, `navLinks` — page copy
 
-> The contact details are **placeholders**: `+234 801 234 5678` and `hello@kasfadlaundry.com`.
-> Replace them in `site.ts` before going live.
+> **Contact details are real, not placeholders.** Everything lives in the `contact` block:
+>
+> | What | Value |
+> | --- | --- |
+> | WhatsApp (chat buttons) | `+234 903 089 9870` (`2349030899870`) |
+> | Calls | `0815 443 1670`, `0813 947 9038` |
+> | Location | 39, Abu-Alfred Street, Obawole, Lagos State |
+> | Transfer | Moniepoint · `9030899870` · OLADIPUPO TOHEEB |
+>
+> Every WhatsApp button opens `wa.me/2349030899870` with `whatsappIntroMessage` already typed — a
+> short introduction to Kasfad plus the customer's questions — and the booking hand-off sends the
+> generated booking summary instead.
 
 ---
 

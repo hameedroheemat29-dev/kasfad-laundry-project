@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { faqs, site, whatsappHref } from "@/lib/site";
+import { contact, faqs, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
@@ -23,30 +23,44 @@ export function Faq() {
             Still unsure about something? We&apos;d rather you ask than guess — a quick message is
             all it takes.
           </p>
-          <div className="mt-7 space-y-2 rounded-2xl border border-ink-900/8 bg-white p-5">
+          <div className="mt-7 space-y-2.5 rounded-2xl border border-ink-900/8 bg-white p-5">
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-600/70">
               Talk to a human
             </p>
             <a
-              href={site.phoneHref}
-              className="block text-sm font-bold text-ink-900 transition hover:text-brand-700"
-            >
-              {site.phoneDisplay}
-            </a>
-            <a
-              href={`mailto:${site.email}`}
-              className="block text-sm font-semibold text-ink-700/80 transition hover:text-brand-700"
-            >
-              {site.email}
-            </a>
-            <a
               href={whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-brand-700"
             >
-              Chat on WhatsApp
+              Message us on WhatsApp
             </a>
+            <p className="text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
+              WhatsApp opens with your message already written — just press send.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {contact.phones.map((phone) => (
+                <a
+                  key={phone.href}
+                  href={phone.href}
+                  className="text-sm font-bold text-ink-900 transition hover:text-brand-700"
+                >
+                  {phone.display}
+                </a>
+              ))}
+              <span className="text-[0.72rem] font-medium text-ink-700/50">call us</span>
+            </div>
+            <div className="rounded-xl border border-ink-900/8 bg-brand-50/60 px-3.5 py-2.5">
+              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-600/60">
+                Pay by transfer
+              </p>
+              <p className="mt-1 text-[0.78rem] font-semibold text-ink-900">
+                {contact.payment.bank} · {contact.payment.accountNumber}
+              </p>
+              <p className="text-[0.72rem] font-medium text-ink-700/65">
+                {contact.payment.accountName}
+              </p>
+            </div>
           </div>
         </div>
 

@@ -1,6 +1,9 @@
 /**
- * Central place for brand details, service catalogue and pricing.
- * Update the contact details below with the real business lines when ready.
+ * Central place for brand details, contact details and pricing.
+ *
+ * Contact details are kept in one block on purpose: when the business supplies
+ * a WhatsApp line or a walk-in address, add it here and every page, button and
+ * WhatsApp hand-off updates with it.
  */
 
 export const site = {
@@ -9,32 +12,84 @@ export const site = {
   tagline: "Fresh clothes. Zero stress.",
   description:
     "Kasfad Laundry Services picks up, professionally cleans, and delivers your laundry across Lagos — wash & fold, dry cleaning, pressing, bedding and more.",
-  phoneDisplay: "+234 801 234 5678",
-  phoneHref: "tel:+2348012345678",
-  whatsappNumber: "2348012345678",
-  email: "hello@kasfadlaundry.com",
-  address: "14 Admiralty Way, Lekki Phase 1, Lagos",
-  mapUrl: "https://maps.google.com/?q=Admiralty+Way+Lekki+Phase+1+Lagos",
   hours: [
-    { days: "Monday – Friday", time: "7:00 AM – 8:00 PM" },
-    { days: "Saturday", time: "8:00 AM – 7:00 PM" },
-    { days: "Sunday", time: "10:00 AM – 4:00 PM" },
-  ],
-  socials: [
-    { label: "Instagram", href: "https://instagram.com" },
-    { label: "Facebook", href: "https://facebook.com" },
-    { label: "X", href: "https://x.com" },
+    { day: "Monday", time: "7:00 AM – 8:00 PM" },
+    { day: "Tuesday", time: "7:00 AM – 8:00 PM" },
+    { day: "Wednesday", time: "7:00 AM – 8:00 PM" },
+    { day: "Thursday", time: "7:00 AM – 8:00 PM" },
+    { day: "Friday", time: "7:00 AM – 8:00 PM" },
+    { day: "Saturday", time: "8:00 AM – 7:00 PM" },
+    { day: "Sunday", time: "10:00 AM – 4:00 PM" },
   ],
 } as const;
 
-export const whatsappHref = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-  "Hello Kasfad, I'd like to book a laundry pickup.",
-)}`;
+export const contact = {
+  /** Business WhatsApp line — the chat buttons open this number. */
+  whatsappNumber: "2349030899870",
+  whatsappDisplay: "+234 903 089 9870",
+  /** Call lines, primary first. */
+  phones: [
+    { display: "0815 443 1670", href: "tel:+2348154431670" },
+    { display: "0813 947 9038", href: "tel:+2348139479038" },
+  ],
+  /** Walk-in / drop-off address. */
+  addressLine: "39, Abu-Alfred Street, Obawole",
+  city: "Lagos State",
+  mapUrl: "https://maps.google.com/?q=39+Abu-Alfred+Street+Obawole+Lagos+State",
+  payment: {
+    bank: "Moniepoint",
+    accountName: "OLADIPUPO TOHEEB",
+    accountNumber: "9030899870",
+  },
+} as const;
+
+/** Where the business collects and delivers. */
+export const serviceArea = "Lagos, Nigeria";
+
+/** Best-guess address line for display — falls back to the service area. */
+export const locationLabel = contact.addressLine
+  ? `${contact.addressLine}, ${contact.city}`
+  : serviceArea;
+
+/** First call line, used where a single number is enough. */
+export const primaryPhone = contact.phones[0];
+
+/**
+ * The message WhatsApp opens with. It introduces Kasfad and states the
+ * customer's question, so nobody has to type anything.
+ */
+export const whatsappIntroMessage = [
+  "Hello Kasfad Laundry Services 👋",
+  "Good day! I'm messaging from your website to ask about your laundry service.",
+  "",
+  "From what I read, you do wash & fold from ₦200 per item, wash & iron from ₦500, dry cleaning, bedding and sneakers — with pickup & delivery across Lagos, 7 days a week and an express same-day option.",
+  "",
+  "Please could you tell me:",
+  "• if you pick up in my area",
+  "• what the delivery will cost",
+  "• how soon my items would be ready",
+  "",
+  "Thank you!",
+].join("\n");
+
+/**
+ * Builds a wa.me link with the message pre-filled. When no number is
+ * configured the link falls back to WhatsApp's own contact picker, so the
+ * draft message is never lost.
+ */
+export function whatsappLink(message: string = whatsappIntroMessage) {
+  const base = contact.whatsappNumber
+    ? `https://wa.me/${contact.whatsappNumber}`
+    : "https://wa.me/";
+  return `${base}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappHref = whatsappLink();
 
 export const navLinks = [
   { label: "Our services", href: "#services" },
   { label: "How it works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Prices", href: "#price-list" },
   { label: "Why choose us", href: "#why-kasfad" },
   { label: "Reviews", href: "#reviews" },
   { label: "Contact", href: "#booking" },
@@ -45,9 +100,9 @@ export type Service = {
   title: string;
   description: string;
   priceLabel: string;
-  /** Unit price used by the live estimate. 0 means "custom quote". */
+  /** Starting price per item used by the live estimate. 0 means "custom quote". */
   rate: number;
-  unit: "kg" | "item" | "quote";
+  unit: "item" | "quote";
   turnaround: string;
   icon: "wash" | "sparkles" | "iron" | "bed" | "footprints" | "building";
 };
@@ -58,10 +113,10 @@ export const services: Service[] = [
     title: "Wash & Fold",
     description:
       "Everyday laundry washed with skin-friendly detergents, tumble dried and folded ready for the wardrobe.",
-    priceLabel: "₦1,200 / kg",
-    rate: 1200,
-    unit: "kg",
-    turnaround: "48 hours",
+    priceLabel: "From ₦200 / item",
+    rate: 200,
+    unit: "item",
+    turnaround: "24 hours",
     icon: "wash",
   },
   {
@@ -69,10 +124,10 @@ export const services: Service[] = [
     title: "Dry Cleaning",
     description:
       "Suits, native wear, silk and other delicate fabrics cleaned by specialists who know their care labels.",
-    priceLabel: "₦2,500 / item",
-    rate: 2500,
+    priceLabel: "From ₦1,000 / item",
+    rate: 1000,
     unit: "item",
-    turnaround: "48 – 72 hours",
+    turnaround: "48 hours",
     icon: "sparkles",
   },
   {
@@ -80,8 +135,8 @@ export const services: Service[] = [
     title: "Ironing & Pressing",
     description:
       "Steam pressed, crisply creased and hung on hangers so you step out looking boardroom sharp.",
-    priceLabel: "₦700 / item",
-    rate: 700,
+    priceLabel: "From ₦300 / item",
+    rate: 300,
     unit: "item",
     turnaround: "24 hours",
     icon: "iron",
@@ -91,10 +146,10 @@ export const services: Service[] = [
     title: "Duvets & Bedding",
     description:
       "Deep cleaned and sanitised duvets, blankets, curtains and bed sheets — dust mites, gone.",
-    priceLabel: "₦4,500 / item",
-    rate: 4500,
+    priceLabel: "From ₦1,000 / item",
+    rate: 1000,
     unit: "item",
-    turnaround: "72 hours",
+    turnaround: "48 – 72 hours",
     icon: "bed",
   },
   {
@@ -102,10 +157,10 @@ export const services: Service[] = [
     title: "Sneakers & Bags",
     description:
       "Gentle, hand-finished cleaning for trainers, loafers and designer bags. Restored, not rushed.",
-    priceLabel: "₦3,000 / pair",
-    rate: 3000,
+    priceLabel: "From ₦1,500 / item",
+    rate: 1500,
     unit: "item",
-    turnaround: "72 hours",
+    turnaround: "48 hours",
     icon: "footprints",
   },
   {
@@ -122,10 +177,10 @@ export const services: Service[] = [
 ];
 
 export const loadSizes = [
-  { value: "small", label: "Small — 1 to 5 kg / items", units: 5 },
-  { value: "medium", label: "Medium — 6 to 10 kg / items", units: 10 },
-  { value: "large", label: "Large — 11 to 20 kg / items", units: 20 },
-  { value: "extra", label: "Extra large — 20+ kg / items", units: 25 },
+  { value: "small", label: "Small — 1 to 5 items", units: 3 },
+  { value: "medium", label: "Medium — 6 to 10 items", units: 8 },
+  { value: "large", label: "Large — 11 to 20 items", units: 15 },
+  { value: "extra", label: "Extra large — 20+ items", units: 22 },
 ] as const;
 
 export const areas = [
@@ -153,24 +208,21 @@ export const timeSlots = [
   "4:00 PM – 6:00 PM",
 ] as const;
 
+/** Delivery starts at this amount and depends on the customer's location. */
+export const DELIVERY_FEE = 1000;
+
 export const deliveryOptions = [
   {
     value: "standard",
-    label: "Standard — back in 48 hours",
-    short: "Standard · 48 hours",
-    fee: 0,
+    label: "Standard — wash & fold in 24 hrs, dry cleaning in 48 hrs",
+    short: "Standard · 24–48 hrs",
+    surchargeRate: 0,
   },
   {
     value: "express",
-    label: "Express — back in 24 hours (+₦1,500)",
-    short: "Express · 24 hours",
-    fee: 1500,
-  },
-  {
-    value: "same-day",
-    label: "Same-day — back tonight (+₦3,000)",
-    short: "Same-day",
-    fee: 3000,
+    label: "Express — same day (+50% of the cleaning cost)",
+    short: "Express · same day",
+    surchargeRate: 0.5,
   },
 ] as const;
 
@@ -192,11 +244,135 @@ export function estimateTotal(input: {
 
   if (!service || !load || service.unit === "quote") return null;
 
-  const base = service.rate * load.units;
-  const fee = delivery?.fee ?? 0;
+  const cleaning = service.rate * load.units;
+  const expressFee = Math.round(cleaning * (delivery?.surchargeRate ?? 0));
+  const deliveryFee = DELIVERY_FEE;
+  const total = cleaning + expressFee + deliveryFee;
 
-  return { base, fee, total: base + fee, service, load };
+  return { cleaning, expressFee, deliveryFee, total, service, load, delivery };
 }
+
+/* ------------------------------------------------------------------ *
+ * Price list — taken from the Kasfad Laundry Services price sheet
+ * ------------------------------------------------------------------ */
+
+export type PriceItem = {
+  name: string;
+  /** numeric price; null = priced on request ("Exclusive" in the sheet) */
+  price: number | null;
+  /** exact price text from the sheet when it isn't a single figure, e.g. "500 (600)" */
+  priceText?: string;
+};
+
+export type PriceCategory = {
+  id: string;
+  title: string;
+  items: PriceItem[];
+};
+
+export const priceList: PriceCategory[] = [
+  {
+    id: "shirts-tops",
+    title: "Shirts & Tops",
+    items: [
+      { name: "T-Shirt", price: 500 },
+      { name: "Polo Shirt", price: 500 },
+      { name: "Dress Shirt", price: 500 },
+      { name: "Blouse", price: 500 },
+    ],
+  },
+  {
+    id: "trousers-bottoms",
+    title: "Trousers & Bottoms",
+    items: [
+      { name: "Jeans", price: 500, priceText: "500 (600)" },
+      { name: "Trousers", price: 500 },
+      { name: "Shorts", price: 500 },
+      { name: "Skirt", price: 500 },
+    ],
+  },
+  {
+    id: "traditional",
+    title: "Traditional Wear",
+    items: [
+      { name: "Senator Wear (2 pcs)", price: 1000 },
+      { name: "Agbada", price: 2000 },
+      { name: "Ankara Dress", price: 1000 },
+      { name: "Wrapper", price: 500 },
+    ],
+  },
+  {
+    id: "womens-wear",
+    title: "Women’s Wear",
+    items: [
+      { name: "Gown (Short)", price: 500 },
+      { name: "Gown (Long)", price: 1000 },
+      { name: "Jumpsuit", price: 1000 },
+    ],
+  },
+  {
+    id: "childrens-wear",
+    title: "Children’s Wear",
+    items: [
+      { name: "Shirt", price: 500 },
+      { name: "Trouser", price: 500 },
+      { name: "School Uniform (2 pcs)", price: 800 },
+    ],
+  },
+  {
+    id: "bedding",
+    title: "Bedding",
+    items: [
+      { name: "Bedsheet (Single)", price: 1500 },
+      { name: "Bedsheet (Double / Queen)", price: 1800 },
+      { name: "Duvet", price: 2500 },
+      { name: "Pillow Case", price: null, priceText: "Exclusive" },
+      { name: "Blanket", price: 1000 },
+    ],
+  },
+  {
+    id: "household",
+    title: "Household Items",
+    items: [
+      { name: "Curtain (per panel)", price: 1000 },
+      { name: "Towel", price: 1000, priceText: "1,000 (1,500)" },
+      { name: "Table Cloth", price: 1000 },
+    ],
+  },
+  {
+    id: "special",
+    title: "Special Items",
+    items: [
+      { name: "Suit (2 pcs)", price: 2000 },
+      { name: "Suit (3 pcs)", price: 2500 },
+      { name: "Tie", price: 300 },
+      { name: "Face Cap", price: 200 },
+      { name: "Sneakers (Cleaning)", price: 2500 },
+      { name: "Leather Shoes", price: 2000 },
+      { name: "Handbag", price: 1500 },
+    ],
+  },
+];
+
+export const extraServices = [
+  { name: "Wash Only", price: "From ₦200" },
+  { name: "Wash & Iron", price: "From ₦500" },
+  { name: "Iron Only", price: "From ₦300" },
+  { name: "Express service", price: "+50% of item cost" },
+  { name: "Delivery", price: "From ₦1,000 (by location)" },
+] as const;
+
+export const priceNotes = [
+  "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours; express — same day.",
+  "Delicates & specialty fabrics: silk, wool, leather and beaded items are priced upon inspection.",
+  "Lost / damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
+  "Payment: cash, credit/debit cards and mobile payments accepted. No cheques.",
+  "Prices are subject to change without notice — please confirm current rates at the time of drop-off.",
+] as const;
+
+/** Bracketed figures in the sheet refer to heavier / larger variants. */
+export const priceLegend =
+  "Figures in brackets apply to the heavier or larger version of the same item (heavy denim ₦600, thick bath towels ₦1,500). Items marked “Exclusive” are priced on request.";
 
 export const steps = [
   {
@@ -272,7 +448,7 @@ export const testimonials = [
 export const faqs = [
   {
     q: "How does pricing work?",
-    a: "Wash & fold is charged per kilogram, dry cleaning, pressing and bedding per item. Your booking form shows an estimate; the final price is confirmed after we weigh or count your items at pickup. No hidden fees.",
+    a: "Every garment is priced per item — shirts, trousers and blouses from ₦500; senator wear and long gowns from ₦1,000; suits from ₦2,000; duvets from ₦2,500. Wash only starts at ₦200, wash & iron at ₦500 and iron only at ₦300, delivery from ₦1,000 depending on your location. Express (same day) adds 50% of the cleaning cost. See the full price list above — the final total is confirmed after we count your items at pickup.",
   },
   {
     q: "Which areas do you cover?",
@@ -292,6 +468,6 @@ export const faqs = [
   },
   {
     q: "Can I reschedule or cancel?",
-    a: "Yes — free of charge up to 2 hours before your pickup window. Just call or WhatsApp us with your booking reference.",
+    a: "Yes — free of charge up to 2 hours before your pickup window. Just message us on WhatsApp with your booking reference.",
   },
 ];

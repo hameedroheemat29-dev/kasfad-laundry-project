@@ -25,7 +25,7 @@ export const bookingSchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^\+?[0-9][0-9\s()-]{7,18}$/, "Enter a valid phone number, e.g. 0801 234 5678"),
+    .regex(/^\+?[0-9][0-9\s()-]{7,18}$/, "Enter a valid phone number, e.g. 0803 123 4567"),
   email: z.string().trim().email("Enter a valid email address"),
   address: z
     .string()
