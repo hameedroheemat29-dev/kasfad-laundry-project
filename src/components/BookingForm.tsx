@@ -517,12 +517,12 @@ export function BookingForm() {
               </div>
             ) : null}
             <div className="flex items-center justify-between gap-3">
-              <span>Pickup &amp; delivery · from</span>
+              <span>Delivery · from, by location</span>
               <span className="tabular-nums text-ink-900">{formatNaira(estimate.deliveryFee)}</span>
             </div>
             <p className="pt-1 text-[0.72rem] leading-relaxed text-ink-700/55">
-              An estimate based on your item count — the final total is confirmed when we count
-              your items at pickup.
+              Estimate only — the final bill is confirmed when we count your items at pickup, and
+              delivery may rise above ₦1,000 depending on your location in Lagos.
             </p>
           </div>
         ) : (

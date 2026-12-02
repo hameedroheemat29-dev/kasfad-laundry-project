@@ -207,10 +207,10 @@ export function estimateTotal(input: {
 
 export type PriceItem = {
   name: string;
-  /** null renders as "On request" */
+  /** numeric price; null = priced on request ("Exclusive" in the sheet) */
   price: number | null;
-  /** tiny clarifier, e.g. "heavy denim ₦600" */
-  note?: string;
+  /** exact price text from the sheet when it isn't a single figure, e.g. "500 (600)" */
+  priceText?: string;
 };
 
 export type PriceCategory = {
@@ -234,7 +234,7 @@ export const priceList: PriceCategory[] = [
     id: "trousers-bottoms",
     title: "Trousers & Bottoms",
     items: [
-      { name: "Jeans", price: 500, note: "heavy denim ₦600" },
+      { name: "Jeans", price: 500, priceText: "500 (600)" },
       { name: "Trousers", price: 500 },
       { name: "Shorts", price: 500 },
       { name: "Skirt", price: 500 },
@@ -275,7 +275,7 @@ export const priceList: PriceCategory[] = [
       { name: "Bedsheet (Single)", price: 1500 },
       { name: "Bedsheet (Double / Queen)", price: 1800 },
       { name: "Duvet", price: 2500 },
-      { name: "Pillow Case", price: null },
+      { name: "Pillow Case", price: null, priceText: "Exclusive" },
       { name: "Blanket", price: 1000 },
     ],
   },
@@ -284,7 +284,7 @@ export const priceList: PriceCategory[] = [
     title: "Household Items",
     items: [
       { name: "Curtain (per panel)", price: 1000 },
-      { name: "Towel", price: 1000, note: "thick bath towels ₦1,500" },
+      { name: "Towel", price: 1000, priceText: "1,000 (1,500)" },
       { name: "Table Cloth", price: 1000 },
     ],
   },
@@ -313,11 +313,15 @@ export const extraServices = [
 
 export const priceNotes = [
   "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours; express — same day.",
-  "Silk, wool, leather and beaded items are priced on inspection before cleaning.",
-  "Lost or damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
-  "Payment: cash, debit/credit cards and mobile transfers. No cheques.",
-  "Prices are subject to change without notice — please confirm current rates at drop-off.",
+  "Delicates & specialty fabrics: silk, wool, leather and beaded items are priced upon inspection.",
+  "Lost / damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
+  "Payment: cash, credit/debit cards and mobile payments accepted. No cheques.",
+  "Prices are subject to change without notice — please confirm current rates at the time of drop-off.",
 ] as const;
+
+/** Bracketed figures in the sheet refer to heavier / larger variants. */
+export const priceLegend =
+  "Figures in brackets apply to the heavier or larger version of the same item (heavy denim ₦600, thick bath towels ₦1,500). Items marked “Exclusive” are priced on request.";
 
 export const steps = [
   {

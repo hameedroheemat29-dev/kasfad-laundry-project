@@ -1,5 +1,5 @@
 import type { BookingInput } from "./booking-schema";
-import { deliveryOptions, formatNaira, loadSizes, services, site } from "./site";
+import { DELIVERY_FEE, deliveryOptions, formatNaira, loadSizes, services, site } from "./site";
 
 /**
  * Everything here runs in the browser only — the site is fully static,
@@ -69,7 +69,11 @@ export function buildBookingMessage(booking: StoredBooking) {
     `Address: ${booking.address} (${booking.area})`,
     `Delivery: ${delivery?.short ?? booking.deliveryOption}`,
     booking.notes ? `Notes: ${booking.notes}` : null,
-    booking.estimatedTotal ? `Estimate: ${formatNaira(booking.estimatedTotal)}` : null,
+    booking.estimatedTotal
+      ? `Estimate: ${formatNaira(booking.estimatedTotal)} (includes delivery from ${formatNaira(
+          DELIVERY_FEE,
+        )} — confirmed by location)`
+      : null,
   ]
     .filter(Boolean)
     .join("\n");
