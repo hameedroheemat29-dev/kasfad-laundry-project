@@ -1,5 +1,5 @@
 import type { BookingInput } from "./booking-schema";
-import { DELIVERY_FEE, deliveryOptions, formatNaira, loadSizes, services, whatsappLink } from "./site";
+import { DELIVERY_FEE, deliveryOptions, formatNaira, services, whatsappLink } from "./site";
 
 /**
  * Everything here runs in the browser only — the site is fully static,
@@ -8,7 +8,9 @@ import { DELIVERY_FEE, deliveryOptions, formatNaira, loadSizes, services, whatsa
  */
 export const BOOKINGS_STORAGE_KEY = "kasfad.bookings.v1";
 
-export type StoredBooking = BookingInput & {
+export type StoredBooking = Omit<BookingInput, "itemCount"> & {
+  /** kept as a number once the form is submitted */
+  itemCount: number;
   reference: string;
   estimatedTotal: number | null;
   createdAt: string;
@@ -54,7 +56,6 @@ export function formatPickupDate(value: string) {
 
 export function buildBookingMessage(booking: StoredBooking) {
   const service = services.find((item) => item.id === booking.service);
-  const load = loadSizes.find((item) => item.value === booking.loadSize);
   const delivery = deliveryOptions.find((item) => item.value === booking.deliveryOption);
 
   return [
@@ -64,7 +65,7 @@ export function buildBookingMessage(booking: StoredBooking) {
     `Phone: ${booking.phone}`,
     `Email: ${booking.email}`,
     `Service: ${service?.title ?? booking.service}`,
-    `Load: ${load?.label ?? booking.loadSize}`,
+    `Items: ${booking.itemCount} (${service?.unit === "item" ? "priced per item" : "quoted"})`,
     `Pickup: ${formatPickupDate(booking.pickupDate)} · ${booking.timeSlot}`,
     `Address: ${booking.address} (${booking.area})`,
     `Delivery: ${delivery?.short ?? booking.deliveryOption}`,

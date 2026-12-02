@@ -50,9 +50,11 @@ Requires Node.js 20.9+ (Node 22 recommended).
 
 ### Booking form fields
 
-Full name, phone/WhatsApp, email, pickup area, pickup address, service, estimated load,
-pickup date (past dates blocked), preferred time slot, delivery speed, notes, consent.
-The estimate recalculates live from the service, item count and delivery speed.
+Full name, phone/WhatsApp, email, pickup area (free text with Lagos suggestions), pickup address,
+service, how many items (typed, with a stepper and Small/Medium/Large/Bulk presets), pickup date
+(past dates blocked), preferred pickup window (free text with suggested slots), delivery speed,
+notes, consent. The estimate recalculates live from service × item count, plus express and
+delivery.
 
 ---
 
