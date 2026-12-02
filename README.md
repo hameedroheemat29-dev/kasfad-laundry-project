@@ -6,8 +6,9 @@ delivery business in Lagos, Nigeria.
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
 The brand palette is taken directly from the Kasfad logo (teal `#19A3AE`, deep navy `#103F55`).
 
-Everything is static and client-side: there is no API route, no database and no environment
-variables. `next build` emits plain HTML/CSS/JS into `out/` that can be dropped on any static host.
+Everything is static and client-side: there is no API route, no database and no required
+environment variables (set `NEXT_PUBLIC_SITE_URL` at build time only if you want the Open Graph
+image resolved against your live domain). `next build` emits plain HTML/CSS/JS into `out/` that can be dropped on any static host.
 
 ---
 
@@ -162,16 +163,17 @@ No runtime, no server functions, no secrets.
 - Fonts: Outfit (display) + Plus Jakarta Sans (body), self-hosted through Fontsource — no runtime
   calls to Google Fonts.
 - Images: brand photography in `public/images/`, rendered as plain `<img>` tags with explicit
-  width/height (no runtime optimiser, no hydration surprises on a static export). The Kasfad
-  wordmark is printed onto the photos the way real merch carries it, and sized to be read at a
+  width/height (no runtime optimiser, no hydration surprises on a static export). **Every photo
+  carries the Kasfad wordmark**, printed where real merch would carry it and sized to be read at a
   glance: white across the courier's polo chest and delivery bag, white on the presser's apron,
-  white on the wicker laundry basket, and teal on the washing-machine fascia. `bash
-  scripts/brand-photos.sh` rebuilds all four from the clean originals with ImageMagick, so the
-  branding is reproducible and never double-printed. The hero uses `hero-laundry-day.jpg` as a
-  full-bleed background behind the headline, washed with a brand gradient so the copy stays crisp
-  while the towels and washing machine show through — the machine badge and basket label sit on the
-  right, clear of the copy. Logo assets: `logo-mark.png` (mark), `logo.png` (app icon),
-  `logo-transparent.png` (source upload), `logo-original.png` (original file).
+  white on the wicker laundry baskets, teal/navy on the washing-machine fascia, and white on the
+  attendant's polo in `hero-laundry.jpg`. `bash scripts/brand-photos.sh` rebuilds all five photos —
+  plus `og-kasfad.jpg`, the 1200×630 social card cut from the branded courier shot — from the clean
+  originals with ImageMagick, so the branding is reproducible and never double-printed. The hero
+  uses `hero-laundry-day.jpg` as a full-bleed background behind the headline; the brand wash is
+  kept light so the machine badge and basket label still read on phones and desktops. Logo assets:
+  `logo-mark.png` (mark), `logo.png` (app icon), `logo-transparent.png` (source upload),
+  `logo-original.png` (original file).
 - Accessibility: labelled form fields with inline errors, `aria-expanded` menu/accordion,
   focus-visible rings, reduced-motion support, no-JS fallback for scroll reveals.
 - SEO: metadata, Open Graph, semantic landmarks.

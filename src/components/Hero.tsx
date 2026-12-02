@@ -28,10 +28,10 @@ export function Hero() {
         />
       </div>
 
-      {/* Soft brand wash: crisp text on the left, the towels and machine still showing through */}
+      {/* Soft brand wash: crisp text on the left, the machine badge and basket label still showing through */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(238,250,252,0.96)_0%,rgba(242,251,252,0.9)_52%,rgba(250,253,253,0.97)_100%)] lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.97)_0%,rgba(240,251,252,0.88)_34%,rgba(245,252,252,0.44)_62%,rgba(252,254,254,0.08)_100%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(238,250,252,0.95)_0%,rgba(240,251,252,0.85)_20%,rgba(243,252,252,0.6)_42%,rgba(245,252,252,0.55)_58%,rgba(249,253,253,0.88)_84%,rgba(250,253,253,0.95)_100%)] lg:bg-[linear-gradient(96deg,rgba(238,250,252,0.97)_0%,rgba(240,251,252,0.86)_32%,rgba(244,252,252,0.32)_60%,rgba(252,254,254,0.04)_100%)]"
       />
 
       <div className="shell relative">

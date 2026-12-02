@@ -44,7 +44,7 @@ print_white() { # width, angle
 # ---- clean originals ------------------------------------------------------
 # Photos are pulled from git so the script is idempotent.
 mkdir -p "$WORK/orig"
-for f in pickup-delivery-2 pressing-service washing-machines hero-laundry-day; do
+for f in pickup-delivery-2 pressing-service washing-machines hero-laundry-day hero-laundry; do
   git -C "$ROOT" show "a4cfdd0:public/images/$f.jpg" > "$WORK/orig/$f.jpg"
 done
 
@@ -75,13 +75,22 @@ convert "$WORK/orig/washing-machines.jpg" \
   -quality 90 -strip -sampling-factor 4:2:0 "$IMG/washing-machines.jpg"
 
 # ---- hero: machine fascia + basket --------------------------------------
-convert "$WORK/white.png" -fill '#0f6c87' -colorize 100 -resize 112x \
-  -alpha set -channel A -evaluate multiply 0.92 +channel \
+convert "$WORK/white.png" -fill '#103f55' -colorize 100 -resize 124x \
+  -alpha set -channel A -evaluate multiply 0.95 +channel \
   -background none -rotate -0.5 "$WORK/machine.png"
 
 convert "$WORK/orig/hero-laundry-day.jpg" \
-  "$WORK/machine.png" -geometry +616+347 -compose over -composite \
+  "$WORK/machine.png" -geometry +612+342 -compose over -composite \
   "$BASKET_HERO" -geometry +1198+380 -compose over -composite \
   -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry-day.jpg"
+
+# ---- staff portrait: polo chest -----------------------------------------
+convert "$WORK/orig/hero-laundry.jpg" \
+  "$(print_white 118 -3)" -geometry +712+318 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry.jpg"
+
+# ---- social share card: built from the branded courier shot -------------
+convert "$IMG/pickup-delivery-2.jpg" -resize '1200x630^' -gravity center \
+  -crop 1200x630+0+0 +repage -quality 88 -strip "$IMG/og-kasfad.jpg"
 
 echo "Branded photos written to public/images/"
