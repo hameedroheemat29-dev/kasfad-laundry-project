@@ -49,8 +49,8 @@ export function BookingSection() {
               <span className="text-brand-300">A whole weekend back.</span>
             </h2>
             <p className="mt-3 text-[0.92rem] leading-relaxed text-brand-100/70">
-              Tell us what needs cleaning and when we should come. We&apos;ll confirm your pickup
-              window by call or WhatsApp.
+              Tell us what needs cleaning and where we should collect. We&apos;ll confirm your
+              pickup time by call or WhatsApp.
             </p>
 
             <ul className="mt-6 space-y-2.5">

@@ -10,12 +10,6 @@ export const serviceIds = [
   "corporate",
 ] as const;
 
-export const todayISO = () => {
-  const now = new Date();
-  const offset = now.getTimezoneOffset() * 60_000;
-  return new Date(now.getTime() - offset).toISOString().slice(0, 10);
-};
-
 export const bookingSchema = z.object({
   fullName: z
     .string()
@@ -41,18 +35,6 @@ export const bookingSchema = z.object({
     .array(z.enum(serviceIds, { message: "Choose at least one service" }))
     .min(1, "Choose at least one service")
     .max(serviceIds.length),
-  pickupDate: z
-    .string()
-    .min(1, "Choose a pickup date")
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a valid pickup date")
-    .refine((value) => value >= todayISO(), {
-      message: "Pickup date can't be in the past",
-    }),
-  timeSlot: z
-    .string()
-    .trim()
-    .min(3, "Tell us a pickup window, e.g. 10:00 AM – 12:00 PM")
-    .max(60, "Please keep the window under 60 characters"),
   deliveryOption: z.enum(
     deliveryOptions.map((d) => d.value) as [string, ...string[]],
     { message: "Choose a delivery speed" },

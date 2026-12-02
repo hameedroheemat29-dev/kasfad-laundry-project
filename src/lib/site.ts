@@ -32,6 +32,8 @@ export const contact = {
     { display: "0815 443 1670", href: "tel:+2348154431670" },
     { display: "0813 947 9038", href: "tel:+2348139479038" },
   ],
+  /** Direct line offered under the booking request form ("Prefer to talk?"). */
+  bookingPhone: { display: "0903 089 9870", href: "tel:+2349030899870" },
   /** Walk-in / drop-off address. */
   addressLine: "39, Abu-Alfred Street, Obawole",
   city: "Lagos State",
@@ -110,7 +112,7 @@ export const services: Service[] = [
     priceLabel: "From ₦250 / item",
     rate: 250,
     unit: "item",
-    turnaround: "24 hours",
+    turnaround: "3–5 days",
     icon: "wash",
   },
   {
@@ -121,7 +123,7 @@ export const services: Service[] = [
     priceLabel: "From ₦1,000 / item",
     rate: 1000,
     unit: "item",
-    turnaround: "48 hours",
+    turnaround: "3–5 days",
     icon: "sparkles",
   },
   {
@@ -132,7 +134,7 @@ export const services: Service[] = [
     priceLabel: "From ₦300 / item",
     rate: 300,
     unit: "item",
-    turnaround: "24 hours",
+    turnaround: "3–5 days",
     icon: "iron",
   },
   {
@@ -143,7 +145,7 @@ export const services: Service[] = [
     priceLabel: "From ₦1,000 / item",
     rate: 1000,
     unit: "item",
-    turnaround: "48 – 72 hours",
+    turnaround: "3–5 days",
     icon: "bed",
   },
   {
@@ -154,7 +156,7 @@ export const services: Service[] = [
     priceLabel: "From ₦1,500 / item",
     rate: 1500,
     unit: "item",
-    turnaround: "48 hours",
+    turnaround: "3–5 days",
     icon: "footprints",
   },
   {
@@ -195,22 +197,14 @@ export const areas = [
   "Other area in Lagos",
 ] as const;
 
-export const timeSlots = [
-  "8:00 AM – 10:00 AM",
-  "10:00 AM – 12:00 PM",
-  "12:00 PM – 2:00 PM",
-  "2:00 PM – 4:00 PM",
-  "4:00 PM – 6:00 PM",
-] as const;
-
 /** Delivery starts at this amount and depends on the customer's location. */
 export const DELIVERY_FEE = 1000;
 
 export const deliveryOptions = [
   {
     value: "standard",
-    label: "Standard — wash & fold in 24 hrs, dry cleaning in 48 hrs",
-    short: "Standard · 24–48 hrs",
+    label: "Standard — 3–5 days",
+    short: "Standard · 3–5 days",
     surchargeRate: 0,
   },
   {
@@ -360,7 +354,7 @@ export const extraServices = [
 ] as const;
 
 export const priceNotes = [
-  "Turnaround: standard wash & fold — 24 hours; dry cleaning — 48 hours. Express is fast-tracked for +50%; because some fabrics (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day, we confirm your exact ready time once we have seen the load.",
+  "Turnaround: standard turnaround is 3–5 days. Express is fast-tracked for +50%; because some fabrics (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day, we confirm your exact ready time once we have seen the load.",
   "Delicates & specialty fabrics: silk, wool, leather and beaded items are priced upon inspection.",
   "Lost / damaged items: claims must be filed within 48 hours of pickup. Liability is limited to 10× the cleaning charge.",
   "Payment: cash, credit/debit cards and mobile payments accepted. No cheques.",
@@ -374,11 +368,11 @@ export const priceLegend =
 export const steps = [
   {
     title: "Book in 60 seconds",
-    body: "Fill the booking form and tell us when to come. No calls, no waiting on hold.",
+    body: "Fill the booking form and tell us what needs cleaning and where to collect. No calls, no waiting on hold.",
   },
   {
     title: "We pick up",
-    body: "A Kasfad rider arrives in your chosen time slot, weighs your load and gives you a receipt.",
+    body: "We confirm your pickup time on WhatsApp, then a Kasfad rider arrives, weighs your load and gives you a receipt.",
   },
   {
     title: "Cleaned with care",
@@ -417,14 +411,14 @@ export const standard = [
   },
   {
     step: "05",
-    title: "Delivered in your chosen window",
-    body: "Standard wash & fold in 24 hours, dry cleaning in 48. Express is fast-tracked and we confirm your exact ready time at pickup — some fabrics cannot be washed and dried the same day — then it is handed over at your door or your desk.",
+    title: "Delivered when ready",
+    body: "Standard turnaround is 3–5 days. Express is fast-tracked and we confirm your exact ready time at pickup — some fabrics cannot be washed and dried the same day — then it is handed over at your door or your desk.",
   },
 ] as const;
 
 export const stats = [
   { value: "4,800+", label: "Loads cleaned" },
-  { value: "24 hr", label: "Standard turnaround" },
+  { value: "3–5 days", label: "Standard turnaround" },
   { value: "98%", label: "On-time delivery" },
   { value: "4.9/5", label: "Customer rating" },
 ];
@@ -485,7 +479,7 @@ export const faqs = [
   },
   {
     q: "How fast will my laundry be ready?",
-    a: "Standard wash & fold is ready in 24 hours and dry cleaning in 48. Express puts your load at the front of the queue for +50% of the cleaning cost — and we tell you the exact ready time before we start, because some items (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day. Choose express when you book and we confirm your ready time on WhatsApp.",
+    a: "Standard turnaround is 3–5 days. Express puts your load at the front of the queue for +50% of the cleaning cost — and we tell you the exact ready time before we start, because some items (heavy denim, duvets, thick towels, leather, sneakers) cannot be washed and dried the same day. Choose express when you book and we confirm your ready time on WhatsApp.",
   },
   {
     q: "What if my clothes are delicate?",
@@ -501,6 +495,6 @@ export const faqs = [
   },
   {
     q: "Can I reschedule or cancel?",
-    a: "Yes — free of charge up to 2 hours before your pickup window. Just message us on WhatsApp with your booking reference.",
+    a: "Yes — free of charge up to 2 hours before your confirmed pickup time. Just message us on WhatsApp with your booking reference.",
   },
 ];

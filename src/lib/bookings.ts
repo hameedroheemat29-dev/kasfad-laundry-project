@@ -55,17 +55,6 @@ export function readBookings(): StoredBooking[] {
   }
 }
 
-export function formatPickupDate(value: string) {
-  const date = new Date(`${value}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("en-NG", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
 export function buildBookingMessage(booking: StoredBooking) {
   const delivery = deliveryOptions.find((item) => item.value === booking.deliveryOption);
   const chosen = booking.services.map(
@@ -84,7 +73,6 @@ export function buildBookingMessage(booking: StoredBooking) {
       (line) =>
         `• ${line.qty} × ${line.name} — ${line.care} — ${formatNaira(line.subtotal)}`,
     ),
-    `Pickup: ${formatPickupDate(booking.pickupDate)} · ${booking.timeSlot}`,
     `Address: ${booking.address} (${booking.area})`,
     `Speed: ${delivery?.short ?? booking.deliveryOption}`,
     booking.expressFee > 0 ? "Ready time: please confirm once you have checked the items" : null,
