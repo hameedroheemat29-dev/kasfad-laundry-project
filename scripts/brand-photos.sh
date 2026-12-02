@@ -71,57 +71,83 @@ lockup "$WORK/mark-flat.png" "$WORK/word-flat.png" white "$WORK/ink-colour.png"
 print_white() { # width, angle, out
   convert "$WORK/ink-white.png" -resize "$1"x -alpha set \
     -channel A -evaluate multiply 0.92 +channel \
-    -background none -rotate "$2" "$3"
+    -background none -rotate "$2" +repage "$3"
 }
-print_colour() { # width, out
-  convert "$WORK/ink-colour.png" -resize "$1"x -trim +repage "$2"
+print_colour() { # width, out, [blur]
+  local blur="${3:-}"
+  if [ -n "$blur" ]; then
+    convert "$WORK/ink-colour.png" -resize "$1"x -blur "0x${blur}" -trim +repage "$2"
+  else
+    convert "$WORK/ink-colour.png" -resize "$1"x -trim +repage "$2"
+  fi
+}
+
+# Crest: the mark on its own, for the small chest panels of the polos where the
+# wordmark would have to spill over the placket or the sleeve seam.
+print_mark() { # width, angle, out
+  convert "$WORK/mark-white.png" -resize "$1"x -alpha set \
+    -channel A -evaluate multiply 0.95 +channel \
+    -background none -rotate "$2" +repage "$3"
+}
+
+# Stacked lockup: mark above the wordmark, for a face that is tall and narrow
+# (the delivery bag), so the print never crosses the webbing straps or hardware.
+print_stacked() { # word-width, angle, out
+  local ww="$1"
+  convert "$WORK/mark-white.png" -resize "$((ww * 68 / 100))"x "$WORK/s-mark.png"
+  convert "$WORK/word-white.png" -resize "${ww}"x "$WORK/s-word.png"
+  convert -background none -gravity center "$WORK/s-mark.png" "$WORK/s-word.png" \
+    -append -trim +repage -alpha set -channel A -evaluate multiply 0.95 +channel \
+    -background none -rotate "$2" +repage "$3"
 }
 
 # ---- clean originals ------------------------------------------------------
 mkdir -p "$WORK/orig"
+# Originals keep the names they had when the photos landed in the repo; the
+# branded files are written under new names so browsers and CDNs fetch them.
 for f in pickup-delivery-2 pressing-service washing-machines hero-laundry-day hero-laundry; do
   git -C "$ROOT" show "a4cfdd0:public/images/$f.jpg" > "$WORK/orig/$f.jpg"
 done
 
-print_white 146 -3 "$WORK/c-chest.png"
-print_white 272 -5 "$WORK/c-bag.png"
-print_white 176 2 "$WORK/p-apron.png"
-print_white 236 -1 "$WORK/r-basket.png"
-print_white 128 -3 "$WORK/h-basket.png"
-print_white 150 -3 "$WORK/s-polo.png"
-print_colour 100 "$WORK/r-machine.png"
-print_colour 112 "$WORK/h-machine.png"
+print_mark 32 -3 "$WORK/c-chest.png"
+print_stacked 88 -2 "$WORK/c-bag.png"
+print_white 154 2 "$WORK/p-apron.png"
+print_white 176 -1 "$WORK/r-basket.png"
+print_white 102 -3 "$WORK/h-basket.png"
+print_colour 108 "$WORK/r-machine.png"
+print_colour 48 "$WORK/h-machine.png" 0.4
+print_mark 40 -2 "$WORK/s-polo.png"
 
 # ---- delivery rider: polo chest + delivery bag ---------------------------
 convert "$WORK/orig/pickup-delivery-2.jpg" \
-  "$WORK/c-chest.png" -geometry +838+214 -compose over -composite \
-  "$WORK/c-bag.png" -geometry +512+312 -compose over -composite \
-  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/pickup-delivery-2.jpg"
+  "$WORK/c-chest.png" -geometry +836+220 -compose over -composite \
+  "$WORK/c-bag.png" -geometry +524+356 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/pickup-delivery-branded.jpg"
 
 # ---- pressing service: apron bib ----------------------------------------
 convert "$WORK/orig/pressing-service.jpg" \
-  "$WORK/p-apron.png" -geometry +1146+296 -compose over -composite \
-  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/pressing-service.jpg"
+  "$WORK/p-apron.png" -geometry +1160+304 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/pressing-service-branded.jpg"
 
 # ---- laundry room: machine fascia + branded basket ----------------------
 convert "$WORK/orig/washing-machines.jpg" \
-  "$WORK/r-machine.png" -geometry +202+584 -compose multiply -composite \
-  "$WORK/r-basket.png" -geometry +330+364 -compose over -composite \
-  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/washing-machines.jpg"
+  "$WORK/r-machine.png" -geometry +558+564 -compose multiply -composite \
+  "$WORK/r-basket.png" -geometry +372+380 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/washing-machines-branded.jpg"
 
 # ---- hero: machine fascia + basket --------------------------------------
 convert "$WORK/orig/hero-laundry-day.jpg" \
-  "$WORK/h-machine.png" -geometry +634+352 -compose multiply -composite \
-  "$WORK/h-basket.png" -geometry +1206+392 -compose over -composite \
-  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry-day.jpg"
+  "$WORK/h-machine.png" -geometry +618+408 -compose multiply -composite \
+  "$WORK/h-basket.png" -geometry +1230+388 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry-day-branded.jpg"
 
 # ---- staff portrait: polo chest -----------------------------------------
 convert "$WORK/orig/hero-laundry.jpg" \
-  "$WORK/s-polo.png" -geometry +700+330 -compose over -composite \
-  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry.jpg"
+  "$WORK/s-polo.png" -geometry +764+340 -compose over -composite \
+  -quality 90 -strip -sampling-factor 4:2:0 "$IMG/hero-laundry-branded.jpg"
 
 # ---- social share card: built from the branded courier shot -------------
-convert "$IMG/pickup-delivery-2.jpg" -resize '1200x630^' -gravity center \
+convert "$IMG/pickup-delivery-branded.jpg" -resize '1200x630^' -gravity center \
   -crop 1200x630+0+0 +repage -quality 88 -strip "$IMG/og-kasfad.jpg"
 
 echo "Branded photos written to public/images/"

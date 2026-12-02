@@ -12,7 +12,7 @@ export function HowItWorks() {
             <div className="aspect-square overflow-hidden rounded-[2rem] shadow-[0_40px_80px_-45px_rgba(6,30,42,0.6)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/pickup-delivery-2.jpg"
+                src="/images/pickup-delivery-branded.jpg?v=2"
                 alt="A Kasfad courier securing a teal laundry bag onto his scooter for a pickup in Lagos"
                 width={1408}
                 height={768}

@@ -84,7 +84,7 @@ export function WhyKasfad() {
                 <div className="relative mx-auto aspect-[4/5] w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 lg:max-w-none">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/images/washing-machines.jpg"
+                    src="/images/washing-machines-branded.jpg?v=2"
                     alt="Two front-loading washing machines with a basket of freshly laundered towels in the Kasfad laundry room"
                     width={899}
                     height={1125}

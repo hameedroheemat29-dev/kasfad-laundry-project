@@ -18,7 +18,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/hero-laundry-day.jpg"
+          src="/images/hero-laundry-day-branded.jpg?v=2"
           alt=""
           width={1376}
           height={768}

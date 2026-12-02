@@ -28,7 +28,7 @@ export function BookingSection() {
             <div className="relative overflow-hidden rounded-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/pressing-service.jpg"
+                src="/images/pressing-service-branded.jpg?v=2"
                 alt="A Kasfad specialist steam pressing a crisp white shirt"
                 width={1408}
                 height={768}

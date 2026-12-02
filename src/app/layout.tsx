@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     locale: "en_NG",
     images: [
       {
-        url: "/images/og-kasfad.jpg",
+        url: "/images/og-kasfad.jpg?v=2",
         width: 1200,
         height: 630,
         alt: "A Kasfad courier with a branded laundry bag on his scooter in Lagos",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — Fresh laundry, delivered`,
     description: site.description,
-    images: ["/images/og-kasfad.jpg"],
+    images: ["/images/og-kasfad.jpg?v=2"],
   },
   icons: {
     apple: "/images/logo.png",
