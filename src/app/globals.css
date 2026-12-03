@@ -6,26 +6,37 @@
   --font-display: "Outfit Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui,
     sans-serif;
 
-  /* Deep navy from the washing machine in the Kasfad logo */
-  --color-ink-950: #061e2a;
-  --color-ink-900: #0a2c3d;
-  --color-ink-800: #103f55;
-  --color-ink-700: #14506b;
-  --color-ink-600: #0f6c87;
+  /* Deep Atlantic navy — the brand's night-sky base */
+  --color-ink-950: #071527;
+  --color-ink-900: #0a1f38;
+  --color-ink-800: #103052;
+  --color-ink-700: #17436e;
+  --color-ink-600: #1d558a;
 
-  /* Teal from the shirt / KASFAD wordmark */
-  --color-brand-50: #eefafc;
-  --color-brand-100: #d6f2f7;
-  --color-brand-200: #a1e5ec;
-  --color-brand-300: #6bd6e2;
-  --color-brand-400: #41b2bf;
-  --color-brand-500: #19a3ae;
-  --color-brand-600: #0f8b9a;
-  --color-brand-700: #0d6f7c;
-  --color-brand-800: #0b5866;
+  /* Ocean blue — primary brand */
+  --color-brand-50: #eef8fc;
+  --color-brand-100: #d8eef7;
+  --color-brand-200: #b0ddef;
+  --color-brand-300: #7cc4e2;
+  --color-brand-400: #41a5cf;
+  --color-brand-500: #1e88b5;
+  --color-brand-600: #146f99;
+  --color-brand-700: #125a7c;
+  --color-brand-800: #134b66;
 
-  --color-cream-50: #fbfdfd;
-  --color-cream-100: #f3f9fa;
+  /* Sunset gold — accents & calls to action */
+  --color-gold-50: #fdf8eb;
+  --color-gold-100: #faedc8;
+  --color-gold-200: #f5da8d;
+  --color-gold-300: #efc456;
+  --color-gold-400: #eab334;
+  --color-gold-500: #e19b1d;
+  --color-gold-600: #c77a16;
+  --color-gold-700: #a55a16;
+  --color-gold-800: #874718;
+
+  --color-cream-50: #fbfcfd;
+  --color-cream-100: #f2f6f8;
 }
 
 @layer base {
@@ -45,8 +56,8 @@
   }
 
   ::selection {
-    background-color: var(--color-brand-200);
-    color: var(--color-ink-900);
+    background-color: var(--color-gold-200);
+    color: var(--color-ink-950);
   }
 
   :focus-visible {
@@ -117,10 +128,85 @@
     color: var(--color-brand-700);
   }
 
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.8rem 1.6rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-gold {
+    background-color: var(--color-gold-400);
+    color: var(--color-ink-950);
+    box-shadow: 0 14px 30px -14px rgba(234, 179, 52, 0.8);
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background-color: var(--color-gold-300);
+    transform: translateY(-1px);
+  }
+
+  .btn-navy {
+    background-color: var(--color-ink-900);
+    color: #fff;
+  }
+
+  .btn-navy:hover:not(:disabled) {
+    background-color: var(--color-ink-800);
+    transform: translateY(-1px);
+  }
+
+  .btn-brand {
+    background-color: var(--color-brand-600);
+    color: #fff;
+    box-shadow: 0 14px 30px -14px rgba(20, 111, 153, 0.7);
+  }
+
+  .btn-brand:hover:not(:disabled) {
+    background-color: var(--color-brand-700);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid rgba(10, 31, 56, 0.16);
+    background-color: #fff;
+    color: var(--color-ink-900);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--color-brand-400);
+    color: var(--color-brand-700);
+    background-color: var(--color-brand-50);
+  }
+
+  .btn-sm {
+    padding: 0.55rem 1.15rem;
+    font-size: 0.8rem;
+  }
+
+  /* ---------- Form fields ---------- */
   .field {
     width: 100%;
     border-radius: 0.9rem;
-    border: 1px solid #d7e5e9;
+    border: 1px solid #d5e2ea;
     background-color: #fff;
     padding: 0.8rem 1rem;
     font-size: 0.925rem;
@@ -133,17 +219,23 @@
   }
 
   .field::placeholder {
-    color: #93a9b1;
+    color: #90a7b4;
   }
 
   .field:hover {
-    border-color: #bcd6dc;
+    border-color: #b9d2df;
   }
 
   .field:focus {
     outline: none;
     border-color: var(--color-brand-500);
-    box-shadow: 0 0 0 4px rgba(25, 163, 174, 0.14);
+    box-shadow: 0 0 0 4px rgba(30, 136, 181, 0.14);
+  }
+
+  .field:disabled {
+    background-color: #f1f5f8;
+    color: #9db0bb;
+    cursor: not-allowed;
   }
 
   .field[aria-invalid="true"] {
@@ -167,12 +259,12 @@
     font-size: 0.72rem;
     font-weight: 500;
     line-height: 1.5;
-    color: color-mix(in srgb, #061e2a 55%, transparent);
+    color: color-mix(in srgb, #071527 55%, transparent);
   }
 
   /* Custom chevron for selects (appearance is reset above) */
   select.field {
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230f8b9a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23146f99' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.85rem center;
     background-size: 1.1rem;
@@ -197,6 +289,22 @@
     font-weight: 700;
     color: var(--color-ink-800);
   }
+}
+
+/* Toast entrance */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast-card {
+  animation: toast-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

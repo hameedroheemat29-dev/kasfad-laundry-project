@@ -3,79 +3,40 @@ import { testimonials } from "@/lib/site";
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
-function initials(name: string) {
-  return name
-    .replace(/[^A-Za-z ]/g, "")
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
 export function Testimonials() {
   return (
-    <section id="reviews" className="bg-cream-100 py-20 sm:py-24">
+    <section className="bg-cream-100 py-20 sm:py-24">
       <div className="shell">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Customer reviews"
-              title={
-                <>
-                  Trusted by <span className="text-brand-600">4,800+</span> homes and businesses.
-                </>
-              }
-            />
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="flex items-center gap-4 rounded-2xl border border-ink-900/8 bg-white px-5 py-4 shadow-sm">
-              <div>
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="size-4 fill-current" aria-hidden />
+        <SectionHeading
+          align="center"
+          eyebrow="Traveller stories"
+          title="Trusted by thousands of Nigerian travellers."
+          description="Real journeys, real reviews — from Umrah pilgrimages to family holidays and honeymoons."
+        />
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {testimonials.map((testimonial, index) => (
+            <Reveal key={testimonial.name} delay={index * 100}>
+              <figure className="flex h-full flex-col rounded-3xl border border-ink-900/8 bg-white p-7 shadow-[0_18px_45px_-30px_rgba(7,21,39,0.4)]">
+                <Quote className="size-7 text-gold-400" aria-hidden />
+                <div className="mt-3 flex gap-0.5" aria-label={`${testimonial.rating} out of 5 stars`}>
+                  {Array.from({ length: testimonial.rating }).map((_, i) => (
+                    <Star key={i} className="size-4 fill-gold-400 text-gold-400" aria-hidden />
                   ))}
                 </div>
-                <p className="mt-1.5 text-[0.75rem] font-semibold text-ink-700/70">
-                  4.9 average · 320+ reviews
-                </p>
-              </div>
-              <div className="border-l border-ink-900/10 pl-4 text-center">
-                <p className="font-display text-2xl font-extrabold leading-none text-ink-950">98%</p>
-                <p className="mt-1 text-[0.65rem] font-bold uppercase tracking-[0.12em] text-brand-700">
-                  on time
-                </p>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((item, index) => (
-            <Reveal key={item.name} delay={index * 90}>
-              <figure className="relative flex h-full flex-col rounded-[1.6rem] border border-ink-900/8 bg-white p-7 shadow-[0_1px_0_rgba(6,30,42,0.03)]">
-                <Quote
-                  className="absolute right-6 top-6 size-8 text-brand-100"
-                  aria-hidden
-                  fill="currentColor"
-                />
-                <div className="flex items-center gap-0.5 text-amber-400">
-                  {Array.from({ length: item.rating }).map((_, star) => (
-                    <Star key={star} className="size-3.5 fill-current" aria-hidden />
-                  ))}
-                </div>
-                <blockquote className="relative mt-4 flex-1 text-[0.93rem] leading-relaxed text-ink-800/90">
-                  &ldquo;{item.quote}&rdquo;
+                <blockquote className="mt-4 flex-1 text-[0.92rem] leading-relaxed text-ink-800/90">
+                  “{testimonial.quote}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-ink-900/8 pt-5">
-                  <span className="grid size-10 place-items-center rounded-full bg-brand-600 font-display text-xs font-extrabold text-white">
-                    {initials(item.name)}
+                  <span className="grid size-11 place-items-center rounded-full bg-brand-100 font-display text-[0.85rem] font-extrabold text-brand-700">
+                    {testimonial.name
+                      .split(" ")
+                      .slice(0, 2)
+                      .map((part) => part[0])
+                      .join("")}
                   </span>
                   <div>
-                    <p className="text-sm font-bold text-ink-950">{item.name}</p>
-                    <p className="text-[0.75rem] font-medium text-ink-700/60">{item.role}</p>
+                    <p className="text-[0.9rem] font-bold text-ink-950">{testimonial.name}</p>
+                    <p className="text-[0.75rem] font-semibold text-ink-700/60">{testimonial.role}</p>
                   </div>
                 </figcaption>
               </figure>

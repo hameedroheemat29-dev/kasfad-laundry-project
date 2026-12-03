@@ -1,21 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { Minus, Plus } from "lucide-react";
-import { contact, faqs } from "@/lib/site";
+import { Mail, Minus, Phone, Plus } from "lucide-react";
+import { contact, faqs, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-white py-20 sm:py-24">
+    <section id="faq" className="bg-cream-50 py-20 sm:py-24">
       <div className="shell grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-brand-700">
-            <span aria-hidden className="size-1.5 rounded-full bg-brand-500" />
-            FAQ
-          </span>
+          <span className="eyebrow">FAQ</span>
           <h2 className="mt-5 font-display text-[2rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-ink-950 sm:text-[2.4rem]">
             Questions, answered before you ask.
           </h2>
@@ -23,37 +20,38 @@ export function Faq() {
             Still unsure about something? We&apos;d rather you ask than guess — a quick message is
             all it takes.
           </p>
-          <div className="mt-7 space-y-2.5 rounded-2xl border border-ink-900/8 bg-white p-5">
+          <div className="mt-7 space-y-3 rounded-2xl border border-ink-900/8 bg-white p-5">
             <p className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-ink-600/70">
               Talk to a human
-            </p>
-            <p className="text-[0.72rem] font-medium leading-relaxed text-ink-700/60">
-              Prefer chat? The green WhatsApp button in the corner opens a message that&apos;s
-              already written — just press send.
             </p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {contact.phones.map((phone) => (
                 <a
                   key={phone.href}
                   href={phone.href}
-                  className="text-sm font-bold text-ink-900 transition hover:text-brand-700"
+                  className="flex items-center gap-1.5 text-sm font-bold text-ink-900 transition hover:text-brand-700"
                 >
+                  <Phone className="size-3.5 text-brand-600" aria-hidden />
                   {phone.display}
                 </a>
               ))}
-              <span className="text-[0.72rem] font-medium text-ink-700/50">call us</span>
             </div>
-            <div className="rounded-xl border border-ink-900/8 bg-brand-50/60 px-3.5 py-2.5">
-              <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-ink-600/60">
-                Pay by transfer
-              </p>
-              <p className="mt-1 text-[0.78rem] font-semibold text-ink-900">
-                {contact.payment.bank} · {contact.payment.accountNumber}
-              </p>
-              <p className="text-[0.72rem] font-medium text-ink-700/65">
-                {contact.payment.accountName}
-              </p>
-            </div>
+            <a
+              href={`mailto:${contact.supportEmail}`}
+              className="flex items-center gap-1.5 text-sm font-bold text-ink-900 transition hover:text-brand-700"
+            >
+              <Mail className="size-3.5 text-brand-600" aria-hidden />
+              {contact.supportEmail}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="block rounded-xl border border-ink-900/8 bg-brand-50/60 px-3.5 py-2.5 text-[0.78rem] font-semibold text-ink-800 transition hover:border-brand-300"
+            >
+              Prefer chat? Message us on WhatsApp — your opening message is already written, just
+              press send.
+            </a>
           </div>
         </div>
 

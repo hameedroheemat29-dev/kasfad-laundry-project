@@ -1,17 +1,14 @@
-import { BookingSection } from "@/components/BookingSection";
+import { Contact } from "@/components/Contact";
+import { Destinations } from "@/components/Destinations";
 import { Faq } from "@/components/Faq";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
-import { HowItWorks } from "@/components/HowItWorks";
-import { KasfadStandard } from "@/components/KasfadStandard";
 import { Navbar } from "@/components/Navbar";
-import { PriceCalculator } from "@/components/PriceCalculator";
-import { Pricing } from "@/components/Pricing";
+import { Packages } from "@/components/Packages";
 import { Services } from "@/components/Services";
+import { Stats } from "@/components/Stats";
 import { Testimonials } from "@/components/Testimonials";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
-import { WhatsAppLauncher } from "@/components/WhatsAppLauncher";
-import { WhyKasfad } from "@/components/WhyKasfad";
 
 export default function Home() {
   return (
@@ -19,19 +16,16 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Stats />
         <Services />
-        <HowItWorks />
-        <WhyKasfad />
-        <KasfadStandard />
-        <Pricing />
+        <Destinations />
+        <Packages />
         <Testimonials />
+        <Contact />
         <Faq />
-        <BookingSection />
       </main>
       <Footer />
-      <PriceCalculator />
       <WhatsAppFab />
-      <WhatsAppLauncher />
     </>
   );
 }

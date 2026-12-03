@@ -1,17 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight, CreditCard, Menu, Phone, Sparkles, X } from "lucide-react";
-import { contact, navLinks } from "@/lib/site";
+import Link from "next/link";
+import { Clock, Mail, Menu, Phone, ShieldCheck, Ticket, UserRound, X } from "lucide-react";
+import { contact, navLinks, primaryPhone, site } from "@/lib/site";
+import { firstName } from "@/lib/format";
+import { useApp } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
-export function Navbar() {
+/**
+ * Site header. Transparent over the hero on the landing page, solid everywhere
+ * else (pass `solid` on inner pages or when scrolled).
+ */
+export function Navbar({ solid = false }: { solid?: boolean }) {
+  const { user, hydrated } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,123 +32,181 @@ export function Navbar() {
     };
   }, [open]);
 
+  const isSolid = solid || scrolled;
+  const linkColor = isSolid
+    ? "text-ink-800 hover:text-brand-700"
+    : "text-white/85 hover:text-white";
+
   return (
     <>
-      <div className="hidden bg-ink-900 text-brand-100 sm:block">
-        <div className="shell flex items-center justify-between gap-6 py-2 text-[0.72rem] font-medium">
-          <p className="flex items-center gap-2">
-            <Sparkles className="size-3.5 text-brand-300" aria-hidden />
-            Pickup & delivery across Lagos, 7 days a week · Express fast-track available
-          </p>
-          <div className="flex items-center gap-4">
-            {contact.phones.map((phone) => (
-              <a
-                key={phone.href}
-                href={phone.href}
-                className="inline-flex items-center gap-1.5 transition hover:text-white"
-              >
-                <Phone className="size-3" aria-hidden />
-                {phone.display}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-
       <header
         className={cn(
-          "sticky top-0 z-50 border-b transition-all duration-300",
-          scrolled
-            ? "border-ink-900/10 bg-white/85 shadow-[0_10px_40px_-24px_rgba(6,30,42,0.5)] backdrop-blur-xl"
-            : "border-transparent bg-cream-50/60 backdrop-blur-sm",
+          "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+          isSolid
+            ? "bg-white/95 shadow-[0_10px_35px_-18px_rgba(7,21,39,0.4)] backdrop-blur"
+            : "bg-transparent",
         )}
       >
-        <div className="shell flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-4">
-          <Logo />
-
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {navLinks.map((link) => (
+        {/* Contact strip — collapses away on scroll */}
+        <div
+          className={cn(
+            "hidden overflow-hidden bg-ink-950 text-brand-100 transition-all duration-300 sm:block",
+            isSolid ? "max-h-0" : "max-h-12",
+          )}
+        >
+          <div className="shell flex items-center justify-between gap-6 py-2 text-[0.72rem] font-medium">
+            <p className="flex items-center gap-2">
+              <ShieldCheck className="size-3.5 text-gold-400" aria-hidden />
+              Licensed travel agency · {contact.city} · {site.tagline}
+            </p>
+            <div className="flex items-center gap-5">
               <a
+                href={primaryPhone.href}
+                className="flex items-center gap-1.5 transition hover:text-gold-300"
+              >
+                <Phone className="size-3.5" aria-hidden />
+                {primaryPhone.display}
+              </a>
+              <a
+                href={`mailto:${contact.email}`}
+                className="flex items-center gap-1.5 transition hover:text-gold-300"
+              >
+                <Mail className="size-3.5" aria-hidden />
+                {contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div className="shell flex items-center justify-between gap-4 py-3">
+          <Link href="/" aria-label={`${site.shortName} — home`} className="shrink-0">
+            <Logo tone={isSolid ? "dark" : "light"} />
+          </Link>
+
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+            {navLinks.map((link) => (
+              <Link
                 key={link.href}
                 href={link.href}
-                className="rounded-full px-2.5 py-2 text-[0.82rem] font-semibold text-ink-800/80 transition hover:bg-brand-50 hover:text-brand-700"
+                className={cn("text-[0.86rem] font-bold transition", linkColor)}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <a
-              href="#booking"
-              className="group inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink-900 px-3.5 py-2.5 text-[0.78rem] font-semibold text-white shadow-lg shadow-ink-900/15 transition hover:bg-ink-800 sm:gap-2 sm:px-5 sm:text-sm"
+          <div className="hidden items-center gap-3 lg:flex">
+            <Link
+              href="/account"
+              className={cn(
+                "inline-flex items-center gap-1.5 text-[0.86rem] font-bold transition",
+                linkColor,
+              )}
             >
-              <span className="sm:hidden">Book</span>
-              <span className="hidden sm:inline">Book a pickup</span>
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden
-              />
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen((value) => !value)}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-ink-900/10 bg-white text-ink-900 transition hover:border-brand-300 sm:size-11 lg:hidden"
-            >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
+              <Ticket className="size-4" aria-hidden />
+              My bookings
+            </Link>
+            <Link href="/account" className="btn btn-gold btn-sm">
+              <UserRound className="size-4" aria-hidden />
+              {hydrated && user ? `Hi, ${firstName(user.name)}` : "Sign in"}
+            </Link>
           </div>
-        </div>
 
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className={cn(
+              "grid size-10 place-items-center rounded-xl border transition lg:hidden",
+              isSolid
+                ? "border-ink-900/10 bg-white text-ink-900"
+                : "border-white/25 bg-white/10 text-white",
+            )}
+          >
+            <Menu className="size-5" aria-hidden />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile drawer */}
+      <div
+        className={cn(
+          "fixed inset-0 z-[60] transition lg:hidden",
+          open ? "pointer-events-auto" : "pointer-events-none",
+        )}
+        aria-hidden={!open}
+      >
         <div
-          id="mobile-menu"
           className={cn(
-            "overflow-hidden border-t border-ink-900/5 bg-white transition-[max-height,opacity] duration-300 lg:hidden",
-            open ? "max-h-[36rem] opacity-100" : "max-h-0 opacity-0",
+            "absolute inset-0 bg-ink-950/70 backdrop-blur-sm transition-opacity duration-300",
+            open ? "opacity-100" : "opacity-0",
+          )}
+          onClick={() => setOpen(false)}
+        />
+        <div
+          className={cn(
+            "absolute inset-y-0 right-0 flex w-[min(88vw,22rem)] flex-col bg-ink-950 p-6 transition-transform duration-300",
+            open ? "translate-x-0" : "translate-x-full",
           )}
         >
-          <nav aria-label="Mobile" className="shell flex flex-col gap-1 py-5">
+          <div className="flex items-center justify-between">
+            <Logo tone="light" />
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="grid size-10 place-items-center rounded-xl border border-white/15 text-white"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          </div>
+
+          <nav className="mt-8 flex flex-col gap-1" aria-label="Mobile">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between rounded-2xl px-4 py-3 text-[0.95rem] font-semibold text-ink-900 transition hover:bg-brand-50"
+                className="rounded-xl px-3 py-3 font-display text-lg font-bold text-white/90 transition hover:bg-white/5 hover:text-gold-300"
               >
                 {link.label}
-                <ArrowRight className="size-4 text-brand-500" aria-hidden />
-              </a>
+              </Link>
             ))}
-            <div className="mt-3 flex flex-col gap-2 rounded-2xl bg-brand-50 p-4">
-              {contact.phones.map((phone) => (
-                <a
-                  key={phone.href}
-                  href={phone.href}
-                  className="flex items-center gap-2 text-[0.82rem] font-semibold text-ink-800/85"
-                >
-                  <Phone className="size-4 text-brand-600" aria-hidden />
-                  {phone.display}
-                </a>
-              ))}
-              <p className="flex items-center gap-2 text-[0.78rem] font-semibold text-ink-700/80">
-                <CreditCard className="size-4 text-brand-600" aria-hidden />
-                Moniepoint transfer · {contact.payment.accountNumber}
-              </p>
-            </div>
-            <a
-              href="#booking"
+            <Link
+              href="/account"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-ink-900 px-5 py-3.5 text-sm font-semibold text-white"
+              className="flex items-center gap-2 rounded-xl px-3 py-3 font-display text-lg font-bold text-white/90 transition hover:bg-white/5 hover:text-gold-300"
             >
-              Book a pickup
-              <ArrowRight className="size-4" aria-hidden />
-            </a>
+              <Ticket className="size-5" aria-hidden />
+              My bookings
+            </Link>
           </nav>
+
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className="btn btn-gold mt-6 w-full"
+          >
+            <UserRound className="size-4" aria-hidden />
+            {hydrated && user ? `Hi, ${firstName(user.name)}` : "Sign in / Create account"}
+          </Link>
+
+          <div className="mt-auto space-y-2 border-t border-white/10 pt-5 text-[0.8rem] text-brand-100/75">
+            <p className="flex items-center gap-2">
+              <Phone className="size-4 text-gold-400" aria-hidden />
+              {primaryPhone.display}
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail className="size-4 text-gold-400" aria-hidden />
+              {contact.email}
+            </p>
+            <p className="flex items-center gap-2">
+              <Clock className="size-4 text-gold-400" aria-hidden />
+              Mon–Fri 8:30 AM – 6:00 PM · Sat 9 AM – 4 PM
+            </p>
+          </div>
         </div>
-      </header>
+      </div>
     </>
   );
 }

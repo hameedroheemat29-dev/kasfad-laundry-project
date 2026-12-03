@@ -1,48 +1,53 @@
-import Link from "next/link";
+import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-type LogoProps = {
+export function Logo({
+  tone = "dark",
+  className,
+}: {
+  tone?: "dark" | "light";
   className?: string;
-  tone?: "light" | "dark";
-  showWordmark?: boolean;
-};
-
-export function Logo({ className, tone = "dark", showWordmark = true }: LogoProps) {
+}) {
   return (
-    <Link
-      href="#top"
-      aria-label="Kasfad Laundry Services — back to top"
-      className={cn("group inline-flex items-center gap-2 sm:gap-3", className)}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/logo-mark.png"
-        alt=""
-        width={122}
-        height={158}
-        decoding="async"
-        className="h-9 w-auto transition-transform duration-500 group-hover:-rotate-3 sm:h-12"
-      />
-      {showWordmark ? (
-        <span className="flex flex-col leading-none">
-          <span
-            className={cn(
-              "font-display text-[1.15rem] font-extrabold tracking-tight sm:text-[1.7rem]",
-              tone === "light" ? "text-white" : "text-ink-900",
-            )}
-          >
-            KASFAD
-          </span>
-          <span
-            className={cn(
-              "mt-0.5 text-[0.46rem] font-bold uppercase tracking-[0.2em] sm:mt-1 sm:text-[0.58rem] sm:tracking-[0.26em]",
-              tone === "light" ? "text-brand-300" : "text-brand-600",
-            )}
-          >
-            Laundry Services
-          </span>
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <span
+        aria-hidden
+        className={cn(
+          "grid size-10 shrink-0 place-items-center rounded-xl shadow-[0_10px_25px_-12px_rgba(7,21,39,0.7)]",
+          tone === "light" ? "bg-gold-400" : "bg-ink-900",
+        )}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className={cn("size-5", tone === "light" ? "text-ink-950" : "text-gold-400")}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M22 2 11 13" />
+          <path d="m22 2-7 20-4-9-9-4 20-7z" />
+        </svg>
+      </span>
+      <span className="leading-tight">
+        <span
+          className={cn(
+            "block font-display text-[1.02rem] font-extrabold tracking-tight",
+            tone === "light" ? "text-white" : "text-ink-950",
+          )}
+        >
+          {site.brandTop}
         </span>
-      ) : null}
-    </Link>
+        <span
+          className={cn(
+            "block text-[0.55rem] font-bold uppercase tracking-[0.16em]",
+            tone === "light" ? "text-gold-300" : "text-brand-600",
+          )}
+        >
+          {site.brandSub}
+        </span>
+      </span>
+    </span>
   );
 }

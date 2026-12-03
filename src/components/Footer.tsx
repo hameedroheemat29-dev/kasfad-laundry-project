@@ -1,285 +1,151 @@
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Clock,
-  Copy as CopyIcon,
-  CreditCard,
-  Landmark,
-  MapPin,
-  MessageCircle,
-  Phone,
-  WashingMachine,
-} from "lucide-react";
-import { contact, locationLabel, services, site } from "@/lib/site";
-import { CopyButton } from "./CopyButton";
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
+import { contact, navLinks, site } from "@/lib/site";
+import { newsletterSchema } from "@/lib/schemas";
+import { useApp } from "@/lib/store";
 import { Logo } from "./Logo";
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M17.6 6.3A7.8 7.8 0 0 0 12.1 4a7.9 7.9 0 0 0-6.8 11.9L4 20.1l4.3-1.3a7.9 7.9 0 0 0 11-7.1 7.8 7.8 0 0 0-1.7-5.4Zm-5.5 12a6.6 6.6 0 0 1-3.4-.9l-.2-.1-2.5.7.7-2.4-.2-.3a6.6 6.6 0 1 1 5.6 3Zm3.6-4.9c-.2-.1-1.2-.6-1.4-.6-.2-.1-.3-.1-.5.1l-.6.8c-.1.1-.3.2-.4.1a5.4 5.4 0 0 1-2.7-2.4c-.1-.2 0-.3.1-.4l.5-.6c.1-.2.1-.3 0-.5l-.6-1.4c-.2-.4-.3-.3-.5-.3h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.6 1.9.5 2.3.4a2.5 2.5 0 0 0 1.6-1.2 2 2 0 0 0 .2-1.2c-.1-.1-.2-.2-.4-.3Z" />
-    </svg>
-  );
-}
-
-const cardBase =
-  "relative overflow-hidden rounded-2xl border p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-7";
-const cardClass = `${cardBase} border-white/12 bg-white/[0.055]`;
-const hoursCardClass = `${cardBase} border-brand-400/25 bg-brand-500/[0.07]`;
-const payCardClass = `${cardBase} border-white/12 bg-white/[0.09]`;
-
-function CardHeading({
-  icon: Icon,
-  id,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  id: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-brand-400/20 bg-brand-500/15 text-brand-300">
-        <Icon className="size-4" />
-      </span>
-      <h3
-        id={id}
-        className="font-display text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white"
-      >
-        {children}
-      </h3>
-    </div>
-  );
-}
+const serviceLinks = [
+  { label: "Flight tickets", href: "/#book" },
+  { label: "Tour booking", href: "/#book" },
+  { label: "Visa services", href: "/#book" },
+  { label: "Travel packages", href: "/#packages" },
+  { label: "Popular destinations", href: "/#destinations" },
+];
 
 export function Footer() {
-  const year = new Date().getFullYear();
-  const payment = contact.payment;
+  const { notify } = useApp();
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  function subscribe(e: React.FormEvent) {
+    e.preventDefault();
+    const parsed = newsletterSchema.safeParse({ email });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Enter a valid email");
+      return;
+    }
+    setError(null);
+    setEmail("");
+    notify("success", "You're on the list!", "Travel deals will land in your inbox.");
+  }
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-ink-950 text-brand-100/70">
-
-      <div className="shell relative py-14 sm:py-16">
-        {/* Top strip — brand on the left, back-to-top on the right */}
-        <div className="border-b border-white/10 pb-10">
-          <div className="max-w-md">
-            <div className="inline-flex rounded-2xl bg-white/95 px-4 py-3 shadow-lg shadow-ink-950/30 ring-1 ring-white/20">
-              <Logo tone="dark" />
+    <footer className="bg-ink-950 text-brand-100/80">
+      <div className="shell grid gap-12 py-16 lg:grid-cols-[1.3fr_0.7fr_0.7fr_1fr]">
+        <div>
+          <Logo tone="light" />
+          <p className="mt-5 max-w-sm text-[0.88rem] leading-relaxed">
+            {site.name} — your trusted partner for flights, tours, visas and complete travel
+            packages from Lagos to the world.
+          </p>
+          <form onSubmit={subscribe} className="mt-6" noValidate>
+            <label htmlFor="newsletter-email" className="text-[0.7rem] font-bold uppercase tracking-[0.14em] text-gold-300">
+              Get travel deals in your inbox
+            </label>
+            <div className="mt-2 flex max-w-sm gap-2">
+              <input
+                id="newsletter-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full rounded-full border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:border-gold-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Subscribe to newsletter"
+                className="grid size-11 shrink-0 place-items-center rounded-full bg-gold-400 text-ink-950 transition hover:bg-gold-300"
+              >
+                <Send className="size-4" aria-hidden />
+              </button>
             </div>
-            <p className="mt-5 text-[0.88rem] leading-relaxed text-brand-100/60">
-              {site.name} — professional laundry, dry cleaning and pressing with pickup and delivery
-              across Lagos. Fresh clothes, zero stress.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-2.5">
-              {["Pay on delivery", "Moniepoint transfer", "Cash", "No cheques"].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[0.66rem] font-semibold text-brand-100/60"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-
+            {error ? <p className="mt-2 text-[0.75rem] font-semibold text-red-300">{error}</p> : null}
+          </form>
         </div>
 
-        {/* Cards */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4 xl:gap-5">
-          {/* Contact us */}
-          <section className={cardClass} aria-labelledby="footer-contact">
-            <CardHeading icon={MessageCircle} id="footer-contact">
-              Contact us
-            </CardHeading>
-            <ul className="mt-5 space-y-3.5">
-              <li>
-                <div className="flex items-start gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
-                    <WhatsAppIcon className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
-                      WhatsApp
-                    </span>
-                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white">
-                      {contact.whatsappDisplay}
-                    </span>
-                    <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
-                      Use the WhatsApp button on screen
-                    </span>
-                  </span>
-                </div>
+        <nav aria-label="Explore">
+          <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white">Explore</h3>
+          <ul className="mt-4 space-y-2.5 text-[0.86rem]">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="transition hover:text-gold-300">
+                  {link.label}
+                </Link>
               </li>
-              <li>
-                <div className="flex items-start gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300">
-                    <Phone className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
-                      Phone
-                    </span>
-                    {contact.phones.map((phone) => (
-                      <a
-                        key={phone.href}
-                        href={phone.href}
-                        className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition hover:text-brand-200"
-                      >
-                        {phone.display}
-                      </a>
-                    ))}
-                  </span>
-                </div>
+            ))}
+            <li>
+              <Link href="/account" className="transition hover:text-gold-300">
+                My account & bookings
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Services">
+          <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white">Services</h3>
+          <ul className="mt-4 space-y-2.5 text-[0.86rem]">
+            {serviceLinks.map((link) => (
+              <li key={link.label}>
+                <Link href={link.href} className="transition hover:text-gold-300">
+                  {link.label}
+                </Link>
               </li>
-              <li>
-                <a
-                  href={contact.mapUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group -m-1 flex items-start gap-3 rounded-xl p-1 transition hover:bg-white/[0.05]"
-                >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-brand-300 transition group-hover:border-brand-400/50 group-hover:text-brand-200">
-                    <MapPin className="size-3.5" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-brand-200/55">
-                      Our location
-                    </span>
-                    <span className="mt-0.5 block text-[0.85rem] font-semibold leading-snug text-white transition group-hover:text-brand-200">
-                      {locationLabel}
-                    </span>
-                    <span className="mt-0.5 block text-[0.7rem] leading-snug text-brand-100/40">
-                      Drop off here · pickup & delivery across Lagos
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="mt-1 size-3.5 shrink-0 text-brand-100/20 transition group-hover:text-brand-300"
-                    aria-hidden
-                  />
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="text-[0.72rem] font-bold uppercase tracking-[0.16em] text-white">
+            Contact & support
+          </h3>
+          <ul className="mt-4 space-y-3 text-[0.86rem]">
+            <li className="flex items-start gap-2.5">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden />
+              {contact.addressLine}, {contact.city}
+            </li>
+            {contact.phones.map((phone) => (
+              <li key={phone.href} className="flex items-center gap-2.5">
+                <Phone className="size-4 shrink-0 text-gold-400" aria-hidden />
+                <a href={phone.href} className="transition hover:text-gold-300">
+                  {phone.display}
                 </a>
               </li>
-            </ul>
-          </section>
-
-          {/* Payment */}
-          <section className={payCardClass} aria-labelledby="footer-payment">
-            <CardHeading icon={CreditCard} id="footer-payment">
-              Pay by transfer
-            </CardHeading>
-
-            <dl className="mt-5 space-y-2.5 text-[0.82rem]">
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-brand-100/55">Bank</dt>
-                <dd className="font-semibold text-white">{payment.bank}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-brand-100/55">Account name</dt>
-                <dd className="text-right font-semibold text-white">{payment.accountName}</dd>
-              </div>
-            </dl>
-
-            <div className="mt-4 rounded-xl border border-white/10 bg-ink-950/45 px-3.5 py-3">
-              <p className="flex items-center gap-1.5 text-[0.58rem] font-bold uppercase tracking-[0.14em] text-brand-200/60">
-                <Landmark className="size-3" aria-hidden />
-                Account number
-              </p>
-              <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                <p className="font-display text-lg font-extrabold tracking-[0.06em] text-white">
-                  {payment.accountNumber}
-                </p>
-                <CopyButton
-                  value={payment.accountNumber}
-                  label="Copy"
-                  tone="dark"
-                  className="shrink-0"
-                />
-              </div>
-            </div>
-
-            <p className="mt-3 flex items-start gap-2 text-[0.7rem] leading-relaxed text-brand-100/50">
-              <CopyIcon className="mt-0.5 size-3 shrink-0 text-brand-300" aria-hidden />
-              Add your booking reference in the transfer narration and send the receipt on WhatsApp.
-            </p>
-          </section>
-
-          {/* Opening hours */}
-          <section className={hoursCardClass} aria-labelledby="footer-hours">
-            <div className="flex items-start justify-between gap-3">
-              <CardHeading icon={Clock} id="footer-hours">
-                Opening hours
-              </CardHeading>
-              <span className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2 py-0.5 text-[0.58rem] font-bold uppercase tracking-[0.12em] text-emerald-300">
-                Open 7 days
+            ))}
+            <li className="flex items-center gap-2.5">
+              <Mail className="size-4 shrink-0 text-gold-400" aria-hidden />
+              <a href={`mailto:${contact.email}`} className="transition hover:text-gold-300">
+                {contact.email}
+              </a>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Clock className="mt-0.5 size-4 shrink-0 text-gold-400" aria-hidden />
+              <span>
+                Mon–Fri 8:30 AM – 6:00 PM
+                <br />
+                Sat 9:00 AM – 4:00 PM
               </span>
-            </div>
-
-            {/* the hours list itself, in its own container */}
-            <div className="mt-4 rounded-xl border border-white/10 bg-ink-950/45 px-4 py-1.5">
-              <dl className="text-[0.82rem]">
-                {site.hours.map((entry) => (
-                  <div
-                    key={entry.day}
-                    className="flex items-baseline justify-between gap-4 border-b border-white/8 py-2 last:border-0"
-                  >
-                    <dt className="text-brand-100/60">{entry.day}</dt>
-                    <dd className="whitespace-nowrap font-semibold tabular-nums text-white">
-                      {entry.time}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-
-            <p className="mt-3.5 flex items-start gap-2 px-0.5 text-[0.7rem] leading-relaxed text-brand-100/50">
-              <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-brand-400" />
-              Express loads are fast-tracked — we confirm your ready time at pickup, since some fabrics cannot be washed and dried the same day.
-            </p>
-          </section>
-
-          {/* Services */}
-          <section className={cardClass} aria-labelledby="footer-services">
-            <CardHeading icon={WashingMachine} id="footer-services">
-              Our services
-            </CardHeading>
-            <ul className="mt-5 grid gap-x-4 gap-y-2.5 sm:grid-cols-2 xl:grid-cols-1">
-              {services.map((service) => (
-                <li key={service.id}>
-                  <a
-                    href="#services"
-                    className="group inline-flex items-center gap-2 text-[0.82rem] text-brand-100/65 transition hover:text-white"
-                  >
-                    <span
-                      aria-hidden
-                      className="size-1.5 rounded-full bg-brand-500/60 transition group-hover:bg-brand-400"
-                    />
-                    {service.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <a
-              href="#booking"
-              className="group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-600 px-4 py-3 text-[0.8rem] font-bold text-white transition hover:bg-brand-500"
-            >
-              Book a pickup
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5"
-                aria-hidden
-              />
-            </a>
-            <p className="mt-2.5 text-center text-[0.68rem] text-brand-100/35">
-              Pickup & delivery across Lagos — 7 days a week
-            </p>
-          </section>
+            </li>
+          </ul>
+          <Link
+            href="/#contact"
+            className="mt-5 inline-flex items-center gap-1.5 text-[0.82rem] font-bold text-gold-300 transition hover:text-gold-200"
+          >
+            Customer support
+            <ArrowRight className="size-3.5" aria-hidden />
+          </Link>
         </div>
+      </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[0.74rem] text-brand-100/40 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/10">
+        <div className="shell flex flex-col gap-2 py-6 text-[0.72rem] text-brand-100/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>Laundry care in Lagos, Nigeria · Open 7 days a week</p>
+          <p>Demo build — contact details are placeholders; bookings & accounts stay in your browser.</p>
         </div>
       </div>
     </footer>
